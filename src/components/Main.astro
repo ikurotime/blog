@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content'
+import { Image } from 'astro:assets'
 import Card from '../layouts/Card.astro'
 import ProjectCard from './ProjectCard.astro'
 import kitmoPreview from '../images/projects/kitmo-preview.jpg'
@@ -82,6 +83,21 @@ const socials = [
 ]
 
 const bio = t('hero.bio').replace('{years}', String(years))
+
+const collageItems = [
+  { kind: 'image', src: kitmoCover, contain: false, svg: false },
+  { kind: 'chip', text: 'UX/UI', tone: 'tag-tone-mint' },
+  { kind: 'image', src: tabstashCover, contain: false, svg: false },
+  { kind: 'chip', text: 'React', tone: 'tag-tone-sky' },
+  { kind: 'image', src: linkoiCover, contain: true, svg: true },
+  {
+    kind: 'chip',
+    text: lang === 'es' ? 'Código abierto' : 'Open source',
+    tone: 'tag-tone-yel'
+  },
+  { kind: 'chip', text: 'TypeScript', tone: 'tag-tone-lav' },
+  { kind: 'chip', text: 'Vim', tone: 'tag-tone-pink' }
+] as const
 ---
 
 <section
@@ -97,17 +113,72 @@ const bio = t('hero.bio').replace('{years}', String(years))
 
   <h1
     id='hero-heading'
-    class='mt-6 font-semibold text-ink text-3xl sm:text-4xl tracking-tight'
+    class='mt-6 font-display font-normal text-ink text-4xl sm:text-5xl lg:text-6xl leading-[0.98] tracking-[-0.02em]'
   >
     <ScrambleText client:load phrases={['David Huertas', 'Kuro']} />
   </h1>
-  <p class='mt-1 font-mono text-muted text-sm'>
-    {t('hero.role')}
+  <p class='mt-4 flex flex-wrap items-center gap-2'>
+    <span
+      class='inline-flex items-center rounded-full bg-accent-soft px-3 py-1 font-mono text-[11px] uppercase tracking-[0.14em] text-accent'
+    >
+      {t('hero.role')}
+    </span>
   </p>
 
-  <p class='mt-6 text-[15px] text-ink/80 leading-7'>
+  <p class='mt-6 max-w-[56ch] text-[15px] text-ink/80 leading-7'>
     {bio}
   </p>
+</section>
+
+<section
+  class='collage-band reveal'
+  style='--reveal-delay: 120ms'
+  aria-hidden='true'
+>
+  <div class='collage-marquee'>
+    <div class='collage-track'>
+      {
+        [0, 1].map(() => (
+          <div class='collage-group'>
+            {collageItems.map((item) =>
+              item.kind === 'image' ? (
+                <div
+                  class:list={[
+                    'collage-tile collage-shot',
+                    item.contain && 'collage-shot--contain'
+                  ]}
+                >
+                  {item.svg ? (
+                    <img
+                      src={item.src.src}
+                      alt=''
+                      loading='lazy'
+                      decoding='async'
+                      class='h-full w-full object-contain p-5'
+                    />
+                  ) : (
+                    <Image
+                      src={item.src}
+                      alt=''
+                      widths={[320, 480]}
+                      sizes='240px'
+                      format='webp'
+                      loading='lazy'
+                      class='h-full w-full object-cover'
+                    />
+                  )}
+                </div>
+              ) : (
+                <span class:list={['collage-tile collage-chip', item.tone]}>
+                  {item.text}
+                </span>
+              )
+            )}
+          </div>
+        ))
+      }
+    </div>
+  </div>
 </section>
 
 <section
@@ -118,8 +189,9 @@ const bio = t('hero.bio').replace('{years}', String(years))
   <div class='flex justify-between items-baseline mb-5'>
     <h2
       id='projects-heading'
-      class='font-mono text-muted text-xs uppercase tracking-[0.18em]'
+      class='flex items-center gap-2 font-mono text-muted text-xs uppercase tracking-[0.18em]'
     >
+      <span class='h-1.5 w-1.5 rounded-full bg-accent' aria-hidden='true'></span>
       {t('section.projects')}
     </h2>
   </div>
@@ -152,8 +224,12 @@ const bio = t('hero.bio').replace('{years}', String(years))
     <div class='flex flex-col gap-1'>
       <h2
         id='experiments-heading'
-        class='font-mono text-muted text-xs uppercase tracking-[0.18em]'
+        class='flex items-center gap-2 font-mono text-muted text-xs uppercase tracking-[0.18em]'
       >
+        <span
+          class='h-1.5 w-1.5 rounded-full bg-accent'
+          aria-hidden='true'
+        ></span>
         {t('section.experiments')}
       </h2>
       <p class='text-muted text-sm'>{t('section.experiments.desc')}</p>
@@ -175,8 +251,12 @@ const bio = t('hero.bio').replace('{years}', String(years))
       <div class='flex justify-between items-baseline mb-2'>
         <h2
           id='writing-heading'
-          class='font-mono text-muted text-xs uppercase tracking-[0.18em]'
+          class='flex items-center gap-2 font-mono text-muted text-xs uppercase tracking-[0.18em]'
         >
+          <span
+            class='h-1.5 w-1.5 rounded-full bg-accent'
+            aria-hidden='true'
+          ></span>
           {t('section.writing')}
         </h2>
       </div>
@@ -185,7 +265,7 @@ const bio = t('hero.bio').replace('{years}', String(years))
           <li>
             <a
               href={getPostPath(post)}
-              class='block rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/30'
+              class='block rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/40'
             >
               <Card
                 title={post.data.title}
@@ -208,27 +288,55 @@ const bio = t('hero.bio').replace('{years}', String(years))
   style='--reveal-delay: 420ms'
   aria-labelledby='connect-heading'
 >
-  <h2
-    id='connect-heading'
-    class='mb-4 font-mono text-muted text-xs uppercase tracking-[0.18em]'
-  >
-    {t('section.connect')}
-  </h2>
-  <ul class='flex flex-wrap gap-x-5 gap-y-2 text-sm'>
-    {
-      socials.map((s) => (
-        <li>
-          <a
-            href={s.href}
-            target={s.href.startsWith('http') ? '_blank' : undefined}
-            rel='noreferrer'
-            class='text-ink link-underline'
-          >
-            {s.label}
-            <span class='ml-1 text-muted'>↗</span>
-          </a>
-        </li>
-      ))
-    }
-  </ul>
+  <div class='grid gap-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end'>
+    <div>
+      <h2
+        id='connect-heading'
+        class='flex items-center gap-2 mb-4 font-mono text-muted text-xs uppercase tracking-[0.18em]'
+      >
+        <span
+          class='h-1.5 w-1.5 rounded-full bg-accent'
+          aria-hidden='true'
+        ></span>
+        {t('section.connect')}
+      </h2>
+      <ul class='flex flex-wrap gap-2 text-sm'>
+        {
+          socials.map((s) => (
+            <li>
+              <a
+                href={s.href}
+                target={s.href.startsWith('http') ? '_blank' : undefined}
+                rel='noreferrer'
+                class='inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1.5 text-ink transition-colors hover:border-accent/40 hover:bg-accent-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/40'
+              >
+                {s.label}
+                <span class='text-muted'>↗</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <a
+      href='mailto:kuro@maisa.ai'
+      class='group flex items-center gap-4 rounded-2xl bg-sand px-5 py-4 text-sand-ink transition-transform hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/40'
+    >
+      <span class='flex flex-col gap-0.5'>
+        <span
+          class='font-mono text-[10px] uppercase tracking-[0.16em] opacity-70'
+        >
+          {t('cta.contact')}
+        </span>
+        <span class='text-sm font-medium'>
+          kuro@maisa.ai <span aria-hidden='true'>↗</span>
+        </span>
+      </span>
+      <span
+        class='grid h-10 w-10 shrink-0 place-items-center rounded-full bg-sand-ink/10 font-mono text-sm'
+        aria-hidden='true'
+        >@</span
+      >
+    </a>
+  </div>
 </section>

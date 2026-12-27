@@ -22,6 +22,14 @@ const Demo = exp.Demo
 const idx = experiments.findIndex((e) => e.slug === exp.slug)
 const prev = experiments[idx - 1]
 const next = experiments[idx + 1]
+
+const tagTones = [
+  'tag-tone-mint',
+  'tag-tone-sky',
+  'tag-tone-yel',
+  'tag-tone-pink',
+  'tag-tone-lav'
+]
 ---
 
 <MainLayout title={`${exp.title} — David Huertas`} language={lang}>
@@ -41,7 +49,7 @@ const next = experiments[idx + 1]
       </nav>
 
       <h1
-        class='mt-6 font-semibold text-ink text-3xl sm:text-4xl tracking-tight'
+        class='mt-6 font-display font-normal text-ink text-3xl sm:text-4xl tracking-[-0.02em]'
       >
         {exp.title}
       </h1>
@@ -50,8 +58,8 @@ const next = experiments[idx + 1]
       {
         exp.tags.length > 0 && (
           <ul class='mt-4 flex flex-wrap gap-1.5'>
-            {exp.tags.map((tag) => (
-              <li class='border border-line px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wide text-muted'>
+            {exp.tags.map((tag, i) => (
+              <li class:list={['tag-pill', tagTones[i % tagTones.length]]}>
                 {tag}
               </li>
             ))}
@@ -72,7 +80,7 @@ const next = experiments[idx + 1]
         {t('experiments.demo')}
       </h2>
       <div
-        class='flex min-h-[220px] items-center justify-center border border-line bg-ink/[0.015] px-6 py-16'
+        class='flex min-h-[220px] items-center justify-center rounded-2xl border border-line bg-surface-2 px-6 py-16'
       >
         <Demo />
       </div>
