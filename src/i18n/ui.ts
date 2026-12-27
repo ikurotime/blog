@@ -26,7 +26,8 @@ export const ui = {
     'experiments.all': 'All experiments',
     'section.connect': 'Elsewhere',
     'cta.allWriting': 'All posts',
-    'cta.viewProject': 'View'
+    'cta.viewProject': 'View',
+    'cta.contact': 'Say hello'
   },
   es: {
     'hero.role': 'Software Engineer',
@@ -48,6 +49,7 @@ export const ui = {
     'experiments.all': 'Todos los experimentos',
     'section.connect': 'En otros sitios',
     'cta.allWriting': 'Todos los posts',
-    'cta.viewProject': 'Ver'
+    'cta.viewProject': 'Ver',
+    'cta.contact': 'Escríbeme'
   }
 } as const

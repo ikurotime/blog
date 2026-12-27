@@ -5,18 +5,30 @@
 @layer base {
   :root {
     color-scheme: light;
-    --color-bg: 250 250 249;
-    --color-ink: 23 23 23;
-    --color-muted: 115 115 115;
-    --color-line: 231 229 228;
+    --color-bg: 250 249 246;
+    --color-ink: 28 27 25;
+    --color-muted: 113 108 102;
+    --color-line: 229 225 216;
+    --color-surface: 255 255 255;
+    --color-surface-2: 245 243 238;
+    --color-accent: 42 126 59;
+    --color-accent-soft: 233 246 233;
+    --color-sand: 255 235 203;
+    --color-sand-ink: 92 62 12;
   }
 
   html.dark {
     color-scheme: dark;
-    --color-bg: 10 10 10;
-    --color-ink: 250 250 250;
-    --color-muted: 163 163 163;
-    --color-line: 31 31 31;
+    --color-bg: 13 13 12;
+    --color-ink: 245 245 242;
+    --color-muted: 160 156 148;
+    --color-line: 42 40 37;
+    --color-surface: 21 21 19;
+    --color-surface-2: 27 27 24;
+    --color-accent: 126 211 138;
+    --color-accent-soft: 22 37 26;
+    --color-sand: 58 46 29;
+    --color-sand-ink: 250 219 166;
   }
 
   html {
@@ -106,6 +118,176 @@
     }
   }
 
+  /* Pastel tag pills borrowed from the reference site, tuned for our palette. */
+  .tag-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.55rem;
+    border-radius: 9999px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+      monospace;
+    font-size: 0.625rem;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background-color: rgb(var(--tag-bg));
+    color: rgb(var(--tag-ink));
+  }
+
+  .tag-tone-mint {
+    --tag-bg: 205 232 211;
+    --tag-ink: 42 126 59;
+  }
+  .tag-tone-sky {
+    --tag-bg: 200 216 248;
+    --tag-ink: 58 91 217;
+  }
+  .tag-tone-yel {
+    --tag-bg: 243 220 147;
+    --tag-ink: 138 100 16;
+  }
+  .tag-tone-pink {
+    --tag-bg: 241 201 232;
+    --tag-ink: 162 57 127;
+  }
+  .tag-tone-lav {
+    --tag-bg: 213 207 248;
+    --tag-ink: 91 73 200;
+  }
+  .tag-tone-sand {
+    --tag-bg: 255 235 203;
+    --tag-ink: 92 62 12;
+  }
+
+  html.dark .tag-tone-mint {
+    --tag-bg: 32 54 38;
+    --tag-ink: 148 206 154;
+  }
+  html.dark .tag-tone-sky {
+    --tag-bg: 32 45 70;
+    --tag-ink: 155 179 245;
+  }
+  html.dark .tag-tone-yel {
+    --tag-bg: 57 49 26;
+    --tag-ink: 228 199 103;
+  }
+  html.dark .tag-tone-pink {
+    --tag-bg: 58 32 50;
+    --tag-ink: 235 163 211;
+  }
+  html.dark .tag-tone-lav {
+    --tag-bg: 40 35 69;
+    --tag-ink: 180 170 242;
+  }
+  html.dark .tag-tone-sand {
+    --tag-bg: 58 46 29;
+    --tag-ink: 250 219 166;
+  }
+
+  /* Drifting work collage: a loud nod to the reference, kept inside our frame. */
+  .collage-band {
+    position: relative;
+    overflow: hidden;
+    padding: 1.5rem 0;
+    background: linear-gradient(
+      90deg,
+      rgb(var(--color-accent-soft) / 0.5),
+      transparent 28%,
+      transparent 72%,
+      rgb(var(--color-accent-soft) / 0.5)
+    );
+  }
+
+  .collage-marquee {
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 6%,
+      #000 94%,
+      transparent
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 6%,
+      #000 94%,
+      transparent
+    );
+  }
+
+  .collage-track {
+    display: flex;
+    width: max-content;
+    animation: collage-drift 46s linear infinite;
+  }
+
+  .collage-marquee:hover .collage-track {
+    animation-play-state: paused;
+  }
+
+  .collage-group {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-right: 1rem;
+  }
+
+  .collage-tile {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 16px;
+    border: 1px solid rgb(var(--color-line));
+    background-color: rgb(var(--color-surface));
+    box-shadow:
+      0 1px 2px rgb(0 0 0 / 0.05),
+      0 14px 30px -18px rgb(0 0 0 / 0.28);
+  }
+
+  .collage-tile:nth-child(3n + 1) {
+    transform: rotate(-1.5deg);
+  }
+  .collage-tile:nth-child(3n + 2) {
+    transform: rotate(1deg);
+  }
+
+  .collage-shot {
+    width: 15rem;
+    height: 9rem;
+  }
+
+  .collage-shot img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .collage-shot--contain img {
+    object-fit: contain;
+    padding: 1.25rem;
+  }
+
+  .collage-chip {
+    height: 2.25rem;
+    padding: 0 0.9rem;
+    border: none;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+      monospace;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    box-shadow: none;
+    background-color: rgb(var(--tag-bg));
+    color: rgb(var(--tag-ink));
+  }
+
   .code-surface .astro-code {
     margin: 0;
     padding: 1rem 1.25rem;
@@ -122,6 +304,15 @@
     font-style: var(--shiki-dark-font-style) !important;
     font-weight: var(--shiki-dark-font-weight) !important;
     text-decoration: var(--shiki-dark-text-decoration) !important;
+  }
+}
+
+@keyframes collage-drift {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
   }
 }
 
@@ -161,5 +352,15 @@
   .reveal {
     opacity: 1 !important;
     transform: none !important;
+  }
+
+  .collage-track {
+    animation: none !important;
+  }
+
+  .collage-marquee {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
   }
 }

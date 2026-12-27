@@ -5,6 +5,14 @@ export default {
   theme: {
     extend: {
       fontFamily: {
+        display: [
+          'Aleo Variable',
+          'Aleo',
+          'Georgia',
+          'Cambria',
+          'Times New Roman',
+          'serif'
+        ],
         sans: [
           'Inter Variable',
           'Inter',
@@ -28,7 +36,13 @@ export default {
         bg: 'rgb(var(--color-bg) / <alpha-value>)',
         ink: 'rgb(var(--color-ink) / <alpha-value>)',
         muted: 'rgb(var(--color-muted) / <alpha-value>)',
-        line: 'rgb(var(--color-line) / <alpha-value>)'
+        line: 'rgb(var(--color-line) / <alpha-value>)',
+        surface: 'rgb(var(--color-surface) / <alpha-value>)',
+        'surface-2': 'rgb(var(--color-surface-2) / <alpha-value>)',
+        accent: 'rgb(var(--color-accent) / <alpha-value>)',
+        'accent-soft': 'rgb(var(--color-accent-soft) / <alpha-value>)',
+        sand: 'rgb(var(--color-sand) / <alpha-value>)',
+        'sand-ink': 'rgb(var(--color-sand-ink) / <alpha-value>)'
       },
       typography: {
         DEFAULT: {
