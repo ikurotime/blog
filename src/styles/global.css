@@ -250,7 +250,7 @@
   .home-collage-track {
     display: flex;
     width: max-content;
-    animation: home-collage-drift 104s linear infinite;
+    animation: home-collage-drift 112s linear infinite;
   }
 
   .home-collage:hover .home-collage-track {
@@ -260,8 +260,8 @@
   .home-collage-canvas {
     position: relative;
     flex: none;
-    width: calc(3640px * var(--k));
-    height: calc(690px * var(--k));
+    width: calc(3500px * var(--k));
+    height: calc(920px * var(--k));
   }
 
   .home-collage-tile {
@@ -360,6 +360,134 @@
   .home-collage-github .gh-repo-line b {
     color: rgb(var(--color-accent));
     font-weight: 600;
+  }
+
+  .home-collage-video::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      rgb(0 0 0 / 0.58),
+      transparent 55%
+    );
+  }
+
+  .home-collage-video .play {
+    position: absolute;
+    z-index: 2;
+    top: 50%;
+    left: 50%;
+    display: grid;
+    place-items: center;
+    width: max(28px, calc(46px * var(--k)));
+    height: max(28px, calc(46px * var(--k)));
+    border-radius: 999px;
+    background-color: rgb(255 255 255 / 0.9);
+    color: #171717;
+    box-shadow: 0 6px 18px rgb(0 0 0 / 0.22);
+    transform: translate(-50%, -50%);
+  }
+
+  .home-collage-video .play svg {
+    width: 44%;
+    height: 44%;
+    margin-left: 10%;
+    fill: currentColor;
+  }
+
+  .home-collage-video .meta {
+    position: absolute;
+    z-index: 2;
+    right: max(8px, calc(12px * var(--k)));
+    bottom: max(7px, calc(10px * var(--k)));
+    left: max(8px, calc(12px * var(--k)));
+    color: rgb(255 255 255 / 0.92);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+      monospace;
+    font-size: max(8px, calc(10px * var(--k)));
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+
+  .home-collage-media-x .xbadge {
+    position: absolute;
+    z-index: 2;
+    top: max(8px, calc(11px * var(--k)));
+    left: max(8px, calc(11px * var(--k)));
+    display: grid;
+    place-items: center;
+    width: max(18px, calc(26px * var(--k)));
+    height: max(18px, calc(26px * var(--k)));
+    border-radius: max(5px, calc(8px * var(--k)));
+    background-color: rgb(0 0 0 / 0.78);
+    color: #fff;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+      monospace;
+    font-size: max(9px, calc(12px * var(--k)));
+    font-weight: 700;
+  }
+
+  .home-collage-tweet {
+    display: flex;
+    flex-direction: column;
+    gap: max(5px, calc(10px * var(--k)));
+    padding: max(12px, calc(18px * var(--k)));
+    background-color: rgb(var(--color-surface));
+  }
+
+  .home-collage-tile.home-collage-tweet .tw-head {
+    display: flex;
+    align-items: center;
+    gap: max(6px, calc(9px * var(--k)));
+  }
+
+  .home-collage-tile.home-collage-tweet .tw-head img {
+    flex: none;
+    width: max(24px, calc(38px * var(--k)));
+    height: max(24px, calc(38px * var(--k)));
+    border-radius: 999px;
+    object-fit: cover;
+  }
+
+  .home-collage-tweet .tw-name {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    line-height: 1.15;
+  }
+
+  .home-collage-tweet .tw-name strong {
+    color: rgb(var(--color-ink));
+    font-size: max(10px, calc(13px * var(--k)));
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .home-collage-tweet .tw-name span,
+  .home-collage-tweet .tw-x {
+    color: rgb(var(--color-muted));
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+      monospace;
+    font-size: max(8px, calc(10px * var(--k)));
+    white-space: nowrap;
+  }
+
+  .home-collage-tweet .tw-x {
+    margin-left: auto;
+    font-weight: 700;
+  }
+
+  .home-collage-tweet p {
+    display: -webkit-box;
+    overflow: hidden;
+    margin: 0;
+    color: rgb(var(--color-ink));
+    font-size: max(9px, calc(13px * var(--k)));
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 5;
   }
 
   .home-collage-stat {
