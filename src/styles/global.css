@@ -518,7 +518,7 @@
   .home-work-media {
     position: relative;
     display: block;
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 16 / 9;
     overflow: hidden;
     border: 1px solid rgb(var(--color-line));
     border-radius: 12px;
@@ -590,7 +590,6 @@
     color: rgb(var(--color-muted));
     font-size: 15px;
     line-height: 1.5;
-    text-wrap: balance;
   }
 
   .home-work-caption strong {
