@@ -3,13 +3,16 @@ import { Image } from 'astro:assets'
 import kitmoCover from '../images/projects/kitmo.png'
 import kitmoCoverEs from '../images/projects/kitmo-es.png'
 import kitmoBlog from '../images/projects/kitmo-blog.png'
+import kitmoSetup from '../images/projects/kitmo-setup.svg'
 import tabstashCover from '../images/projects/tabstash.png'
+import tabstashPreview from '../images/projects/tabstash-preview.png'
 import linkoiCover from '../images/projects/linkoi.svg'
 import reactLogo from '../images/blog/react-logo.png'
 import twitterPfp from '../images/profile/twitter-pfp.png'
 import githubAvatar from '../images/profile/github-avatar.png'
 import ghGeoWeather from '../images/github/geoweather.png'
 import ghRustForJs from '../images/github/rust-for-js-devs.png'
+import ghPostSnaps from '../images/github/postsnaps.png'
 
 interface Props {
   language: 'en' | 'es'
@@ -23,22 +26,27 @@ const githubMeta =
   language === 'es' ? '94 repos · 227 seguidores' : '94 repos · 227 followers'
 
 const chips = [
-  { text: 'React', tone: 'tag-tone-sky', x: 410, y: 30, r: '-3deg' },
-  { text: 'UX/UI', tone: 'tag-tone-mint', x: 428, y: 346, r: '2deg' },
-  { text: 'TypeScript', tone: 'tag-tone-yel', x: 762, y: 300, r: '-2deg' },
+  { text: 'React', tone: 'tag-tone-sky', x: 345, y: 26, r: '-8deg' },
+  { text: 'UX/UI', tone: 'tag-tone-mint', x: 610, y: 286, r: '5deg' },
+  { text: 'TypeScript', tone: 'tag-tone-yel', x: 704, y: 528, r: '-4deg' },
   {
     text: language === 'es' ? 'Código abierto' : 'Open source',
     tone: 'tag-tone-pink',
-    x: 1776,
+    x: 1130,
     y: 18,
-    r: '2deg'
+    r: '4deg'
   },
-  { text: 'Cloudflare', tone: 'tag-tone-lav', x: 1560, y: 262, r: '-2deg' },
-  { text: 'Vim', tone: 'tag-tone-sky', x: 1850, y: 302, r: '3deg' },
-  { text: 'Valencia', tone: 'tag-tone-yel', x: 2080, y: 292, r: '-2deg' },
-  { text: 'GitHub', tone: 'tag-tone-lav', x: 2245, y: 242, r: '-2deg' },
-  { text: followersLabel, tone: 'tag-tone-mint', x: 2440, y: 244, r: '2deg' },
-  { text: '★ 49', tone: 'tag-tone-yel', x: 3188, y: 160, r: '-2deg' }
+  { text: 'Cloudflare', tone: 'tag-tone-lav', x: 1030, y: 566, r: '-5deg' },
+  { text: 'GitHub', tone: 'tag-tone-lav', x: 1500, y: 24, r: '-4deg' },
+  { text: 'Vim', tone: 'tag-tone-sky', x: 1412, y: 432, r: '6deg' },
+  { text: '227 followers', tone: 'tag-tone-mint', x: 1640, y: 470, r: '-3deg' },
+  { text: 'Valencia', tone: 'tag-tone-yel', x: 1770, y: 8, r: '3deg' },
+  { text: 'Rust', tone: 'tag-tone-pink', x: 2080, y: 235, r: '5deg' },
+  { text: '★ 49', tone: 'tag-tone-yel', x: 1870, y: 518, r: '-6deg' },
+  { text: 'Astro', tone: 'tag-tone-sky', x: 2146, y: 560, r: '3deg' },
+  { text: 'Go', tone: 'tag-tone-mint', x: 2330, y: 340, r: '-4deg' },
+  { text: 'Neovim', tone: 'tag-tone-lav', x: 2705, y: 438, r: '5deg' },
+  { text: 'C', tone: 'tag-tone-yel', x: 3030, y: 92, r: '-4deg' }
 ]
 ---
 
@@ -49,13 +57,13 @@ const chips = [
         <div class='home-collage-canvas'>
           <span
             class='home-collage-tile'
-            style='--x:20px;--y:70px;--w:380px;--h:214px;--r:-4deg'
+            style='--x:28px;--y:152px;--w:430px;--h:240px;--r:-6deg;--z:2'
           >
             <Image
               src={kitmoShowcase}
               alt=''
-              widths={[400, 760]}
-              sizes='(min-width: 900px) 380px, 270px'
+              widths={[430, 860]}
+              sizes='(min-width: 900px) 430px, 300px'
               format='webp'
               loading='lazy'
             />
@@ -63,7 +71,7 @@ const chips = [
 
           <div
             class='home-collage-tile home-collage-terminal'
-            style='--x:420px;--y:120px;--w:300px;--h:200px;--r:3deg'
+            style='--x:392px;--y:58px;--w:300px;--h:192px;--r:4deg;--z:4'
           >
             <span class='dots'>
               <span style='background:#e26d5c'></span>
@@ -83,28 +91,14 @@ const chips = [
           </div>
 
           <span
-            class='home-collage-tile'
-            style='--x:750px;--y:40px;--w:420px;--h:230px;--r:4deg'
-          >
-            <Image
-              src={tabstashCover}
-              alt=''
-              widths={[420, 840]}
-              sizes='(min-width: 900px) 420px, 300px'
-              format='webp'
-              loading='lazy'
-            />
-          </span>
-
-          <span
             class='home-collage-tile home-collage-tile--round home-collage-react'
-            style='--x:1210px;--y:28px;--w:150px;--h:150px;--r:6deg'
+            style='--x:360px;--y:400px;--w:160px;--h:160px;--r:-8deg;--z:3'
           >
             <Image
               src={reactLogo}
               alt=''
-              widths={[150, 300]}
-              sizes='150px'
+              widths={[160, 320]}
+              sizes='160px'
               format='webp'
               loading='lazy'
               class='object-contain p-6'
@@ -112,8 +106,22 @@ const chips = [
           </span>
 
           <span
+            class='home-collage-tile'
+            style='--x:720px;--y:242px;--w:470px;--h:250px;--r:5deg;--z:2'
+          >
+            <Image
+              src={tabstashCover}
+              alt=''
+              widths={[470, 940]}
+              sizes='(min-width: 900px) 470px, 330px'
+              format='webp'
+              loading='lazy'
+            />
+          </span>
+
+          <span
             class='home-collage-tile home-collage-tile--contain'
-            style='--x:1196px;--y:205px;--w:310px;--h:175px;--r:-4deg'
+            style='--x:760px;--y:48px;--w:330px;--h:170px;--r:-7deg;--z:3'
           >
             <img
               src={linkoiCover.src}
@@ -125,7 +133,7 @@ const chips = [
 
           <div
             class='home-collage-tile home-collage-stat'
-            style='--x:1570px;--y:55px;--w:230px;--h:180px;--r:-3deg'
+            style='--x:1140px;--y:100px;--w:220px;--h:190px;--r:7deg;--z:3'
           >
             <strong>6+</strong>
             <span>
@@ -137,13 +145,13 @@ const chips = [
 
           <span
             class='home-collage-tile'
-            style='--x:1850px;--y:55px;--w:380px;--h:210px;--r:4deg'
+            style='--x:1150px;--y:332px;--w:410px;--h:230px;--r:-5deg;--z:4'
           >
             <Image
               src={kitmoBlog}
               alt=''
-              widths={[400, 760]}
-              sizes='(min-width: 900px) 380px, 270px'
+              widths={[410, 820]}
+              sizes='(min-width: 900px) 410px, 290px'
               format='webp'
               loading='lazy'
             />
@@ -151,13 +159,13 @@ const chips = [
 
           <span
             class='home-collage-tile home-collage-tile--round'
-            style='--x:2240px;--y:50px;--w:170px;--h:170px;--r:-5deg'
+            style='--x:1560px;--y:34px;--w:180px;--h:180px;--r:-6deg;--z:4'
           >
             <Image
               src={twitterPfp}
               alt=''
-              widths={[170, 340]}
-              sizes='170px'
+              widths={[180, 360]}
+              sizes='180px'
               format='webp'
               loading='lazy'
             />
@@ -165,7 +173,7 @@ const chips = [
 
           <div
             class='home-collage-tile home-collage-github'
-            style='--x:2440px;--y:45px;--w:300px;--h:185px;--r:2deg'
+            style='--x:1370px;--y:206px;--w:280px;--h:202px;--r:4deg;--z:5'
           >
             <Image
               src={githubAvatar}
@@ -189,7 +197,21 @@ const chips = [
 
           <span
             class='home-collage-tile'
-            style='--x:2780px;--y:35px;--w:400px;--h:200px;--r:-3deg'
+            style='--x:1700px;--y:44px;--w:350px;--h:185px;--r:7deg;--z:3'
+          >
+            <Image
+              src={ghRustForJs}
+              alt=''
+              widths={[350, 700]}
+              sizes='(min-width: 900px) 350px, 240px'
+              format='webp'
+              loading='lazy'
+            />
+          </span>
+
+          <span
+            class='home-collage-tile'
+            style='--x:1720px;--y:256px;--w:400px;--h:210px;--r:-5deg;--z:2'
           >
             <Image
               src={ghGeoWeather}
@@ -203,13 +225,53 @@ const chips = [
 
           <span
             class='home-collage-tile'
-            style='--x:2780px;--y:245px;--w:340px;--h:170px;--r:2deg'
+            style='--x:2120px;--y:92px;--w:420px;--h:230px;--r:5deg;--z:3'
           >
             <Image
-              src={ghRustForJs}
+              src={kitmoCoverEs}
               alt=''
-              widths={[340, 680]}
-              sizes='(min-width: 900px) 340px, 240px'
+              widths={[420, 840]}
+              sizes='(min-width: 900px) 420px, 290px'
+              format='webp'
+              loading='lazy'
+            />
+          </span>
+
+          <span
+            class='home-collage-tile'
+            style='--x:2160px;--y:358px;--w:350px;--h:175px;--r:4deg;--z:4'
+          >
+            <Image
+              src={ghPostSnaps}
+              alt=''
+              widths={[350, 700]}
+              sizes='(min-width: 900px) 350px, 240px'
+              format='webp'
+              loading='lazy'
+            />
+          </span>
+
+          <span
+            class='home-collage-tile'
+            style='--x:2580px;--y:56px;--w:200px;--h:340px;--r:-6deg;--z:4'
+          >
+            <img
+              src={kitmoSetup.src}
+              alt=''
+              loading='lazy'
+              decoding='async'
+            />
+          </span>
+
+          <span
+            class='home-collage-tile'
+            style='--x:2820px;--y:176px;--w:258px;--h:310px;--r:6deg;--z:2'
+          >
+            <Image
+              src={tabstashPreview}
+              alt=''
+              widths={[258, 516]}
+              sizes='(min-width: 900px) 258px, 180px'
               format='webp'
               loading='lazy'
             />
