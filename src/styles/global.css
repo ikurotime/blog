@@ -129,8 +129,7 @@
     font-size: 0.625rem;
     font-weight: 500;
     line-height: 1.2;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    letter-spacing: 0.03em;
     background-color: rgb(var(--tag-bg));
     color: rgb(var(--tag-ink));
   }
@@ -270,8 +269,8 @@
   .home-collage-canvas {
     position: relative;
     flex: none;
-    width: calc(3500px * var(--k));
-    height: calc(920px * var(--k));
+    width: calc(3100px * var(--k));
+    height: calc(780px * var(--k));
   }
 
   .home-collage-tile {
@@ -552,8 +551,7 @@
     font-size: max(9px, calc(12px * var(--k)));
     font-weight: 500;
     line-height: 1.2;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
+    letter-spacing: 0.02em;
     white-space: nowrap;
     transform: rotate(var(--r, 0deg));
     box-shadow: 0 2px 8px rgb(0 0 0 / 0.08);
@@ -597,7 +595,7 @@
       0 0.5em 0.8em -0.35em rgb(0 0 0 / 0.34),
       inset 0 0.05em 0 rgb(255 255 255 / 0.95),
       inset 0 -0.07em 0 rgb(0 0 0 / 0.08);
-    transform: perspective(650px) rotateX(10deg) rotateY(-12deg);
+    transform: perspective(650px) rotateX(10deg) rotateY(-4deg);
     transition:
       transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
       box-shadow 0.35s ease;
@@ -612,7 +610,7 @@
 
   .maisa-inline:hover .maisa-logo-card,
   .maisa-inline:focus-visible .maisa-logo-card {
-    transform: perspective(650px) rotateX(12deg) rotateY(-30deg)
+    transform: perspective(650px) rotateX(30deg) rotateY(0deg)
       translateY(-0.04em) scale(1.04);
     box-shadow:
       0 0.16em 0 rgb(0 0 0 / 0.18),
@@ -716,6 +714,24 @@
     letter-spacing: 0.04em;
   }
 
+  .bio-inline-link {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: rgb(var(--color-accent) / 0.5);
+    text-decoration-thickness: 0.06em;
+    text-underline-offset: 0.16em;
+    transition:
+      color 0.2s ease,
+      text-decoration-color 0.2s ease;
+  }
+
+  .bio-inline-link:hover,
+  .bio-inline-link:focus-visible {
+    color: rgb(var(--color-accent));
+    text-decoration-color: currentColor;
+    outline: none;
+  }
+
   .home-cta {
     display: flex;
     justify-content: center;
@@ -795,8 +811,7 @@
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
       monospace;
     font-size: 0.75rem;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
+    letter-spacing: 0.04em;
   }
 
   .section-eyebrow::before {
