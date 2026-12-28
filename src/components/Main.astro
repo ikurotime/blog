@@ -108,6 +108,15 @@ const projects = [
 
 const bio = t('hero.bio').replace('{years}', String(years))
 
+const media = [
+  { label: 'GitHub', href: 'https://github.com/ikurotime' },
+  { label: 'X', href: 'https://x.com/ikurotime' },
+  { label: 'YouTube', href: 'https://youtube.com/@ikurotime' },
+  { label: 'Instagram', href: 'https://instagram.com/ikurotime' },
+  { label: 'TikTok', href: 'https://tiktok.com/@ikurotime' },
+  { label: 'Twitch', href: 'https://twitch.tv/ikurotime' }
+]
+
 const tagTones = [
   'tag-tone-mint',
   'tag-tone-sky',
@@ -275,6 +284,27 @@ const chipTones = [
       {t('cta.contact')}
       <span aria-hidden='true'>→</span>
     </a>
+    <div class='flex flex-col items-center gap-2'>
+      <span
+        class='font-mono text-[10px] uppercase tracking-[0.16em] opacity-60'
+      >
+        {t('social.follow')} · @ikurotime
+      </span>
+      <ul class='flex flex-wrap justify-center gap-x-3 gap-y-1 text-xs font-medium'>
+        {media.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              target='_blank'
+              rel='noreferrer'
+              class='underline-offset-2 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-sand-ink/40'
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
   </div>
 </section>
 
