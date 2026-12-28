@@ -15,8 +15,10 @@ const pages = [
 
 const socials = [
   { label: 'GitHub', href: 'https://github.com/ikurotime' },
-  { label: 'Twitter', href: 'https://twitter.com/ikurotime' },
+  { label: 'X', href: 'https://x.com/ikurotime' },
   { label: 'YouTube', href: 'https://youtube.com/@ikurotime' },
+  { label: 'Instagram', href: 'https://instagram.com/ikurotime' },
+  { label: 'TikTok', href: 'https://tiktok.com/@ikurotime' },
   { label: 'Twitch', href: 'https://twitch.tv/ikurotime' }
 ]
 ---
@@ -41,6 +43,15 @@ const socials = [
       <p class='mt-3 text-sm leading-6 text-muted'>
         {t('footer.blurb')}
       </p>
+      <a
+        href='https://x.com/ikurotime'
+        target='_blank'
+        rel='noreferrer'
+        class='mt-3 inline-flex items-center gap-1 font-mono text-xs text-muted transition-colors hover:text-accent'
+      >
+        @ikurotime
+        <span aria-hidden='true'>↗</span>
+      </a>
       <div class='mt-4'>
         <Status />
       </div>

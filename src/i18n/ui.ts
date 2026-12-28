@@ -35,7 +35,8 @@ export const ui = {
     'footer.pages': 'Pages',
     'footer.elsewhere': 'Elsewhere',
     'footer.contact': 'Contact',
-    'footer.built': 'Built with Astro'
+    'footer.built': 'Built with Astro',
+    'social.follow': 'Follow along'
   },
   es: {
     'hero.role': 'Software Engineer',
@@ -66,6 +67,7 @@ export const ui = {
     'footer.pages': 'Páginas',
     'footer.elsewhere': 'En otros sitios',
     'footer.contact': 'Contacto',
-    'footer.built': 'Hecho con Astro'
+    'footer.built': 'Hecho con Astro',
+    'social.follow': 'Sígueme'
   }
 } as const
