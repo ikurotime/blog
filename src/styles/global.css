@@ -560,15 +560,160 @@
   }
 
   .home-statement {
-    width: min(920px, calc(100vw - 40px));
+    position: relative;
+    z-index: 3;
+    width: min(1000px, calc(100vw - 40px));
     margin: clamp(64px, 8vw, 112px) auto clamp(44px, 5vw, 64px);
     text-align: center;
-    font-size: clamp(22px, 3vw, 36px);
+    font-size: clamp(24px, 3.5vw, 44px);
     font-weight: 500;
-    line-height: 1.36;
-    letter-spacing: -0.02em;
+    line-height: 1.3;
+    letter-spacing: -0.025em;
     color: rgb(var(--color-ink) / 0.9);
     text-wrap: balance;
+  }
+
+  .maisa-inline {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.28em;
+    vertical-align: -0.14em;
+    color: rgb(var(--color-ink));
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .maisa-logo-card {
+    display: inline-grid;
+    place-items: center;
+    width: 1.34em;
+    height: 1.1em;
+    border-radius: 0.28em;
+    background: linear-gradient(145deg, #ffffff, #efeee9);
+    box-shadow:
+      0 0.1em 0 rgb(0 0 0 / 0.16),
+      0 0.5em 0.8em -0.35em rgb(0 0 0 / 0.34),
+      inset 0 0.05em 0 rgb(255 255 255 / 0.95),
+      inset 0 -0.07em 0 rgb(0 0 0 / 0.08);
+    transform: perspective(650px) rotateX(10deg) rotateY(-12deg);
+    transition:
+      transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+      box-shadow 0.35s ease;
+    will-change: transform;
+  }
+
+  .maisa-logo-card img {
+    display: block;
+    width: 64%;
+    height: auto;
+  }
+
+  .maisa-inline:hover .maisa-logo-card,
+  .maisa-inline:focus-visible .maisa-logo-card {
+    transform: perspective(650px) rotateX(12deg) rotateY(-30deg)
+      translateY(-0.04em) scale(1.04);
+    box-shadow:
+      0 0.16em 0 rgb(0 0 0 / 0.18),
+      0 0.72em 1.05em -0.38em rgb(0 0 0 / 0.42),
+      inset 0 0.05em 0 rgb(255 255 255 / 0.95),
+      inset 0 -0.07em 0 rgb(0 0 0 / 0.08);
+  }
+
+  .maisa-name {
+    font-weight: 600;
+    transition: color 0.2s ease;
+  }
+
+  .maisa-inline:hover .maisa-name,
+  .maisa-inline:focus-visible .maisa-name {
+    color: rgb(var(--color-accent));
+  }
+
+  .maisa-inline:focus-visible {
+    outline: none;
+  }
+
+  .maisa-inline:focus-visible .maisa-name {
+    text-decoration: underline;
+    text-decoration-thickness: 0.08em;
+    text-underline-offset: 0.14em;
+  }
+
+  .maisa-popover {
+    position: absolute;
+    z-index: 30;
+    bottom: calc(100% + 0.65rem);
+    left: 50%;
+    width: min(22rem, 76vw);
+    padding: 0.4rem;
+    border: 1px solid rgb(var(--color-line));
+    border-radius: 0.95rem;
+    background-color: rgb(var(--color-surface));
+    box-shadow:
+      0 0.1rem 0.25rem rgb(0 0 0 / 0.08),
+      0 1.4rem 2.6rem -1rem rgb(0 0 0 / 0.32);
+    font-size: 0.875rem;
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-align: left;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translate(-50%, 0.35rem) scale(0.96);
+    transform-origin: 50% 100%;
+    transition:
+      opacity 0.22s ease,
+      transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1),
+      visibility 0.22s ease;
+  }
+
+  .maisa-popover::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    width: 0.85rem;
+    height: 0.85rem;
+    border-right: 1px solid rgb(var(--color-line));
+    border-bottom: 1px solid rgb(var(--color-line));
+    background-color: rgb(var(--color-surface));
+    transform: translate(-50%, -50%) rotate(45deg);
+  }
+
+  .maisa-inline:hover .maisa-popover,
+  .maisa-inline:focus-visible .maisa-popover {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translate(-50%, 0) scale(1);
+  }
+
+  .maisa-popover-window {
+    display: block;
+    overflow: hidden;
+    border: 1px solid rgb(var(--color-line));
+    border-radius: 0.68rem;
+    background-color: rgb(var(--color-surface-2));
+  }
+
+  .maisa-popover-window img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .maisa-popover-caption {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.45rem 0.35rem 0.12rem;
+    color: rgb(var(--color-muted));
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+      monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.04em;
   }
 
   .home-cta {
