@@ -64,8 +64,8 @@ const chips = [
 ]
 ---
 
-<section class='home-collage' aria-hidden='true'>
-  <div class='home-collage-track'>
+<section class='home-collage' aria-hidden='true' data-home-collage>
+  <div class='home-collage-track' data-home-collage-track>
     {
       [0, 1].map(() => (
         <div class='home-collage-canvas'>
@@ -354,3 +354,95 @@ const chips = [
     }
   </div>
 </section>
+
+<script>
+  const wrap = document.querySelector<HTMLElement>('[data-home-collage]')
+  const track = wrap?.querySelector<HTMLElement>('[data-home-collage-track]')
+  const one = track?.firstElementChild as HTMLElement | null
+
+  if (wrap && track && one) {
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const DRIFT = still ? 0 : -28
+    track.style.animation = 'none'
+
+    let x = 0
+    let v = DRIFT
+    let held = false
+    let px = 0
+    let pt = 0
+    let last = 0
+    let raf = 0
+
+    const draw = () => {
+      const w = one.offsetWidth
+      if (!w) return
+      x = ((x % w) - w) % w
+      track.style.transform = `translate3d(${x}px, 0, 0)`
+    }
+
+    const tick = (t: number) => {
+      const dt = Math.min(50, t - (last || t)) / 1000
+      last = t
+      if (!held) {
+        v = DRIFT + (v - DRIFT) * Math.exp(-dt * 3)
+        x += v * dt
+      }
+      draw()
+      raf = requestAnimationFrame(tick)
+    }
+
+    wrap.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0) return
+      held = true
+      px = e.clientX
+      pt = e.timeStamp
+      v = 0
+      try {
+        wrap.setPointerCapture(e.pointerId)
+      } catch {}
+      wrap.classList.add('is-held')
+    })
+
+    wrap.addEventListener('pointermove', (e) => {
+      if (!held) return
+      const dx = e.clientX - px
+      const dt = Math.max(1, e.timeStamp - pt)
+      x += dx
+      v = v * 0.6 + (dx / dt) * 1000 * 0.4
+      px = e.clientX
+      pt = e.timeStamp
+    })
+
+    const drop = (e: PointerEvent) => {
+      if (!held) return
+      held = false
+      if (e.timeStamp - pt > 80) v = DRIFT
+      wrap.classList.remove('is-held')
+    }
+
+    wrap.addEventListener('pointerup', drop)
+    wrap.addEventListener('pointercancel', drop)
+
+    wrap.addEventListener(
+      'wheel',
+      (e) => {
+        const dx = e.shiftKey && !e.deltaX ? e.deltaY : e.deltaX
+        if (!dx) return
+        if (Math.abs(dx) <= Math.abs(e.shiftKey ? 0 : e.deltaY)) return
+        e.preventDefault()
+        x -= dx
+        v = DRIFT
+        draw()
+      },
+      { passive: false }
+    )
+
+    const io = new IntersectionObserver(([entry]) => {
+      cancelAnimationFrame(raf)
+      last = 0
+      if (entry.isIntersecting) raf = requestAnimationFrame(tick)
+    })
+    io.observe(wrap)
+    draw()
+  }
+</script>
