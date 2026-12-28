@@ -260,8 +260,8 @@
   .home-collage-canvas {
     position: relative;
     flex: none;
-    width: calc(3260px * var(--k));
-    height: calc(430px * var(--k));
+    width: calc(3320px * var(--k));
+    height: calc(690px * var(--k));
   }
 
   .home-collage-tile {
@@ -271,6 +271,7 @@
     width: calc(var(--w) * var(--k));
     height: calc(var(--h) * var(--k));
     transform: rotate(var(--r, 0deg));
+    z-index: var(--z, 1);
     overflow: hidden;
     border: 1px solid rgb(var(--color-line));
     border-radius: calc(16px * var(--k));
@@ -432,7 +433,7 @@
     position: absolute;
     left: calc(var(--x) * var(--k));
     top: calc(var(--y) * var(--k));
-    z-index: 2;
+    z-index: 6;
     padding: max(4px, calc(6px * var(--k))) max(7px, calc(10px * var(--k)));
     border-radius: 999px;
     background-color: rgb(var(--tag-bg));
