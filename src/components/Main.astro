@@ -6,6 +6,7 @@ import tabstashCover from '../images/projects/tabstash.png'
 import linkoiCover from '../images/projects/linkoi.svg'
 import ScrambleText from './react/ScrambleText.tsx'
 import Status from './Status.astro'
+import LogoMark from './LogoMark.astro'
 import HomeCollage from './HomeCollage.astro'
 import { experiments } from '../data/experiments'
 import { getLangFromUrl, useTranslations } from '../i18n/utils'
@@ -235,7 +236,9 @@ const chipTones = [
   </div>
 
   <div class='home-panel contact-panel'>
-    <span class='contact-panel__avatar' aria-hidden='true'>🚀</span>
+    <span class='contact-panel__avatar' aria-hidden='true'>
+      <LogoMark class='h-7 w-7 text-accent' />
+    </span>
     <h2>{t('home.contact.title')}</h2>
     <a
       href='mailto:kuro@maisa.ai'
