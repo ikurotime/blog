@@ -595,7 +595,7 @@
       0 0.5em 0.8em -0.35em rgb(0 0 0 / 0.34),
       inset 0 0.05em 0 rgb(255 255 255 / 0.95),
       inset 0 -0.07em 0 rgb(0 0 0 / 0.08);
-    transform: rotate(-4deg);
+    transform: none;
     transition:
       transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
       box-shadow 0.35s ease;
