@@ -4,6 +4,8 @@ import { Image } from 'astro:assets'
 import kitmoCover from '../images/projects/kitmo.png'
 import kitmoCoverEs from '../images/projects/kitmo-es.png'
 import twitterPfp from '../images/profile/twitter-pfp.png'
+import maisaMark from '../images/maisa/maisa-mark.svg'
+import maisaPreview from '../images/maisa/maisa-preview.webp'
 import tabstashCover from '../images/projects/tabstash.png'
 import linkoiCover from '../images/projects/linkoi.svg'
 import spainStartupsCover from '../images/projects/spainstartups.jpg'
@@ -107,6 +109,7 @@ const projects = [
 ]
 
 const bio = t('hero.bio').replace('{years}', String(years))
+const [bioBefore, bioAfter] = bio.split('{maisa}')
 
 const media = [
   { label: 'GitHub', href: 'https://github.com/ikurotime' },
@@ -161,7 +164,33 @@ const chipTones = [
   class='home-statement reveal'
   style='--reveal-delay: 120ms'
 >
-  {bio}
+  {bioBefore}<a
+    class='maisa-inline'
+    href='https://maisa.ai'
+    target='_blank'
+    rel='noreferrer'
+  >
+    <span class='maisa-logo-card' aria-hidden='true'>
+      <img src={maisaMark.src} alt='' loading='lazy' decoding='async' />
+    </span>
+    <span class='maisa-name'>Maisa</span>
+    <span class='maisa-popover' aria-hidden='true'>
+      <span class='maisa-popover-window'>
+        <Image
+          src={maisaPreview}
+          alt=''
+          widths={[360, 720]}
+          sizes='(min-width: 640px) 360px, 76vw'
+          format='webp'
+          loading='lazy'
+        />
+      </span>
+      <span class='maisa-popover-caption'>
+        maisa.ai
+        <span aria-hidden='true'>↗</span>
+      </span>
+    </span>
+  </a>{bioAfter}
 </p>
 
 <section
