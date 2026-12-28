@@ -8,12 +8,13 @@ import tabstashCover from '../images/projects/tabstash.png'
 import tabstashPreview from '../images/projects/tabstash-preview.png'
 import linkoiCover from '../images/projects/linkoi.svg'
 import reactLogo from '../images/blog/react-logo.png'
+import spainStartupsCover from '../images/projects/spainstartups.jpg'
 import twitterPfp from '../images/profile/twitter-pfp.png'
 import githubAvatar from '../images/profile/github-avatar.png'
-import ghGeoWeather from '../images/github/geoweather.png'
-import ghRustForJs from '../images/github/rust-for-js-devs.png'
-import ghPostSnaps from '../images/github/postsnaps.png'
-import spainStartupsCover from '../images/projects/spainstartups.jpg'
+import ytRust from '../images/social/yt-rust.jpg'
+import ytTutorials from '../images/social/yt-tutorials.jpg'
+import tweetLastVideo from '../images/social/tweet-lastvideo.jpg'
+import tweetMindset from '../images/social/tweet-mindset.jpg'
 
 interface Props {
   language: 'en' | 'es'
@@ -27,39 +28,39 @@ const githubMeta =
   language === 'es' ? '94 repos · 227 seguidores' : '94 repos · 227 followers'
 
 const chips = [
-  { text: 'React', tone: 'tag-tone-sky', x: 345, y: 26, r: '-8deg' },
-  { text: 'UX/UI', tone: 'tag-tone-mint', x: 610, y: 286, r: '5deg' },
-  { text: 'TypeScript', tone: 'tag-tone-yel', x: 704, y: 528, r: '-4deg' },
+  { text: 'UX/UI', tone: 'tag-tone-mint', x: 320, y: 80, r: '-5deg' },
+  { text: 'Cloudflare', tone: 'tag-tone-lav', x: 40, y: 500, r: '-4deg' },
+  { text: 'React', tone: 'tag-tone-sky', x: 700, y: 300, r: '4deg' },
+  { text: 'TypeScript', tone: 'tag-tone-yel', x: 1020, y: 232, r: '-3deg' },
   {
     text: language === 'es' ? 'Código abierto' : 'Open source',
     tone: 'tag-tone-pink',
-    x: 1130,
-    y: 18,
+    x: 1230,
+    y: 60,
     r: '4deg'
   },
-  { text: 'Cloudflare', tone: 'tag-tone-lav', x: 1030, y: 566, r: '-5deg' },
-  { text: 'GitHub', tone: 'tag-tone-lav', x: 1500, y: 24, r: '-4deg' },
-  { text: 'Vim', tone: 'tag-tone-sky', x: 1412, y: 432, r: '6deg' },
-  { text: '227 followers', tone: 'tag-tone-mint', x: 1640, y: 470, r: '-3deg' },
-  { text: 'Valencia', tone: 'tag-tone-yel', x: 1770, y: 8, r: '3deg' },
-  { text: 'Rust', tone: 'tag-tone-pink', x: 2080, y: 235, r: '5deg' },
-  { text: '★ 49', tone: 'tag-tone-yel', x: 1870, y: 518, r: '-6deg' },
-  { text: 'Astro', tone: 'tag-tone-sky', x: 2146, y: 560, r: '3deg' },
-  { text: 'Go', tone: 'tag-tone-mint', x: 2330, y: 340, r: '-4deg' },
-  { text: 'Neovim', tone: 'tag-tone-lav', x: 2705, y: 438, r: '5deg' },
-  { text: 'C', tone: 'tag-tone-yel', x: 3030, y: 92, r: '-4deg' },
-  { text: 'Canvas', tone: 'tag-tone-sky', x: 3176, y: 348, r: '4deg' },
+  { text: 'GitHub', tone: 'tag-tone-lav', x: 1400, y: 275, r: '-2deg' },
+  { text: 'Vim', tone: 'tag-tone-sky', x: 1710, y: 245, r: '5deg' },
+  { text: '227 followers', tone: 'tag-tone-mint', x: 1220, y: 150, r: '-3deg' },
+  { text: 'Valencia', tone: 'tag-tone-yel', x: 1900, y: 270, r: '3deg' },
+  { text: 'Rust', tone: 'tag-tone-pink', x: 2310, y: 60, r: '4deg' },
+  { text: '★ 49', tone: 'tag-tone-yel', x: 1880, y: 730, r: '-4deg' },
+  { text: 'Astro', tone: 'tag-tone-sky', x: 2870, y: 40, r: '3deg' },
+  { text: 'Go', tone: 'tag-tone-mint', x: 2930, y: 690, r: '-3deg' },
+  { text: 'Neovim', tone: 'tag-tone-lav', x: 1810, y: 760, r: '4deg' },
+  { text: 'C', tone: 'tag-tone-yel', x: 2990, y: 80, r: '-4deg' },
+  { text: 'Canvas', tone: 'tag-tone-sky', x: 3040, y: 290, r: '3deg' },
   {
     text: language === 'es' ? '1.344 startups' : '1,344 startups',
     tone: 'tag-tone-pink',
-    x: 3380,
-    y: 62,
-    r: '-4deg'
+    x: 3100,
+    y: 600,
+    r: '-3deg'
   },
-  { text: 'YouTube', tone: 'tag-tone-pink', x: 2340, y: 548, r: '4deg' },
-  { text: 'Instagram', tone: 'tag-tone-yel', x: 2760, y: 535, r: '-4deg' },
-  { text: 'TikTok', tone: 'tag-tone-sky', x: 3050, y: 548, r: '3deg' },
-  { text: 'X', tone: 'tag-tone-lav', x: 3340, y: 418, r: '-3deg' }
+  { text: 'YouTube', tone: 'tag-tone-pink', x: 2420, y: 580, r: '4deg' },
+  { text: 'Instagram', tone: 'tag-tone-yel', x: 2935, y: 575, r: '-4deg' },
+  { text: 'TikTok', tone: 'tag-tone-sky', x: 2450, y: 720, r: '3deg' },
+  { text: 'X', tone: 'tag-tone-lav', x: 2390, y: 620, r: '-3deg' }
 ]
 ---
 
@@ -70,7 +71,7 @@ const chips = [
         <div class='home-collage-canvas'>
           <span
             class='home-collage-tile'
-            style='--x:28px;--y:152px;--w:430px;--h:240px;--r:-6deg;--z:2'
+            style='--x:30px;--y:190px;--w:430px;--h:240px;--r:-5deg;--z:2'
           >
             <Image
               src={kitmoShowcase}
@@ -84,7 +85,7 @@ const chips = [
 
           <div
             class='home-collage-tile home-collage-terminal'
-            style='--x:392px;--y:58px;--w:300px;--h:192px;--r:4deg;--z:4'
+            style='--x:500px;--y:70px;--w:300px;--h:190px;--r:4deg;--z:3'
           >
             <span class='dots'>
               <span style='background:#e26d5c'></span>
@@ -105,7 +106,7 @@ const chips = [
 
           <span
             class='home-collage-tile home-collage-tile--round home-collage-react'
-            style='--x:360px;--y:400px;--w:160px;--h:160px;--r:-8deg;--z:3'
+            style='--x:520px;--y:400px;--w:160px;--h:160px;--r:-6deg;--z:2'
           >
             <Image
               src={reactLogo}
@@ -119,22 +120,8 @@ const chips = [
           </span>
 
           <span
-            class='home-collage-tile'
-            style='--x:720px;--y:242px;--w:470px;--h:250px;--r:5deg;--z:2'
-          >
-            <Image
-              src={tabstashCover}
-              alt=''
-              widths={[470, 940]}
-              sizes='(min-width: 900px) 470px, 330px'
-              format='webp'
-              loading='lazy'
-            />
-          </span>
-
-          <span
             class='home-collage-tile home-collage-tile--contain'
-            style='--x:760px;--y:48px;--w:330px;--h:170px;--r:-7deg;--z:3'
+            style='--x:860px;--y:40px;--w:330px;--h:170px;--r:-5deg;--z:2'
           >
             <img
               src={linkoiCover.src}
@@ -144,9 +131,23 @@ const chips = [
             />
           </span>
 
+          <span
+            class='home-collage-tile'
+            style='--x:850px;--y:280px;--w:460px;--h:245px;--r:4deg;--z:2'
+          >
+            <Image
+              src={tabstashCover}
+              alt=''
+              widths={[460, 920]}
+              sizes='(min-width: 900px) 460px, 320px'
+              format='webp'
+              loading='lazy'
+            />
+          </span>
+
           <div
             class='home-collage-tile home-collage-stat'
-            style='--x:1140px;--y:100px;--w:220px;--h:190px;--r:7deg;--z:3'
+            style='--x:1360px;--y:60px;--w:220px;--h:190px;--r:6deg;--z:2'
           >
             <strong>6+</strong>
             <span>
@@ -157,8 +158,22 @@ const chips = [
           </div>
 
           <span
+            class='home-collage-tile home-collage-tile--round'
+            style='--x:1660px;--y:60px;--w:170px;--h:170px;--r:-6deg;--z:2'
+          >
+            <Image
+              src={twitterPfp}
+              alt=''
+              widths={[170, 340]}
+              sizes='170px'
+              format='webp'
+              loading='lazy'
+            />
+          </span>
+
+          <span
             class='home-collage-tile'
-            style='--x:1150px;--y:332px;--w:410px;--h:230px;--r:-5deg;--z:4'
+            style='--x:1360px;--y:330px;--w:410px;--h:230px;--r:-4deg;--z:2'
           >
             <Image
               src={kitmoBlog}
@@ -170,23 +185,9 @@ const chips = [
             />
           </span>
 
-          <span
-            class='home-collage-tile home-collage-tile--round'
-            style='--x:1560px;--y:34px;--w:180px;--h:180px;--r:-6deg;--z:4'
-          >
-            <Image
-              src={twitterPfp}
-              alt=''
-              widths={[180, 360]}
-              sizes='180px'
-              format='webp'
-              loading='lazy'
-            />
-          </span>
-
           <div
             class='home-collage-tile home-collage-github'
-            style='--x:1370px;--y:206px;--w:280px;--h:202px;--r:4deg;--z:5'
+            style='--x:1380px;--y:590px;--w:280px;--h:202px;--r:3deg;--z:2'
           >
             <Image
               src={githubAvatar}
@@ -208,65 +209,34 @@ const chips = [
             </div>
           </div>
 
-          <span
-            class='home-collage-tile'
-            style='--x:1700px;--y:44px;--w:350px;--h:185px;--r:7deg;--z:3'
+          <div
+            class='home-collage-tile home-collage-tweet'
+            style='--x:880px;--y:600px;--w:330px;--h:190px;--r:-2deg;--z:2'
           >
-            <Image
-              src={ghRustForJs}
-              alt=''
-              widths={[350, 700]}
-              sizes='(min-width: 900px) 350px, 240px'
-              format='webp'
-              loading='lazy'
-            />
-          </span>
+            <div class='tw-head'>
+              <Image
+                src={twitterPfp}
+                alt=''
+                widths={[80, 160]}
+                sizes='38px'
+                format='webp'
+                loading='lazy'
+              />
+              <span class='tw-name'>
+                <strong>Kuro</strong>
+                <span>@ikurotime</span>
+              </span>
+              <span class='tw-x'>X</span>
+            </div>
+            <p>
+              dudo que las webs personales tengan relevancia como antes, pero
+              por tradición y costumbre, actualizaré la mia
+            </p>
+          </div>
 
           <span
-            class='home-collage-tile'
-            style='--x:1720px;--y:256px;--w:400px;--h:210px;--r:-5deg;--z:2'
-          >
-            <Image
-              src={ghGeoWeather}
-              alt=''
-              widths={[400, 800]}
-              sizes='(min-width: 900px) 400px, 280px'
-              format='webp'
-              loading='lazy'
-            />
-          </span>
-
-          <span
-            class='home-collage-tile'
-            style='--x:2120px;--y:92px;--w:420px;--h:230px;--r:5deg;--z:3'
-          >
-            <Image
-              src={kitmoCoverEs}
-              alt=''
-              widths={[420, 840]}
-              sizes='(min-width: 900px) 420px, 290px'
-              format='webp'
-              loading='lazy'
-            />
-          </span>
-
-          <span
-            class='home-collage-tile'
-            style='--x:2160px;--y:358px;--w:350px;--h:175px;--r:4deg;--z:4'
-          >
-            <Image
-              src={ghPostSnaps}
-              alt=''
-              widths={[350, 700]}
-              sizes='(min-width: 900px) 350px, 240px'
-              format='webp'
-              loading='lazy'
-            />
-          </span>
-
-          <span
-            class='home-collage-tile'
-            style='--x:2580px;--y:56px;--w:200px;--h:340px;--r:-6deg;--z:4'
+            class='home-collage-tile home-collage-tile--round'
+            style='--x:1850px;--y:360px;--w:200px;--h:200px;--r:4deg;--z:2'
           >
             <img
               src={kitmoSetup.src}
@@ -277,8 +247,73 @@ const chips = [
           </span>
 
           <span
+            class='home-collage-tile home-collage-video'
+            style='--x:1880px;--y:30px;--w:380px;--h:214px;--r:-3deg;--z:2'
+          >
+            <Image
+              src={ytRust}
+              alt=''
+              widths={[380, 760]}
+              sizes='(min-width: 900px) 380px, 270px'
+              format='webp'
+              loading='lazy'
+            />
+            <span class='play' aria-hidden='true'>
+              <svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z' /></svg>
+            </span>
+            <span class='meta'>YouTube · @ikurotime</span>
+          </span>
+
+          <span
             class='home-collage-tile'
-            style='--x:2820px;--y:176px;--w:258px;--h:310px;--r:6deg;--z:2'
+            style='--x:2140px;--y:300px;--w:430px;--h:226px;--r:5deg;--z:2'
+          >
+            <Image
+              src={spainStartupsCover}
+              alt=''
+              widths={[430, 860]}
+              sizes='(min-width: 900px) 430px, 300px'
+              format='webp'
+              loading='lazy'
+            />
+          </span>
+
+          <span
+            class='home-collage-tile home-collage-media-x'
+            style='--x:2440px;--y:40px;--w:380px;--h:214px;--r:4deg;--z:2'
+          >
+            <Image
+              src={ytTutorials}
+              alt=''
+              widths={[380, 760]}
+              sizes='(min-width: 900px) 380px, 270px'
+              format='webp'
+              loading='lazy'
+            />
+            <span class='play' aria-hidden='true'>
+              <svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z' /></svg>
+            </span>
+            <span class='meta'>YouTube · @ikurotime</span>
+          </span>
+
+          <span
+            class='home-collage-tile home-collage-media-x'
+            style='--x:2130px;--y:590px;--w:230px;--h:300px;--r:5deg;--z:2'
+          >
+            <Image
+              src={tweetLastVideo}
+              alt=''
+              widths={[230, 460]}
+              sizes='(min-width: 900px) 230px, 170px'
+              format='webp'
+              loading='lazy'
+            />
+            <span class='xbadge' aria-hidden='true'>X</span>
+          </span>
+
+          <span
+            class='home-collage-tile'
+            style='--x:2650px;--y:330px;--w:258px;--h:310px;--r:5deg;--z:2'
           >
             <Image
               src={tabstashPreview}
@@ -291,17 +326,19 @@ const chips = [
           </span>
 
           <span
-            class='home-collage-tile'
-            style='--x:3120px;--y:96px;--w:430px;--h:226px;--r:5deg;--z:3'
+            class='home-collage-tile home-collage-video'
+            style='--x:3020px;--y:360px;--w:320px;--h:180px;--r:4deg;--z:2'
           >
             <Image
-              src={spainStartupsCover}
+              src={tweetMindset}
               alt=''
-              widths={[430, 860]}
-              sizes='(min-width: 900px) 430px, 300px'
+              widths={[320, 640]}
+              sizes='(min-width: 900px) 320px, 230px'
               format='webp'
               loading='lazy'
             />
+            <span class='xbadge' aria-hidden='true'>X</span>
+            <span class='meta'>X · @ikurotime</span>
           </span>
 
           {chips.map((chip) => (
