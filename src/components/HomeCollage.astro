@@ -1,16 +1,26 @@
 ---
 import { Image } from 'astro:assets'
 import kitmoCover from '../images/projects/kitmo.png'
+import kitmoCoverEs from '../images/projects/kitmo-es.png'
+import kitmoBlog from '../images/projects/kitmo-blog.png'
 import tabstashCover from '../images/projects/tabstash.png'
-import kitmoPreview from '../images/projects/kitmo-preview.jpg'
 import linkoiCover from '../images/projects/linkoi.svg'
 import reactLogo from '../images/blog/react-logo.png'
+import twitterPfp from '../images/profile/twitter-pfp.png'
+import githubAvatar from '../images/profile/github-avatar.png'
+import ghGeoWeather from '../images/github/geoweather.png'
+import ghRustForJs from '../images/github/rust-for-js-devs.png'
 
 interface Props {
   language: 'en' | 'es'
 }
 
 const { language } = Astro.props as Props
+const kitmoShowcase = language === 'es' ? kitmoCoverEs : kitmoCover
+const followersLabel =
+  language === 'es' ? '227 seguidores' : '227 followers'
+const githubMeta =
+  language === 'es' ? '94 repos · 227 seguidores' : '94 repos · 227 followers'
 
 const chips = [
   { text: 'React', tone: 'tag-tone-sky', x: 410, y: 30, r: '-3deg' },
@@ -25,13 +35,10 @@ const chips = [
   },
   { text: 'Cloudflare', tone: 'tag-tone-lav', x: 1560, y: 262, r: '-2deg' },
   { text: 'Vim', tone: 'tag-tone-sky', x: 1850, y: 302, r: '3deg' },
-  {
-    text: language === 'es' ? 'Valencia' : 'Valencia',
-    tone: 'tag-tone-yel',
-    x: 2080,
-    y: 292,
-    r: '-2deg'
-  }
+  { text: 'Valencia', tone: 'tag-tone-yel', x: 2080, y: 292, r: '-2deg' },
+  { text: 'GitHub', tone: 'tag-tone-lav', x: 2245, y: 242, r: '-2deg' },
+  { text: followersLabel, tone: 'tag-tone-mint', x: 2440, y: 244, r: '2deg' },
+  { text: '★ 49', tone: 'tag-tone-yel', x: 3188, y: 160, r: '-2deg' }
 ]
 ---
 
@@ -45,7 +52,7 @@ const chips = [
             style='--x:20px;--y:70px;--w:380px;--h:214px;--r:-4deg'
           >
             <Image
-              src={kitmoCover}
+              src={kitmoShowcase}
               alt=''
               widths={[400, 760]}
               sizes='(min-width: 900px) 380px, 270px'
@@ -133,10 +140,76 @@ const chips = [
             style='--x:1850px;--y:55px;--w:380px;--h:210px;--r:4deg'
           >
             <Image
-              src={kitmoPreview}
+              src={kitmoBlog}
               alt=''
               widths={[400, 760]}
               sizes='(min-width: 900px) 380px, 270px'
+              format='webp'
+              loading='lazy'
+            />
+          </span>
+
+          <span
+            class='home-collage-tile home-collage-tile--round'
+            style='--x:2240px;--y:50px;--w:170px;--h:170px;--r:-5deg'
+          >
+            <Image
+              src={twitterPfp}
+              alt=''
+              widths={[170, 340]}
+              sizes='170px'
+              format='webp'
+              loading='lazy'
+            />
+          </span>
+
+          <div
+            class='home-collage-tile home-collage-github'
+            style='--x:2440px;--y:45px;--w:300px;--h:185px;--r:2deg'
+          >
+            <Image
+              src={githubAvatar}
+              alt=''
+              widths={[140, 280]}
+              sizes='(min-width: 900px) 64px, 44px'
+              format='webp'
+              loading='lazy'
+            />
+            <div class='gh-text'>
+              <span class='gh-handle'>@ikurotime</span>
+              <span class='gh-meta'>{githubMeta}</span>
+              <span class='gh-repo-line'>
+                GeoWeather <b>★ 49</b>
+              </span>
+              <span class='gh-repo-line'>
+                rust-for-js-devs <b>★ 13</b>
+              </span>
+            </div>
+          </div>
+
+          <span
+            class='home-collage-tile'
+            style='--x:2780px;--y:35px;--w:400px;--h:200px;--r:-3deg'
+          >
+            <Image
+              src={ghGeoWeather}
+              alt=''
+              widths={[400, 800]}
+              sizes='(min-width: 900px) 400px, 280px'
+              format='webp'
+              loading='lazy'
+            />
+          </span>
+
+          <span
+            class='home-collage-tile'
+            style='--x:2780px;--y:245px;--w:340px;--h:170px;--r:2deg'
+          >
+            <Image
+              src={ghRustForJs}
+              alt=''
+              widths={[340, 680]}
+              sizes='(min-width: 900px) 340px, 240px'
               format='webp'
               loading='lazy'
             />

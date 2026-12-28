@@ -250,7 +250,7 @@
   .home-collage-track {
     display: flex;
     width: max-content;
-    animation: home-collage-drift 72s linear infinite;
+    animation: home-collage-drift 96s linear infinite;
   }
 
   .home-collage:hover .home-collage-track {
@@ -260,7 +260,7 @@
   .home-collage-canvas {
     position: relative;
     flex: none;
-    width: calc(2280px * var(--k));
+    width: calc(3260px * var(--k));
     height: calc(430px * var(--k));
   }
 
@@ -303,6 +303,62 @@
 
   html.dark .home-collage-react {
     background-color: #1f2d22;
+  }
+
+  .home-collage-tile.home-collage-github {
+    display: flex;
+    align-items: center;
+    gap: max(8px, calc(14px * var(--k)));
+    padding: calc(20px * var(--k));
+    background-color: rgb(var(--color-surface));
+  }
+
+  .home-collage-tile.home-collage-github img {
+    flex: none;
+    width: max(36px, calc(62px * var(--k)));
+    height: max(36px, calc(62px * var(--k)));
+    border-radius: 999px;
+    object-fit: cover;
+  }
+
+  .home-collage-github .gh-text {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: max(1px, calc(2px * var(--k)));
+  }
+
+  .home-collage-github .gh-handle {
+    color: rgb(var(--color-ink));
+    font-size: max(11px, calc(16px * var(--k)));
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+
+  .home-collage-github .gh-meta {
+    color: rgb(var(--color-muted));
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+      monospace;
+    font-size: max(8px, calc(10px * var(--k)));
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+
+  .home-collage-github .gh-repo-line {
+    margin-top: max(1px, calc(3px * var(--k)));
+    color: rgb(var(--color-muted));
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+      monospace;
+    font-size: max(7px, calc(9px * var(--k)));
+    line-height: 1.35;
+    white-space: nowrap;
+  }
+
+  .home-collage-github .gh-repo-line b {
+    color: rgb(var(--color-accent));
+    font-weight: 600;
   }
 
   .home-collage-stat {
@@ -705,14 +761,20 @@
   }
 
   .contact-panel__avatar {
-    display: grid;
-    place-items: center;
+    display: block;
+    overflow: hidden;
     width: 64px;
     height: 64px;
     border-radius: 999px;
     background-color: rgb(var(--color-surface));
-    font-size: 28px;
     box-shadow: 0 8px 24px -12px rgb(0 0 0 / 0.25);
+  }
+
+  .contact-panel__avatar img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
 
   .contact-panel h2 {
