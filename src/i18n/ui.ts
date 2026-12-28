@@ -11,7 +11,7 @@ export const ui = {
     'hero.location': 'Valencia, Spain',
     'hero.status': 'Available for work',
     'hero.bio':
-      "I'm a software engineer at {maisa} with {years}+ years of experience building things on the web. I care about open source, great UX/UI, and a good napolitan pizza. Also a vim user, btw.",
+      "I'm a software engineer at {maisa} with {years}+ years of experience building things on the web. I care about open source, great UX/UI, and a good napolitan pizza. Also a {vim}, btw.",
     'section.projects': 'Selected work',
     'nav.home': 'Home',
     'nav.experiments': 'Experiments',
@@ -43,7 +43,7 @@ export const ui = {
     'hero.location': 'Valencia, España',
     'hero.status': 'Disponible para trabajar',
     'hero.bio':
-      'Soy un ingeniero de software en {maisa} con +{years} años de experiencia construyendo cosas en la web. Me gusta el código abierto, el buen diseño UX/UI y una buena pizza napolitana. Vim user, por cierto.',
+      'Soy un ingeniero de software en {maisa} con +{years} años de experiencia construyendo cosas en la web. Me gusta el código abierto, el buen diseño UX/UI y una buena pizza napolitana. {vim}, por cierto.',
     'section.projects': 'Trabajos seleccionados',
     'nav.home': 'Inicio',
     'nav.experiments': 'Experimentos',

@@ -109,7 +109,9 @@ const projects = [
 ]
 
 const bio = t('hero.bio').replace('{years}', String(years))
-const [bioBefore, bioAfter] = bio.split('{maisa}')
+const [bioBefore, bioRest] = bio.split('{maisa}')
+const [bioMiddle, bioAfter] = bioRest.split('{vim}')
+const vimLabel = lang === 'es' ? 'Vim user' : 'vim user'
 
 const media = [
   { label: 'GitHub', href: 'https://github.com/ikurotime' },
@@ -190,7 +192,12 @@ const chipTones = [
         <span aria-hidden='true'>↗</span>
       </span>
     </span>
-  </a>{bioAfter}
+  </a>{bioMiddle}<a
+    class='bio-inline-link'
+    href='https://github.com/ikurotime/dotfiles'
+    target='_blank'
+    rel='noreferrer'
+  >{vimLabel}</a>{bioAfter}
 </p>
 
 <section
@@ -315,7 +322,7 @@ const chipTones = [
     </a>
     <div class='flex flex-col items-center gap-2'>
       <span
-        class='font-mono text-[10px] uppercase tracking-[0.16em] opacity-60'
+        class='font-mono text-[10px] tracking-[0.06em] opacity-60'
       >
         {t('social.follow')} · @ikurotime
       </span>
