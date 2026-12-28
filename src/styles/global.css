@@ -595,7 +595,7 @@
       0 0.5em 0.8em -0.35em rgb(0 0 0 / 0.34),
       inset 0 0.05em 0 rgb(255 255 255 / 0.95),
       inset 0 -0.07em 0 rgb(0 0 0 / 0.08);
-    transform: perspective(650px) rotateX(10deg) rotateY(-4deg);
+    transform: rotate(-4deg);
     transition:
       transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
       box-shadow 0.35s ease;
@@ -610,8 +610,7 @@
 
   .maisa-inline:hover .maisa-logo-card,
   .maisa-inline:focus-visible .maisa-logo-card {
-    transform: perspective(650px) rotateX(30deg) rotateY(0deg)
-      translateY(-0.04em) scale(1.04);
+    transform: rotate(30deg) translateY(-0.03em) scale(1.04);
     box-shadow:
       0 0.16em 0 rgb(0 0 0 / 0.18),
       0 0.72em 1.05em -0.38em rgb(0 0 0 / 0.42),
@@ -800,26 +799,6 @@
   .home-section {
     width: min(1040px, calc(100vw - 40px));
     margin: 0 auto;
-  }
-
-  .section-eyebrow {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    margin: 0 0 1.5rem;
-    color: rgb(var(--color-muted));
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
-      monospace;
-    font-size: 0.75rem;
-    letter-spacing: 0.04em;
-  }
-
-  .section-eyebrow::before {
-    content: '';
-    width: 6px;
-    height: 6px;
-    border-radius: 999px;
-    background-color: rgb(var(--color-accent));
   }
 
   /* Staggered work showcase. */

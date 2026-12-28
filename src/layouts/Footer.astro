@@ -57,13 +57,7 @@ const socials = [
       </div>
     </div>
 
-    <nav aria-labelledby='footer-pages'>
-      <p
-        id='footer-pages'
-        class='mb-3 font-mono text-[11px] tracking-[0.04em] text-muted'
-      >
-        {t('footer.pages')}
-      </p>
+    <nav aria-label={t('footer.pages')}>
       <ul class='flex flex-col gap-2 text-sm'>
         {
           pages.map((page) => (
@@ -80,13 +74,7 @@ const socials = [
       </ul>
     </nav>
 
-    <nav aria-labelledby='footer-elsewhere'>
-      <p
-        id='footer-elsewhere'
-        class='mb-3 font-mono text-[11px] tracking-[0.04em] text-muted'
-      >
-        {t('footer.elsewhere')}
-      </p>
+    <nav aria-label={t('footer.elsewhere')}>
       <ul class='flex flex-col gap-2 text-sm'>
         {
           socials.map((social) => (
@@ -106,13 +94,7 @@ const socials = [
       </ul>
     </nav>
 
-    <div aria-labelledby='footer-contact'>
-      <p
-        id='footer-contact'
-        class='mb-3 font-mono text-[11px] tracking-[0.04em] text-muted'
-      >
-        {t('footer.contact')}
-      </p>
+    <div aria-label={t('footer.contact')}>
       <ul class='flex flex-col gap-2 text-sm'>
         <li>
           <a

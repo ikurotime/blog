@@ -71,10 +71,7 @@ const tagTones = [
         }
       </header>
 
-      <section class='mt-12' aria-labelledby='demo-heading'>
-        <h2 id='demo-heading' class='section-eyebrow'>
-          {t('experiments.demo')}
-        </h2>
+      <section class='mt-12' aria-label={t('experiments.demo')}>
         <div
           class='flex min-h-[240px] items-center justify-center rounded-2xl border border-line bg-surface px-6 py-16 sm:px-10'
         >
@@ -82,10 +79,7 @@ const tagTones = [
         </div>
       </section>
 
-      <section class='mt-12' aria-labelledby='code-heading'>
-        <h2 id='code-heading' class='section-eyebrow'>
-          {t('experiments.code')}
-        </h2>
+      <section class='mt-12' aria-label={t('experiments.code')}>
         <CodeTabs files={exp.files} />
       </section>
 
