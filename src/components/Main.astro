@@ -2,11 +2,12 @@
 import { getCollection } from 'astro:content'
 import { Image } from 'astro:assets'
 import kitmoCover from '../images/projects/kitmo.png'
+import kitmoCoverEs from '../images/projects/kitmo-es.png'
+import twitterPfp from '../images/profile/twitter-pfp.png'
 import tabstashCover from '../images/projects/tabstash.png'
 import linkoiCover from '../images/projects/linkoi.svg'
 import ScrambleText from './react/ScrambleText.tsx'
 import Status from './Status.astro'
-import LogoMark from './LogoMark.astro'
 import HomeCollage from './HomeCollage.astro'
 import { experiments } from '../data/experiments'
 import { getLangFromUrl, useTranslations } from '../i18n/utils'
@@ -41,11 +42,11 @@ const projects = [
       lang === 'es'
         ? 'Prepara, adapta y programa contenido para tus redes desde un mismo lugar.'
         : 'Prepare, adapt, and schedule content across social channels in one place.',
-    cover: kitmoCover,
+    cover: lang === 'es' ? kitmoCoverEs : kitmoCover,
     previewAlt:
       lang === 'es'
-        ? 'Vista del calendario de publicaciones de Kitmo.'
-        : 'Kitmo publishing calendar preview.',
+        ? 'Publica como si tuvieras un equipo — ilustración de Kitmo.'
+        : 'Post like you have a team — Kitmo hero illustration.',
     tags: ['React'],
     href: 'https://kitmo.app',
     contain: false
@@ -236,8 +237,15 @@ const chipTones = [
   </div>
 
   <div class='home-panel contact-panel'>
-    <span class='contact-panel__avatar' aria-hidden='true'>
-      <LogoMark class='h-7 w-7 text-accent' />
+    <span class='contact-panel__avatar'>
+      <Image
+        src={twitterPfp}
+        alt='David Huertas'
+        width={64}
+        height={64}
+        format='webp'
+        loading='lazy'
+      />
     </span>
     <h2>{t('home.contact.title')}</h2>
     <a
