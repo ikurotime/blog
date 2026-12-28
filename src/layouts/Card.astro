@@ -9,17 +9,17 @@ const { title, description, pubDate } = Astro.props as Props
 ---
 
 <article
-  class='group -mx-3 flex flex-col gap-1 rounded-xl border-b border-line px-3 py-4 transition-colors hover:border-accent/40 hover:bg-surface'
+  class='group flex flex-col gap-1 border-b border-line py-4 transition-colors hover:border-ink/40'
 >
   <div class='flex items-baseline justify-between gap-4'>
     <h3
-      class='text-[15px] font-medium text-ink transition-colors group-hover:text-accent'
+      class='text-[15px] font-medium text-ink transition-transform group-hover:translate-x-0.5'
     >
       {title}
     </h3>
     {
       pubDate && (
-        <time class='shrink-0 rounded-full bg-surface-2 px-2 py-0.5 font-mono text-[10px] text-muted'>
+        <time class='shrink-0 font-mono text-[11px] text-muted'>
           {pubDate}
         </time>
       )

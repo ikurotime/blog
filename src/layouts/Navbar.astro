@@ -9,6 +9,7 @@ const t = useTranslations(lang)
 const path = Astro.url.pathname
 const isExperiments = /\/experiments(\/|$)/.test(path)
 const current = isExperiments ? 'experiments' : 'home'
+const currentLabel = isExperiments ? t('nav.experiments') : t('nav.home')
 
 const tabs = [
   { id: 'home', label: t('nav.home'), href: `/${lang}/` },
@@ -21,45 +22,99 @@ const tabs = [
 ---
 
 <header
-  class='flex justify-between items-center gap-4 frame-pad py-5 text-sm reveal'
+  class='sticky top-0 z-40 w-full border-b border-line/60 bg-bg/80 backdrop-blur-xl reveal'
   style='--reveal-delay: 0ms'
 >
-  <div class='flex items-center gap-3 sm:gap-4'>
-    <a
-      href={`/${lang}/`}
-      class='group flex items-center gap-2 rounded-full bg-ink/[0.04] py-1 pl-2 pr-3 font-medium tracking-tight transition-colors hover:bg-ink/[0.07]'
-      aria-label='Home'
-    >
-      <span
-        class='inline-flex justify-center items-center w-6 h-6 font-mono text-[11px] group-hover:-rotate-6 transition-transform'
-        >🚀</span
+  <div
+    class='mx-auto flex h-16 w-full max-w-[1120px] items-center justify-between gap-3 px-4 sm:px-7'
+  >
+    <nav class='flex min-w-0 items-center gap-2' aria-label='Breadcrumb'>
+      <a
+        href={`/${lang}/`}
+        class='group flex items-center gap-2 rounded-full py-1 pl-1 pr-2.5 transition-colors hover:bg-ink/[0.04]'
+        aria-label='Home'
       >
-      <span class='hidden text-ink sm:inline'>kuro</span>
-    </a>
-    <nav
-      class='flex items-center gap-1 rounded-full bg-ink/[0.04] p-1 font-mono text-[11px] uppercase tracking-[0.14em]'
-      aria-label='Primary'
-    >
-      {
-        tabs.map((tab) => (
-          <a
-            href={tab.href}
-            aria-current={current === tab.id ? 'page' : undefined}
-            class:list={[
-              'rounded-full px-2.5 py-1 transition-colors sm:px-3',
-              current === tab.id
-                ? 'bg-surface text-ink shadow-[0_1px_2px_rgb(0_0_0/0.08)]'
-                : 'text-muted hover:bg-ink/[0.03] hover:text-ink'
-            ]}
-          >
-            {tab.label}
-          </a>
-        ))
-      }
+        <span
+          class='grid h-8 w-8 place-items-center rounded-full bg-accent-soft text-base transition-transform group-hover:-rotate-6'
+          >🚀</span
+        >
+        <span class='text-sm font-medium tracking-tight text-ink'>kuro</span>
+      </a>
+      <span class='text-muted/40' aria-hidden='true'>/</span>
+      <span class='hidden truncate text-sm text-muted sm:inline'>
+        {currentLabel}
+      </span>
     </nav>
+
+    <div class='flex items-center gap-2'>
+      <nav
+        class='flex items-center gap-0.5 rounded-full bg-ink/[0.05] p-1 font-mono text-[11px] uppercase tracking-[0.12em]'
+        aria-label='Primary'
+      >
+        {
+          tabs.map((tab) => (
+            <a
+              href={tab.href}
+              aria-current={current === tab.id ? 'page' : undefined}
+              aria-label={tab.label}
+              class:list={[
+                'inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 transition-colors sm:px-3',
+                current === tab.id
+                  ? 'bg-surface text-ink shadow-[0_1px_2px_rgb(0_0_0/0.08)]'
+                  : 'text-muted hover:bg-ink/[0.03] hover:text-ink'
+              ]}
+            >
+              {tab.id === 'home' ? (
+                <svg
+                  xmlns='http://www.w3.org/2000/svg'
+                  width='14'
+                  height='14'
+                  viewBox='0 0 24 24'
+                  fill='none'
+                  stroke='currentColor'
+                  stroke-width='2'
+                  stroke-linecap='round'
+                  stroke-linejoin='round'
+                  aria-hidden='true'
+                >
+                  <path d='m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z' />
+                  <path d='M9 22V12h6v10' />
+                </svg>
+              ) : (
+                <svg
+                  xmlns='http://www.w3.org/2000/svg'
+                  width='14'
+                  height='14'
+                  viewBox='0 0 24 24'
+                  fill='none'
+                  stroke='currentColor'
+                  stroke-width='2'
+                  stroke-linecap='round'
+                  stroke-linejoin='round'
+                  aria-hidden='true'
+                >
+                  <path d='M10 2v7.5L4.5 19a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9.5V2' />
+                  <path d='M8.5 2h7' />
+                  <path d='M7 16h10' />
+                </svg>
+              )}
+              <span class='hidden sm:inline'>{tab.label}</span>
+            </a>
+          ))
+        }
+      </nav>
+
+      <div
+        class='hidden items-center rounded-full bg-ink/[0.05] px-2.5 py-1.5 sm:flex'
+      >
+        <LanguagePicker />
+      </div>
+
+      <div
+        class='grid h-9 w-9 place-items-center rounded-full bg-ink/[0.05] transition-colors hover:bg-ink/[0.08]'
+      >
+        <DarkModeToggle />
+      </div>
+    </div>
   </div>
-  <nav class='flex items-center gap-4 text-muted'>
-    <LanguagePicker />
-    <DarkModeToggle />
-  </nav>
 </header>

@@ -5,14 +5,6 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        display: [
-          'Aleo Variable',
-          'Aleo',
-          'Georgia',
-          'Cambria',
-          'Times New Roman',
-          'serif'
-        ],
         sans: [
           'Inter Variable',
           'Inter',
