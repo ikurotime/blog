@@ -6,6 +6,7 @@ import kitmoCoverEs from '../images/projects/kitmo-es.png'
 import twitterPfp from '../images/profile/twitter-pfp.png'
 import tabstashCover from '../images/projects/tabstash.png'
 import linkoiCover from '../images/projects/linkoi.svg'
+import spainStartupsCover from '../images/projects/spainstartups.jpg'
 import ScrambleText from './react/ScrambleText.tsx'
 import Status from './Status.astro'
 import HomeCollage from './HomeCollage.astro'
@@ -83,6 +84,25 @@ const projects = [
     tags: ['TypeScript', 'Cloudflare'],
     href: 'https://linkoi.dev',
     contain: true
+  },
+  {
+    title: 'Spain Startups',
+    tagline:
+      lang === 'es'
+        ? 'Mapa pixelado de startups españolas'
+        : 'Pixel map of Spanish startups',
+    description:
+      lang === 'es'
+        ? 'Un mapa interactivo en pixel art de España donde cada startup tiene su propio edificio.'
+        : 'An interactive pixel-art map of Spain where every startup gets its own building.',
+    cover: spainStartupsCover,
+    previewAlt:
+      lang === 'es'
+        ? 'Mapa pixelado de España con el logo de Spain Startups.'
+        : 'Pixel-art map of Spain with the Spain Startups logo.',
+    tags: ['JavaScript', 'Canvas'],
+    href: 'https://spainstartups.dev',
+    contain: false
   }
 ]
 
