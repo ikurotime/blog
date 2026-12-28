@@ -229,6 +229,7 @@
     padding: 22px 0;
     overflow: clip;
     cursor: grab;
+    touch-action: pan-y;
     user-select: none;
     -webkit-user-select: none;
     -webkit-mask-image: linear-gradient(
@@ -245,6 +246,15 @@
       #000 96%,
       transparent
     );
+  }
+
+  .home-collage.is-held {
+    cursor: grabbing;
+  }
+
+  .home-collage img {
+    pointer-events: none;
+    -webkit-user-drag: none;
   }
 
   .home-collage-track {
@@ -1109,11 +1119,5 @@
 
   .home-collage-track {
     animation: none !important;
-  }
-
-  .home-collage {
-    overflow-x: auto;
-    -webkit-mask-image: none;
-    mask-image: none;
   }
 }
