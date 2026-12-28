@@ -500,35 +500,6 @@
     -webkit-line-clamp: 5;
   }
 
-  .home-collage-stat {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: calc(22px * var(--k));
-    border-color: transparent;
-    background-color: #d5cff8;
-    color: #33267e;
-  }
-
-  .home-collage-stat strong {
-    font-size: calc(52px * var(--k));
-    font-weight: 600;
-    line-height: 1;
-    letter-spacing: -0.04em;
-  }
-
-  .home-collage-stat span {
-    margin-top: calc(4px * var(--k));
-    font-size: max(9px, calc(13px * var(--k)));
-    line-height: 1.25;
-    opacity: 0.75;
-  }
-
-  html.dark .home-collage-stat {
-    background-color: #2c2751;
-    color: #d9d2ff;
-  }
-
   .home-collage-terminal {
     display: flex;
     flex-direction: column;
