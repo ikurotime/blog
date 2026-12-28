@@ -1,0 +1,137 @@
+<!DOCTYPE html><html class="bg-bg"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="generator" content="Astro v4.11.6"><link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📚</text></svg>"><head><!-- Primary Meta Tags --><title>You shouldn’t use Create React App</title><meta name="title" content="You shouldn’t use Create React App"><meta name="description" content="I still stand by this post today"><link rel="canonical" href="https://davidhuertas.dev/en/"><!-- The rest of your head content --><meta property="keywords" content="react, create-react-app, facebook create react app, cra or vite, vite vs cra, vite cra, create react app without create-react-app, create react app alternatives, create react app vs vite, create react app vs nextjs, create react app vs vite vs nextjs, create-react-app alternatives, alternatives to create react app, create react app alternative, should i use create react app, create-react-app not maintained anymore, don't use create react app, should i use create-react-app, cra alternatives, create-react-app is not maintained anymore"><!-- Open Graph Facebook -- !--><meta property="og:type" content="website"><meta property="og:url" content="https://davidhuertas.dev/en/posts/you-shouldnt-use-create-react-app/"><meta property="og:title" content="You shouldn’t use Create React App"><meta property="og:description" content="I still stand by this post today"><meta property="og:image" content="https://davidhuertas.dev/en/posts/you-shouldnt-use-create-react-app//og.png"><!-- Twitter --><meta property="twitter:card" content="summary_large_image"><meta property="twitter:url" content="https://davidhuertas.dev/en/posts/you-shouldnt-use-create-react-app/"><meta property="twitter:title" content="You shouldn’t use Create React App"><meta property="twitter:description" content="I still stand by this post today"><meta property="twitter:image" content="https://davidhuertas.dev/en/posts/you-shouldnt-use-create-react-app//og.png"><link rel="stylesheet" href="/_astro/_slug_.BRFw3tzG.css"><style>pre:has(>code){background-color:transparent!important;border:1px solid #e7e5e4!important;white-space:pre-wrap;padding:1em;border-radius:6px}html.dark pre:has(>code){background-color:#131313!important;border-color:#1f1f1f!important}html.dark .astro-code,html.dark .astro-code span{color:var(--shiki-dark)!important;background-color:var(--shiki-dark-bg)!important;font-style:var(--shiki-dark-font-style)!important;font-weight:var(--shiki-dark-font-weight)!important;-webkit-text-decoration:var(--shiki-dark-text-decoration)!important;text-decoration:var(--shiki-dark-text-decoration)!important}
+</style><style>.progress-container[data-astro-cid-jx4nc67j]{position:fixed;top:0;left:0;height:4px;width:100%;background:transparent;z-index:9999}.progress-bar[data-astro-cid-jx4nc67j]{height:100%;width:0%;background:linear-gradient(to right,#2a7e3b,#65ba74);transition:width .1s linear}
+</style><style>@font-face{font-family:Inter Variable;font-style:normal;font-display:swap;font-weight:100 900;src:url(/_astro/inter-cyrillic-ext-wght-normal.DIEz8p5i.woff2) format("woff2-variations");unicode-range:U+0460-052F,U+1C80-1C88,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}@font-face{font-family:Inter Variable;font-style:normal;font-display:swap;font-weight:100 900;src:url(/_astro/inter-cyrillic-wght-normal.BmJJXa8e.woff2) format("woff2-variations");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}@font-face{font-family:Inter Variable;font-style:normal;font-display:swap;font-weight:100 900;src:url(/_astro/inter-greek-ext-wght-normal.D5AYLNiq.woff2) format("woff2-variations");unicode-range:U+1F00-1FFF}@font-face{font-family:Inter Variable;font-style:normal;font-display:swap;font-weight:100 900;src:url(/_astro/inter-greek-wght-normal.DyIDNIyN.woff2) format("woff2-variations");unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}@font-face{font-family:Inter Variable;font-style:normal;font-display:swap;font-weight:100 900;src:url(/_astro/inter-vietnamese-wght-normal._GQuwPVU.woff2) format("woff2-variations");unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}@font-face{font-family:Inter Variable;font-style:normal;font-display:swap;font-weight:100 900;src:url(/_astro/inter-latin-ext-wght-normal.CN1pIXkb.woff2) format("woff2-variations");unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:Inter Variable;font-style:normal;font-display:swap;font-weight:100 900;src:url(/_astro/inter-latin-wght-normal.BgVq2Tq4.woff2) format("woff2-variations");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+</style><link rel="stylesheet" href="/_astro/global.CjaAdJcZ.css"><script src="/_astro/ProgressBar.astro_astro_type_script_index_0_lang.BiLom-3t.js" type="module"></script><script src="/_astro/DarkModeToggle.astro_astro_type_script_index_0_lang.AvUmV7Vt.js" type="module"></script><script src="/_astro/PostLayout.astro_astro_type_script_index_0_lang.CuGOg7Sl.js" type="module"></script></head><script>
+      ;(function () {
+        try {
+          const stored = localStorage.getItem('theme')
+          const prefersDark = window.matchMedia(
+            '(prefers-color-scheme: dark)'
+          ).matches
+          const theme = stored ? stored : prefersDark ? 'dark' : 'light'
+          if (theme === 'dark') document.documentElement.classList.add('dark')
+        } catch (_) {}
+      })()
+    </script></head> <body class="overflow-x-clip bg-bg font-sans text-ink antialiased"> <div class="progress-container" data-astro-cid-jx4nc67j> <div id="progress-bar" class="progress-bar" data-astro-cid-jx4nc67j></div> </div>  <header class="sticky top-0 z-40 w-full border-b border-line/60 bg-bg/80 backdrop-blur-xl reveal" style="--reveal-delay: 0ms"> <div class="mx-auto flex h-16 w-full max-w-[1120px] items-center justify-between gap-3 px-4 sm:px-7"> <nav class="flex min-w-0 items-center gap-2" aria-label="Breadcrumb"> <a href="/en/" class="group flex items-center gap-2 rounded-full py-1 pl-1 pr-2.5 transition-colors hover:bg-ink/[0.04]" aria-label="Home"> <span class="grid h-8 w-8 place-items-center rounded-full bg-accent-soft transition-transform group-hover:-rotate-6"> <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4 text-accent" aria-hidden="true"> <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path> <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path> <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"></path> <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path> </svg> </span> <span class="text-sm font-medium tracking-tight text-ink">kuro</span> </a> <span class="text-muted/40" aria-hidden="true">/</span> <span class="hidden truncate text-sm text-muted sm:inline"> Home </span> </nav> <div class="flex items-center gap-2"> <nav class="flex items-center gap-0.5 rounded-full bg-ink/[0.05] p-1 font-mono text-[11px] uppercase tracking-[0.12em]" aria-label="Primary"> <a href="/en/" aria-current="page" aria-label="Home" class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 transition-colors sm:px-3 bg-surface text-ink shadow-[0_1px_2px_rgb(0_0_0/0.08)]"> <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"></path> <path d="M9 22V12h6v10"></path> </svg> <span class="hidden sm:inline">Home</span> </a><a href="/en/experiments" aria-label="Experiments" class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 transition-colors sm:px-3 text-muted hover:bg-ink/[0.03] hover:text-ink"> <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <path d="M10 2v7.5L4.5 19a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9.5V2"></path> <path d="M8.5 2h7"></path> <path d="M7 16h10"></path> </svg> <span class="hidden sm:inline">Experiments</span> </a> </nav> <div class="hidden items-center rounded-full bg-ink/[0.05] px-2.5 py-1.5 sm:flex"> <div class="flex items-center gap-1 font-mono text-xs"> <a href="/en/" class="transition-colors text-ink"> en </a> <span class="text-muted/40" aria-hidden="true">
+/
+</span><a href="/es/" class="transition-colors text-muted hover:text-ink"> es </a>  </div> </div> <div class="grid h-9 w-9 place-items-center rounded-full bg-ink/[0.05] transition-colors hover:bg-ink/[0.08]"> <button id="dark-mode-toggle" class="inline-flex h-full w-full items-center justify-center rounded-full text-muted transition-colors hover:text-ink" aria-label="Toggle theme" type="button"> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hidden dark:block" aria-hidden="true"> <circle cx="12" cy="12" r="4"></circle> <path d="M12 2v2"></path> <path d="M12 20v2"></path> <path d="m4.93 4.93 1.41 1.41"></path> <path d="m17.66 17.66 1.41 1.41"></path> <path d="M2 12h2"></path> <path d="M20 12h2"></path> <path d="m6.34 17.66-1.41 1.41"></path> <path d="m19.07 4.93-1.41 1.41"></path> </svg> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="block dark:hidden" aria-hidden="true"> <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path> </svg> </button>  </div> </div> </div> </header> <main class="mx-auto w-full max-w-[780px] px-4 py-10 sm:px-6 sm:py-14"> <article class="reveal overflow-hidden rounded-2xl border border-line bg-surface" style="--reveal-delay: 60ms"> <header class="flex flex-col gap-3 border-b border-line px-6 py-8 sm:px-10"> <div class="flex items-center gap-3 font-mono text-[11px] text-muted"> <time> Mar 29, 2024 </time>  <span class="text-muted/40">·</span> <span>react, create-react-app</span>  </div> <h1 class="text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl"> You shouldn’t use Create React App </h1> <p class="max-w-[60ch] text-[15px] leading-7 text-muted"> I still stand by this post today </p> </header> <div class="reveal px-6 py-8 sm:px-10" style="--reveal-delay: 140ms"> <div class="prose dark:prose-invert max-w-none
+  prose-headings:font-semibold prose-headings:tracking-tight
+  prose-h1:text-2xl prose-h2:text-xl prose-h3:text-lg
+  prose-h2:mt-10 prose-h2:mb-4
+  prose-p:text-[15px] prose-p:leading-[1.75] prose-p:tracking-[-0.005em]
+  prose-p:text-ink/85
+  prose-a:text-ink prose-a:underline prose-a:underline-offset-4 prose-a:decoration-line hover:prose-a:decoration-ink
+  prose-strong:text-ink
+  prose-em:text-ink
+  prose-code:text-ink prose-code:font-mono prose-code:text-[13px] prose-code:before:content-none prose-code:after:content-none
+  prose-img:rounded-lg prose-img:border prose-img:border-line
+  prose-blockquote:border-l-2 prose-blockquote:border-line prose-blockquote:text-muted prose-blockquote:font-normal prose-blockquote:not-italic
+  prose-hr:border-line"> <p>Around September, 2022, I was working in a company that was starting to use React in their projects. I was a simple junior of the frontend team and we had to make a decision about the tools we were going to use in our projects.
+I, as the junior, witnessed the conversation between the senior developers and the project manager, and I was surprised by the decision they were about to make.</p>
+<p>They were going to use Create React App.</p>
+<p>I was surprised because I had been reading a lot about the new tools that were being released and I knew that Create React App was not the best option for a production project.
+Not only that, but the team itself was not aware of alternatives like Vite or Next.js and didn’t even use it recently or in their personal projects.</p>
+<p>Seeing this, I decided to write a letter to the project manager, explaining the great error they were about to make.</p>
+<p>So I rescued that letter and I want to share it with you today.</p>
+<p>This is the letter I wrote to the team. And the letter that changed the course of the project:</p>
+<h2 id="hey-team">Hey team.</h2>
+<p>In the past meeting we have discussed the frameworks that we are going to use in our projects, we need to talk more about it but there is something in particular that concerns me.</p>
+<p>Once Create-React-App showed up, some opinions were that we could use it, as it has been tested before, but I think following this approach may result in more damage than benefits.</p>
+<p>Why do I think this? Let me say a few examples.</p>
+<p>First of all we have to make a simple question.</p>
+<h2 id="what-is-cra">What is CRA?</h2>
+<p>Although we (not only the company but us, developers as a community) have used CRA as an option to build single page apps even in production it doesn’t mean that we should it anymore.</p>
+<p>Create React App was a new way to easily create a React project to learn how React works that was released 6 years ago and it has been updated since then. Currently there are more options that solves React problems in a much more modern way that wasn’t possible at the time.</p>
+<p><img src="/01/cra install.png" alt="Docs of Create React app installation"></p>
+<p>Yes, CRA is “officially“ maintained by Facebook, but due to its legacy, it can’t be supported the same way as its alternatives.</p>
+<p>At this point you could be thinking,
+“Well, CRA is a tool that works and that’s not enough reason for changing it.“
+and that leads me to one of the stronger points.</p>
+<h2 id="the-react-team-does-not-recommend-cra-for-production">The React team does not recommend CRA for production</h2>
+<p>Some of you may know the React docs page. If you look around the website, you may notice it looks a bit old and not updated with today standards of React, as most of the examples are still written with Class Components and the hooks documentation hasn’t changed since a couple of years ago.</p>
+<p><img src="/01/react docs.png" alt="Docs of Create React app installation"></p>
+<p>The React team is aware of this and they are working in a new docs website, written with hooks examples, and dedicating more content to detailing how React is used currently.</p>
+<p><img src="/01/newreactdocs.png" alt="Docs of Create React app installation"></p>
+<p>In this new website, the idea of CRA being a learning tool is reinforced as we can see in the</p>
+<p>“Start a new React project“ section, and even recommends us Vite or Parcel as alternatives.</p>
+<p><img src="/01/gettingstarted.png" alt="Docs of Create React app installation"></p>
+<p>If we scroll down a little, we’ll reach the “Building with a full-featured framework“ section where the React teams recommends us to use Next.js instead if we are going to develop a full production application.</p>
+<p><img src="/01/buildingfullfeatures.png" alt="Docs of Create React app installation"></p>
+<h2 id="cra-tries-to-make-everything-work">CRA tries to make everything work</h2>
+<p>One of the downsides with the default installation with CRA, is that, just because is focused to be a learning boilerplate it is design to suit plenty of use cases, the project is filled with dependencies, polyfills… a bunch of js files that we don’t need.</p>
+<p>The dependencies alone leaves a 300mb folder of node_modules out of the box, without installing anything else.</p>
+<p>It also makes the develop experience much slower than it should be, comparing it to the faster Hot Module Replacement time, faster build time and &#x3C;500ms for setting up the development environment that Vite offers.</p>
+<p>With this, in my personal opinion, makes the project feel heavy and sometimes slow.</p>
+<h2 id="the-development-time-is-longer-with-cra">The development time is longer with CRA</h2>
+<p>As we already know CRA does not provide anything out of the box that helps ups with the speed of development, the packages for styling, routing, (advanced) state can be freely chosen by the devs to choose. This is a good thing of course, but that means its basically the same as, for example a new project created with Vite, with the exception that Vite has better performance and less boilerplate, so there is no point in using CRA.</p>
+<p>The migration from CRA to an alternative is an option to consider, but I strongly suggest not including it for any new project.</p>
+<p>Thank you for your time.</p>  </div> </div> <div class="border-t border-line px-6 py-8 sm:px-10"> <script id="giscus-script" src="https://giscus.app/client.js" data-repo="ikurotime/blog-comments" data-repo-id="R_kgDOPtEulQ" data-category="Announcements" data-category-id="DIC_kwDOPtEulc4CvOdX" data-mapping="pathname" data-strict="0" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="top" data-theme="light" data-lang="en" data-loading="lazy" crossorigin="anonymous" async></script> </div> </article> </main> <footer class="mt-24 border-t border-line"> <div class="mx-auto grid w-full max-w-[1040px] gap-10 px-5 py-12 sm:px-7 md:grid-cols-[minmax(0,1.4fr)_repeat(3,auto)] md:gap-8"> <div class="max-w-xs"> <a href="/en/" class="inline-flex items-center gap-2 rounded-full py-1 pl-1 pr-3 transition-colors hover:bg-ink/[0.04]" aria-label="Home"> <span class="grid h-8 w-8 place-items-center rounded-full bg-accent-soft"> <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4 text-accent" aria-hidden="true"> <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path> <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path> <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"></path> <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path> </svg> </span> <span class="text-sm font-medium tracking-tight text-ink">kuro</span> </a> <p class="mt-3 text-sm leading-6 text-muted"> Software engineer in Valencia, building thoughtful things on the web. </p> <div class="mt-4"> <span class="inline-flex items-center gap-2 font-mono text-muted text-xs" data-status-root> <span class="relative inline-flex rounded-full bg-accent pulse-dot text-accent h-1.5 w-1.5" aria-hidden="true"></span> <span data-status-text>Available for work</span> </span> <script>
+  ;(function () {
+    const STATUSES = {
+      en: [
+        'Available for work',
+        'Getting some coffee',
+        'Fighting git conflicts',
+        'Stealing designs',
+        'Refactoring the refactor',
+        'Reading the docs (finally)',
+        'Touching grass',
+        'Renaming variables',
+        'Debugging in production',
+        'Crying over CSS',
+        'Vim-ing furiously',
+        'Squashing commits',
+        'Procrastinating productively',
+        'Hunting null pointers',
+        'Convincing the linter',
+        'Naming things (the hard part)',
+        'Migrating the migration',
+        'Reading HN one more time',
+        'Ignoring TypeScript errors',
+        'Tweaking the kerning',
+        'Drinking too much tea',
+        'Pushing to main on a Friday',
+        'Rewriting it in Rust',
+        'Pretending to work',
+        'Closing 47 browser tabs'
+      ],
+      es: [
+        'Disponible para trabajar',
+        'Tomando un café',
+        'Peleándome con git',
+        'Robando diseños',
+        'Refactorizando el refactor',
+        'Leyendo la doc (al fin)',
+        'Tocando hierba',
+        'Renombrando variables',
+        'Debuggeando en producción',
+        'Llorando con CSS',
+        'Vim-eando furiosamente',
+        'Squasheando commits',
+        'Procrastinando productivamente',
+        'Cazando null pointers',
+        'Convenciendo al linter',
+        'Nombrando cosas (lo difícil)',
+        'Migrando la migración',
+        'Leyendo HN otra vez',
+        'Ignorando errores de TS',
+        'Ajustando el kerning',
+        'Bebiendo demasiado té',
+        'Pusheando a main un viernes',
+        'Reescribiéndolo en Rust',
+        'Fingiendo trabajar',
+        'Cerrando 47 pestañas'
+      ]
+    }
+    const lang = (document.documentElement.lang || 'en').slice(0, 2)
+    const list = STATUSES[lang] || STATUSES.en
+    const pick = list[Math.floor(Math.random() * list.length)]
+    document.querySelectorAll('[data-status-text]').forEach((el) => {
+      el.textContent = pick
+    })
+  })()
+</script> </div> </div> <nav aria-labelledby="footer-pages"> <p id="footer-pages" class="mb-3 font-mono text-[11px] uppercase tracking-[0.14em] text-muted"> Pages </p> <ul class="flex flex-col gap-2 text-sm"> <li> <a href="/en/" class="text-ink transition-colors hover:text-accent"> Home </a> </li><li> <a href="/en/experiments" class="text-ink transition-colors hover:text-accent"> Experiments </a> </li> </ul> </nav> <nav aria-labelledby="footer-elsewhere"> <p id="footer-elsewhere" class="mb-3 font-mono text-[11px] uppercase tracking-[0.14em] text-muted"> Elsewhere </p> <ul class="flex flex-col gap-2 text-sm"> <li> <a href="https://github.com/ikurotime" target="_blank" rel="noreferrer" class="inline-flex items-center gap-1.5 text-ink transition-colors hover:text-accent"> GitHub <span class="text-muted" aria-hidden="true">↗</span> </a> </li><li> <a href="https://twitter.com/ikurotime" target="_blank" rel="noreferrer" class="inline-flex items-center gap-1.5 text-ink transition-colors hover:text-accent"> Twitter <span class="text-muted" aria-hidden="true">↗</span> </a> </li><li> <a href="https://youtube.com/@ikurotime" target="_blank" rel="noreferrer" class="inline-flex items-center gap-1.5 text-ink transition-colors hover:text-accent"> YouTube <span class="text-muted" aria-hidden="true">↗</span> </a> </li><li> <a href="https://twitch.tv/ikurotime" target="_blank" rel="noreferrer" class="inline-flex items-center gap-1.5 text-ink transition-colors hover:text-accent"> Twitch <span class="text-muted" aria-hidden="true">↗</span> </a> </li> </ul> </nav> <div aria-labelledby="footer-contact"> <p id="footer-contact" class="mb-3 font-mono text-[11px] uppercase tracking-[0.14em] text-muted"> Contact </p> <ul class="flex flex-col gap-2 text-sm"> <li> <a href="mailto:kuro@maisa.ai" class="inline-flex items-center gap-1.5 text-ink transition-colors hover:text-accent">
+Email
+<span class="text-muted" aria-hidden="true">↗</span> </a> </li> <li> <a href="mailto:kuro@maisa.ai" class="inline-flex items-center gap-1.5 text-ink transition-colors hover:text-accent"> Say hello <span class="text-muted" aria-hidden="true">→</span> </a> </li> </ul> </div> </div> <div class="border-t border-line"> <div class="mx-auto flex w-full max-w-[1040px] flex-wrap items-center justify-between gap-3 px-5 py-5 font-mono text-[11px] text-muted sm:px-7"> <span>© 2026 David Huertas</span> <div class="flex items-center gap-4"> <span>Built with Astro</span> <div class="flex items-center gap-1 font-mono text-xs"> <a href="/en/" class="transition-colors text-ink"> en </a> <span class="text-muted/40" aria-hidden="true">
+/
+</span><a href="/es/" class="transition-colors text-muted hover:text-ink"> es </a>  </div> </div> </div> </div> </footer>   </body> </html>

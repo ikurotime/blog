@@ -1,0 +1,281 @@
+<!DOCTYPE html><html class="bg-bg"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="generator" content="Astro v4.11.6"><link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📚</text></svg>"><head><!-- Primary Meta Tags --><title>Deploy docker containers in VPS with GitHub Actions</title><meta name="title" content="Deploy docker containers in VPS with GitHub Actions"><meta name="description" content="For a simple CI/CD pipeline"><link rel="canonical" href="https://davidhuertas.dev/en/"><!-- The rest of your head content --><meta property="keywords" content="Docker, VPS, GitHub Actions, CI/CD, Docker in VPS, GitHub Actions Docker, Docker GitHub Actions, Docker VPS, Docker in VPS with GitHub Actions, Docker in VPS with CI/CD, Docker in VPS with GitHub Actions CI/CD, Docker in server with GitHub Actions, Docker in server with CI/CD, Docker in server with GitHub Actions CI/CD"><!-- Open Graph Facebook -- !--><meta property="og:type" content="website"><meta property="og:url" content="https://davidhuertas.dev/en/posts/deploy-docker-containers-in-vps-with-github-actions/"><meta property="og:title" content="Deploy docker containers in VPS with GitHub Actions"><meta property="og:description" content="For a simple CI/CD pipeline"><meta property="og:image" content="https://davidhuertas.dev/en/posts/deploy-docker-containers-in-vps-with-github-actions//og.png"><!-- Twitter --><meta property="twitter:card" content="summary_large_image"><meta property="twitter:url" content="https://davidhuertas.dev/en/posts/deploy-docker-containers-in-vps-with-github-actions/"><meta property="twitter:title" content="Deploy docker containers in VPS with GitHub Actions"><meta property="twitter:description" content="For a simple CI/CD pipeline"><meta property="twitter:image" content="https://davidhuertas.dev/en/posts/deploy-docker-containers-in-vps-with-github-actions//og.png"><link rel="stylesheet" href="/_astro/_slug_.BRFw3tzG.css"><style>pre:has(>code){background-color:transparent!important;border:1px solid #e7e5e4!important;white-space:pre-wrap;padding:1em;border-radius:6px}html.dark pre:has(>code){background-color:#131313!important;border-color:#1f1f1f!important}html.dark .astro-code,html.dark .astro-code span{color:var(--shiki-dark)!important;background-color:var(--shiki-dark-bg)!important;font-style:var(--shiki-dark-font-style)!important;font-weight:var(--shiki-dark-font-weight)!important;-webkit-text-decoration:var(--shiki-dark-text-decoration)!important;text-decoration:var(--shiki-dark-text-decoration)!important}
+</style><style>.progress-container[data-astro-cid-jx4nc67j]{position:fixed;top:0;left:0;height:4px;width:100%;background:transparent;z-index:9999}.progress-bar[data-astro-cid-jx4nc67j]{height:100%;width:0%;background:linear-gradient(to right,#2a7e3b,#65ba74);transition:width .1s linear}
+</style><style>@font-face{font-family:Inter Variable;font-style:normal;font-display:swap;font-weight:100 900;src:url(/_astro/inter-cyrillic-ext-wght-normal.DIEz8p5i.woff2) format("woff2-variations");unicode-range:U+0460-052F,U+1C80-1C88,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}@font-face{font-family:Inter Variable;font-style:normal;font-display:swap;font-weight:100 900;src:url(/_astro/inter-cyrillic-wght-normal.BmJJXa8e.woff2) format("woff2-variations");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}@font-face{font-family:Inter Variable;font-style:normal;font-display:swap;font-weight:100 900;src:url(/_astro/inter-greek-ext-wght-normal.D5AYLNiq.woff2) format("woff2-variations");unicode-range:U+1F00-1FFF}@font-face{font-family:Inter Variable;font-style:normal;font-display:swap;font-weight:100 900;src:url(/_astro/inter-greek-wght-normal.DyIDNIyN.woff2) format("woff2-variations");unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}@font-face{font-family:Inter Variable;font-style:normal;font-display:swap;font-weight:100 900;src:url(/_astro/inter-vietnamese-wght-normal._GQuwPVU.woff2) format("woff2-variations");unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}@font-face{font-family:Inter Variable;font-style:normal;font-display:swap;font-weight:100 900;src:url(/_astro/inter-latin-ext-wght-normal.CN1pIXkb.woff2) format("woff2-variations");unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:Inter Variable;font-style:normal;font-display:swap;font-weight:100 900;src:url(/_astro/inter-latin-wght-normal.BgVq2Tq4.woff2) format("woff2-variations");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+</style><link rel="stylesheet" href="/_astro/global.CjaAdJcZ.css"><script src="/_astro/ProgressBar.astro_astro_type_script_index_0_lang.BiLom-3t.js" type="module"></script><script src="/_astro/DarkModeToggle.astro_astro_type_script_index_0_lang.AvUmV7Vt.js" type="module"></script><script src="/_astro/PostLayout.astro_astro_type_script_index_0_lang.CuGOg7Sl.js" type="module"></script></head><script>
+      ;(function () {
+        try {
+          const stored = localStorage.getItem('theme')
+          const prefersDark = window.matchMedia(
+            '(prefers-color-scheme: dark)'
+          ).matches
+          const theme = stored ? stored : prefersDark ? 'dark' : 'light'
+          if (theme === 'dark') document.documentElement.classList.add('dark')
+        } catch (_) {}
+      })()
+    </script></head> <body class="overflow-x-clip bg-bg font-sans text-ink antialiased"> <div class="progress-container" data-astro-cid-jx4nc67j> <div id="progress-bar" class="progress-bar" data-astro-cid-jx4nc67j></div> </div>  <header class="sticky top-0 z-40 w-full border-b border-line/60 bg-bg/80 backdrop-blur-xl reveal" style="--reveal-delay: 0ms"> <div class="mx-auto flex h-16 w-full max-w-[1120px] items-center justify-between gap-3 px-4 sm:px-7"> <nav class="flex min-w-0 items-center gap-2" aria-label="Breadcrumb"> <a href="/en/" class="group flex items-center gap-2 rounded-full py-1 pl-1 pr-2.5 transition-colors hover:bg-ink/[0.04]" aria-label="Home"> <span class="grid h-8 w-8 place-items-center rounded-full bg-accent-soft transition-transform group-hover:-rotate-6"> <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4 text-accent" aria-hidden="true"> <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path> <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path> <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"></path> <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path> </svg> </span> <span class="text-sm font-medium tracking-tight text-ink">kuro</span> </a> <span class="text-muted/40" aria-hidden="true">/</span> <span class="hidden truncate text-sm text-muted sm:inline"> Home </span> </nav> <div class="flex items-center gap-2"> <nav class="flex items-center gap-0.5 rounded-full bg-ink/[0.05] p-1 font-mono text-[11px] uppercase tracking-[0.12em]" aria-label="Primary"> <a href="/en/" aria-current="page" aria-label="Home" class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 transition-colors sm:px-3 bg-surface text-ink shadow-[0_1px_2px_rgb(0_0_0/0.08)]"> <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"></path> <path d="M9 22V12h6v10"></path> </svg> <span class="hidden sm:inline">Home</span> </a><a href="/en/experiments" aria-label="Experiments" class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 transition-colors sm:px-3 text-muted hover:bg-ink/[0.03] hover:text-ink"> <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <path d="M10 2v7.5L4.5 19a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9.5V2"></path> <path d="M8.5 2h7"></path> <path d="M7 16h10"></path> </svg> <span class="hidden sm:inline">Experiments</span> </a> </nav> <div class="hidden items-center rounded-full bg-ink/[0.05] px-2.5 py-1.5 sm:flex"> <div class="flex items-center gap-1 font-mono text-xs"> <a href="/en/" class="transition-colors text-ink"> en </a> <span class="text-muted/40" aria-hidden="true">
+/
+</span><a href="/es/" class="transition-colors text-muted hover:text-ink"> es </a>  </div> </div> <div class="grid h-9 w-9 place-items-center rounded-full bg-ink/[0.05] transition-colors hover:bg-ink/[0.08]"> <button id="dark-mode-toggle" class="inline-flex h-full w-full items-center justify-center rounded-full text-muted transition-colors hover:text-ink" aria-label="Toggle theme" type="button"> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hidden dark:block" aria-hidden="true"> <circle cx="12" cy="12" r="4"></circle> <path d="M12 2v2"></path> <path d="M12 20v2"></path> <path d="m4.93 4.93 1.41 1.41"></path> <path d="m17.66 17.66 1.41 1.41"></path> <path d="M2 12h2"></path> <path d="M20 12h2"></path> <path d="m6.34 17.66-1.41 1.41"></path> <path d="m19.07 4.93-1.41 1.41"></path> </svg> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="block dark:hidden" aria-hidden="true"> <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path> </svg> </button>  </div> </div> </div> </header> <main class="mx-auto w-full max-w-[780px] px-4 py-10 sm:px-6 sm:py-14"> <article class="reveal overflow-hidden rounded-2xl border border-line bg-surface" style="--reveal-delay: 60ms"> <header class="flex flex-col gap-3 border-b border-line px-6 py-8 sm:px-10"> <div class="flex items-center gap-3 font-mono text-[11px] text-muted"> <time> Jul 18, 2024 </time>  <span class="text-muted/40">·</span> <span>VPS, Docker, GitHub Actions, CI/CD</span>  </div> <h1 class="text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl"> Deploy docker containers in VPS with GitHub Actions </h1> <p class="max-w-[60ch] text-[15px] leading-7 text-muted"> For a simple CI/CD pipeline </p> </header> <div class="reveal px-6 py-8 sm:px-10" style="--reveal-delay: 140ms"> <div class="prose dark:prose-invert max-w-none
+  prose-headings:font-semibold prose-headings:tracking-tight
+  prose-h1:text-2xl prose-h2:text-xl prose-h3:text-lg
+  prose-h2:mt-10 prose-h2:mb-4
+  prose-p:text-[15px] prose-p:leading-[1.75] prose-p:tracking-[-0.005em]
+  prose-p:text-ink/85
+  prose-a:text-ink prose-a:underline prose-a:underline-offset-4 prose-a:decoration-line hover:prose-a:decoration-ink
+  prose-strong:text-ink
+  prose-em:text-ink
+  prose-code:text-ink prose-code:font-mono prose-code:text-[13px] prose-code:before:content-none prose-code:after:content-none
+  prose-img:rounded-lg prose-img:border prose-img:border-line
+  prose-blockquote:border-l-2 prose-blockquote:border-line prose-blockquote:text-muted prose-blockquote:font-normal prose-blockquote:not-italic
+  prose-hr:border-line"> <p>We all love Docker, and if you don’t, you should.</p>
+<p>Docker is a great tool that allows us to create containers with our applications and run them in any environment. But what if we want to deploy our containers in a VPS? In this post, I will show you how to deploy your Docker containers in a VPS using GitHub Actions.</p>
+<h2 id="what-are-we-going-to-do">What are we going to do?</h2>
+<p>We are going to build a simple workflow that will allow us to deploy our custom images to <a href="https://github.com/features/packages">GitHub Container Registry</a>, pull them from our VPS and run them.</p>
+<p>Essentially, this will be just like having a simple CI/CD pipeline.</p>
+<p><img src="/02/workflow.png" alt="Canvas drawing of workflow">
+<em>Figure 1: Workflow diagram example of the CI/CD pipeline</em></p>
+<h2 id="prerequisites">Prerequisites</h2>
+<p>Before we start, you need to have the following:</p>
+<ul>
+<li>A VPS with Docker installed</li>
+<li>A GitHub repository with your app</li>
+</ul>
+<h2 id="step-1-select-a-github-repository">Step 1: Select a GitHub repository</h2>
+<p>You can either create a new repo or use an existing one. For this example, I will use a simple Node.js app.</p>
+<p>We will use the <a href="https://hono.dev/">Hono</a> framework. You can install it by running:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">npm</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> install</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> hono</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> @hono/node-server</span></span>
+<span class="line"></span></code></pre>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="javascript"><code><span class="line"><span style="color:#6A737D;--shiki-dark:#6A737D">// index.js</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">import</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> { serve } </span><span style="color:#D73A49;--shiki-dark:#F97583">from</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> '@hono/node-server'</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">import</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> { Hono } </span><span style="color:#D73A49;--shiki-dark:#F97583">from</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> 'hono'</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">const</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> app</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#D73A49;--shiki-dark:#F97583"> new</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> Hono</span><span style="color:#24292E;--shiki-dark:#E1E4E8">()</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">app.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">get</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#032F62;--shiki-dark:#9ECBFF">'/'</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, (</span><span style="color:#E36209;--shiki-dark:#FFAB70">c</span><span style="color:#24292E;--shiki-dark:#E1E4E8">) </span><span style="color:#D73A49;--shiki-dark:#F97583">=></span><span style="color:#24292E;--shiki-dark:#E1E4E8"> c.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">text</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#032F62;--shiki-dark:#9ECBFF">'Hello Node.js!'</span><span style="color:#24292E;--shiki-dark:#E1E4E8">))</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">console.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">log</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"Server started!"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">serve</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(app)</span></span>
+<span class="line"></span></code></pre>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="console"><code><span class="line"><span style="color:#005CC5;--shiki-dark:#79B8FF">// Response from http://localhost:3000/</span></span>
+<span class="line"><span style="color:#005CC5;--shiki-dark:#79B8FF">$> node index.js</span></span>
+<span class="line"><span style="color:#005CC5;--shiki-dark:#79B8FF">Hello Node.js!</span></span>
+<span class="line"></span></code></pre>
+<p>Here is the folder structure so far:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#005CC5;--shiki-dark:#79B8FF">.</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">├──</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> node_modules/</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> </span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">├──</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> index.js</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">├──</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> package-lock.json</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">└──</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> package.json</span></span>
+<span class="line"></span></code></pre>
+<h2 id="step-2-create-a-dockerfile">Step 2: Create a Dockerfile</h2>
+<p>In the root of your project, create a new file called <code>Dockerfile</code> and add the following content:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="dockerfile"><code><span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">FROM</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> node:18-alpine</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">WORKDIR</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> /app</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">COPY</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> package.json .</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">COPY</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> index.js .</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">RUN</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> npm install </span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">CMD</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> [</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"node"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, </span><span style="color:#032F62;--shiki-dark:#9ECBFF">"index.js"</span><span style="color:#24292E;--shiki-dark:#E1E4E8">]</span></span>
+<span class="line"></span></code></pre>
+<blockquote>
+<p>If you are using an M1 Mac or similar you will need to add the <code>--platform linux/amd64</code> flag to the Dockerfile</p>
+</blockquote>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="dockerfile"><code><span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">FROM</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> --platform linux/amd64 node:18-alpine</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">...</span></span>
+<span class="line"></span></code></pre>
+<p>This file will create a new image based on the <code>node:18-alpine</code> image, install the dependencies of your app and then run it.</p>
+<p>Now we can build the image by running:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">docker</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> build</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> -t</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> vps_tutorial</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> .</span></span>
+<span class="line"></span></code></pre>
+<p>And run it with:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">docker</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> run</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> -d</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> -p</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> 3000:3000</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> vps_tutorial</span></span>
+<span class="line"></span></code></pre>
+<p>If we go to <code>http://localhost:3000/</code> we should see the message <code>Hello Node.js!</code>. Awesome!</p>
+<p><img src="/02/docker_run.png" alt="Image of server running">
+<em>Figure 2: Server working as expected</em></p>
+<h2 id="step-3-get-secrets-and-ssh-keys">Step 3: Get Secrets and SSH keys</h2>
+<p>We need to get some secrets to make this work. I’ll explain it in a bit</p>
+<ul>
+<li><code>GH_SECRET</code></li>
+<li><code>SSH_USER</code></li>
+<li><code>SSH_HOST</code></li>
+<li><code>SSH_PRIVATE_KEY</code></li>
+<li><code>WORK_DIR</code></li>
+</ul>
+<p>Now we need to get a GitHub API key. This will allow the GitHub Action Workflow to push our image to the  Registry.</p>
+<p>On GitHub, go to <code>Settings</code> -> <code>Developer settings</code> -> <code>Personal access tokens</code> and click on <code>Generate new token</code>. Select the <code>write:packages</code> scope and click on <code>Generate token</code>.</p>
+<p>Here’s a shortcut to the page:</p>
+<p><a href="https://github.com/settings/tokens/new?scopes=write:packages,read:packages,delete:packages">https://github.com/settings/tokens/new?scopes=write:packages,read:packages,delete:packages</a></p>
+<p>I will generate a Classic Token, this will be our <code>GH_SECRET</code>.</p>
+<p>For the next step, we need to get the SSH private key of our VPS.
+You will need to create a new user for the GitHub actions if you don’t have one already. You can use whatever user you like, of course.</p>
+<p>The user will be our <code>SSH_USER</code>.
+The IP address of your VPS will be our <code>SSH_HOST</code>.
+The directory where you want to deploy your app will be our <code>WORK_DIR</code>.</p>
+<p>Log into your VPS.
+Then, generate one by running:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">ssh-keygen</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> -t</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> rsa</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> -b</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> 4096</span></span>
+<span class="line"></span></code></pre>
+<p>Copy the content of the public key and add it to the <code>~/.ssh/authorized_keys</code> file of the user you want to use.</p>
+<p><code>cat &#x3C;path/to/public/key> >> ~/.ssh/authorized_keys</code></p>
+<p>Now, copy the content of the <em>private</em> key to a new file.</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">cat</span><span style="color:#D73A49;--shiki-dark:#F97583"> &#x3C;</span><span style="color:#032F62;--shiki-dark:#9ECBFF">path/to/private/ke</span><span style="color:#24292E;--shiki-dark:#E1E4E8">y</span><span style="color:#D73A49;--shiki-dark:#F97583">></span></span>
+<span class="line"></span></code></pre>
+<p>This will be our <code>SSH_PRIVATE_KEY</code>.</p>
+<blockquote>
+<p>Note that the public key will be the one with the <code>.pub</code> extension. The private key will be the one without it.</p>
+</blockquote>
+<p>Now that we have all the secrets, we can set the secrets in our GitHub repository.</p>
+<p>Go to the repo <code>Security</code> -> <code>Secrets and Variables</code> -> Actions and click on <code>New repository secret</code>. Add the secrets with the names mentioned above.
+<img src="/02/github_config.png" alt="GitHub Secrets"></p>
+<h2 id="step-4-create-a-github-actions-workflow">Step 4: Create a GitHub Actions workflow</h2>
+<p>In your GitHub repository, create a new folder called <code>.github/workflows</code> and add a new file called <code>docker-publish.yml</code>.</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#22863A;--shiki-dark:#85E89D">name</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#032F62;--shiki-dark:#9ECBFF">publish</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#005CC5;--shiki-dark:#79B8FF">on</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#22863A;--shiki-dark:#85E89D">  push</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#22863A;--shiki-dark:#85E89D">    branches</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: [</span><span style="color:#032F62;--shiki-dark:#9ECBFF">'main'</span><span style="color:#24292E;--shiki-dark:#E1E4E8">]</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#22863A;--shiki-dark:#85E89D">env</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#22863A;--shiki-dark:#85E89D">  REGISTRY</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#032F62;--shiki-dark:#9ECBFF">ghcr.io</span></span>
+<span class="line"><span style="color:#22863A;--shiki-dark:#85E89D">  IMAGE_NAME</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#032F62;--shiki-dark:#9ECBFF">${{ github.actor }}/&#x3C;image-name>:latest</span><span style="color:#6A737D;--shiki-dark:#6A737D"> # Change &#x3C;image-name> to your image name</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#22863A;--shiki-dark:#85E89D">jobs</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#22863A;--shiki-dark:#85E89D">  publish</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#22863A;--shiki-dark:#85E89D">    name</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#032F62;--shiki-dark:#9ECBFF">publish image</span></span>
+<span class="line"><span style="color:#22863A;--shiki-dark:#85E89D">    runs-on</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#032F62;--shiki-dark:#9ECBFF">ubuntu-latest</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#22863A;--shiki-dark:#85E89D">    steps</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">      - </span><span style="color:#22863A;--shiki-dark:#85E89D">uses</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#032F62;--shiki-dark:#9ECBFF">actions/checkout@v3</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">      - </span><span style="color:#22863A;--shiki-dark:#85E89D">name</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#032F62;--shiki-dark:#9ECBFF">login</span></span>
+<span class="line"><span style="color:#22863A;--shiki-dark:#85E89D">        run</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#D73A49;--shiki-dark:#F97583">|</span></span>
+<span class="line"><span style="color:#032F62;--shiki-dark:#9ECBFF">          echo ${{ secrets.GH_SECRET }} | docker login ghcr.io -u ${{ github.actor }} --password-stdin</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">      - </span><span style="color:#22863A;--shiki-dark:#85E89D">name</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#032F62;--shiki-dark:#9ECBFF">Build and Publish</span></span>
+<span class="line"><span style="color:#22863A;--shiki-dark:#85E89D">        run</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#D73A49;--shiki-dark:#F97583">|</span></span>
+<span class="line"><span style="color:#032F62;--shiki-dark:#9ECBFF">          docker build . --tag ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}</span></span>
+<span class="line"><span style="color:#032F62;--shiki-dark:#9ECBFF">          docker push ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#22863A;--shiki-dark:#85E89D">  deploy</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#22863A;--shiki-dark:#85E89D">    needs</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#032F62;--shiki-dark:#9ECBFF">publish</span></span>
+<span class="line"><span style="color:#22863A;--shiki-dark:#85E89D">    name</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#032F62;--shiki-dark:#9ECBFF">deploy image</span></span>
+<span class="line"><span style="color:#22863A;--shiki-dark:#85E89D">    runs-on</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#032F62;--shiki-dark:#9ECBFF">ubuntu-latest</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#22863A;--shiki-dark:#85E89D">    steps</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">      - </span><span style="color:#22863A;--shiki-dark:#85E89D">name</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#032F62;--shiki-dark:#9ECBFF">install ssh keys</span></span>
+<span class="line"><span style="color:#22863A;--shiki-dark:#85E89D">        run</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#D73A49;--shiki-dark:#F97583">|</span></span>
+<span class="line"><span style="color:#032F62;--shiki-dark:#9ECBFF">          install -m 600 -D /dev/null ~/.ssh/id_rsa</span></span>
+<span class="line"><span style="color:#032F62;--shiki-dark:#9ECBFF">          echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_rsa</span></span>
+<span class="line"><span style="color:#032F62;--shiki-dark:#9ECBFF">          ssh-keyscan -H ${{ secrets.SSH_HOST }} > ~/.ssh/known_hosts</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">      - </span><span style="color:#22863A;--shiki-dark:#85E89D">name</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#032F62;--shiki-dark:#9ECBFF">connect and pull</span></span>
+<span class="line"><span style="color:#22863A;--shiki-dark:#85E89D">        run</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#032F62;--shiki-dark:#9ECBFF">ssh ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} "cd ${{ secrets.WORK_DIR }} &#x26;&#x26; docker compose pull &#x26;&#x26; docker compose up -d &#x26;&#x26; exit"</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">      - </span><span style="color:#22863A;--shiki-dark:#85E89D">name</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#032F62;--shiki-dark:#9ECBFF">cleanup</span></span>
+<span class="line"><span style="color:#22863A;--shiki-dark:#85E89D">        run</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#032F62;--shiki-dark:#9ECBFF">rm -rf ~/.ssh</span></span>
+<span class="line"></span></code></pre>
+<p>The workflow will trigger on every push to the <code>master</code> branch. It will build the image, push it to the  Registry, and then log into the VPS, pull the image and run it.</p>
+<h2 id="step-6-upload-the-image-to-github-container-registry">Step 6: Upload the image to GitHub Container Registry</h2>
+<p>We are almost ready, but first, we need to generate the image and push it to the GitHub Container Registry so the workflow can pull it.</p>
+<ol>
+<li>Export the <code>GH_SECRET</code> variable in your terminal:</li>
+</ol>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">export</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> GH_SECRET</span><span style="color:#D73A49;--shiki-dark:#F97583">=&#x3C;</span><span style="color:#24292E;--shiki-dark:#E1E4E8">GH_SECRET</span><span style="color:#D73A49;--shiki-dark:#F97583">></span></span>
+<span class="line"></span></code></pre>
+<ol start="2">
+<li>Login to the container registry:</li>
+</ol>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#005CC5;--shiki-dark:#79B8FF">echo</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> $GH_SECRET </span><span style="color:#D73A49;--shiki-dark:#F97583">|</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> docker</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> login</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> ghcr.io</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> -u</span><span style="color:#D73A49;--shiki-dark:#F97583"> &#x3C;</span><span style="color:#032F62;--shiki-dark:#9ECBFF">usernam</span><span style="color:#24292E;--shiki-dark:#E1E4E8">e</span><span style="color:#D73A49;--shiki-dark:#F97583">></span><span style="color:#005CC5;--shiki-dark:#79B8FF"> --password-stdin</span></span>
+<span class="line"></span></code></pre>
+<ol start="3">
+<li>Build and push the image:</li>
+</ol>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">docker</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> build</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> .</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> -t</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> ghcr.io/</span><span style="color:#D73A49;--shiki-dark:#F97583">&#x3C;</span><span style="color:#032F62;--shiki-dark:#9ECBFF">usernam</span><span style="color:#24292E;--shiki-dark:#E1E4E8">e</span><span style="color:#D73A49;--shiki-dark:#F97583">></span><span style="color:#032F62;--shiki-dark:#9ECBFF">/</span><span style="color:#D73A49;--shiki-dark:#F97583">&#x3C;</span><span style="color:#032F62;--shiki-dark:#9ECBFF">image-nam</span><span style="color:#24292E;--shiki-dark:#E1E4E8">e</span><span style="color:#D73A49;--shiki-dark:#F97583">></span><span style="color:#032F62;--shiki-dark:#9ECBFF">:latest</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> &#x26;&#x26; </span><span style="color:#6F42C1;--shiki-dark:#B392F0">docker</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> push</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> ghcr.io/</span><span style="color:#D73A49;--shiki-dark:#F97583">&#x3C;</span><span style="color:#032F62;--shiki-dark:#9ECBFF">usernam</span><span style="color:#24292E;--shiki-dark:#E1E4E8">e</span><span style="color:#D73A49;--shiki-dark:#F97583">></span><span style="color:#032F62;--shiki-dark:#9ECBFF">/</span><span style="color:#D73A49;--shiki-dark:#F97583">&#x3C;</span><span style="color:#032F62;--shiki-dark:#9ECBFF">image-nam</span><span style="color:#24292E;--shiki-dark:#E1E4E8">e</span><span style="color:#D73A49;--shiki-dark:#F97583">></span><span style="color:#032F62;--shiki-dark:#9ECBFF">:latest</span></span>
+<span class="line"></span></code></pre>
+<p>The image will be pushed to the GitHub Container Registry.</p>
+<p>In your server, you will need to repeat the steps 1 and 2 so the server can pull the image.</p>
+<h2 id="step-7-run-the-image-on-your-server">Step 7: Run the image on your server</h2>
+<p>Create a new file called <code>docker-compose.yml</code> in the same route as the <code>WORK_DIR</code>:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#22863A;--shiki-dark:#85E89D">version</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#032F62;--shiki-dark:#9ECBFF">'3.7'</span></span>
+<span class="line"><span style="color:#22863A;--shiki-dark:#85E89D">services</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#6A737D;--shiki-dark:#6A737D"># Add more services if needed</span></span>
+<span class="line"><span style="color:#22863A;--shiki-dark:#85E89D">  &#x3C;name></span><span style="color:#24292E;--shiki-dark:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#22863A;--shiki-dark:#85E89D">    container_name</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#032F62;--shiki-dark:#9ECBFF">&#x3C;name></span><span style="color:#6A737D;--shiki-dark:#6A737D"> # Change this to your container name</span></span>
+<span class="line"><span style="color:#22863A;--shiki-dark:#85E89D">    image</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: </span><span style="color:#032F62;--shiki-dark:#9ECBFF">ghcr.io/{username}/&#x3C;image>:latest</span></span>
+<span class="line"><span style="color:#22863A;--shiki-dark:#85E89D">    ports</span><span style="color:#24292E;--shiki-dark:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">      - </span><span style="color:#032F62;--shiki-dark:#9ECBFF">3000:3000</span></span>
+<span class="line"></span></code></pre>
+<p>After creating the file, build the container by running:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">docker</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> compose</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> up</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> -d</span></span>
+<span class="line"></span></code></pre>
+<p>Congratulations! You have successfully deployed your Docker container to your VPS using GitHub Actions!</p>
+<p>Now every time you push to the <code>main</code> branch, the workflow will trigger and deploy the new image to your VPS.</p>
+<p>Here is a link to the full repository if you want to check it out:</p>
+<p><a href="https://github.com/ikurotime/vps_github_actions_tutorial">https://github.com/ikurotime/vps_github_actions_tutorial</a></p>  </div> </div> <div class="border-t border-line px-6 py-8 sm:px-10"> <script id="giscus-script" src="https://giscus.app/client.js" data-repo="ikurotime/blog-comments" data-repo-id="R_kgDOPtEulQ" data-category="Announcements" data-category-id="DIC_kwDOPtEulc4CvOdX" data-mapping="pathname" data-strict="0" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="top" data-theme="light" data-lang="en" data-loading="lazy" crossorigin="anonymous" async></script> </div> </article> </main> <footer class="mt-24 border-t border-line"> <div class="mx-auto grid w-full max-w-[1040px] gap-10 px-5 py-12 sm:px-7 md:grid-cols-[minmax(0,1.4fr)_repeat(3,auto)] md:gap-8"> <div class="max-w-xs"> <a href="/en/" class="inline-flex items-center gap-2 rounded-full py-1 pl-1 pr-3 transition-colors hover:bg-ink/[0.04]" aria-label="Home"> <span class="grid h-8 w-8 place-items-center rounded-full bg-accent-soft"> <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4 text-accent" aria-hidden="true"> <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path> <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path> <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"></path> <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path> </svg> </span> <span class="text-sm font-medium tracking-tight text-ink">kuro</span> </a> <p class="mt-3 text-sm leading-6 text-muted"> Software engineer in Valencia, building thoughtful things on the web. </p> <div class="mt-4"> <span class="inline-flex items-center gap-2 font-mono text-muted text-xs" data-status-root> <span class="relative inline-flex rounded-full bg-accent pulse-dot text-accent h-1.5 w-1.5" aria-hidden="true"></span> <span data-status-text>Available for work</span> </span> <script>
+  ;(function () {
+    const STATUSES = {
+      en: [
+        'Available for work',
+        'Getting some coffee',
+        'Fighting git conflicts',
+        'Stealing designs',
+        'Refactoring the refactor',
+        'Reading the docs (finally)',
+        'Touching grass',
+        'Renaming variables',
+        'Debugging in production',
+        'Crying over CSS',
+        'Vim-ing furiously',
+        'Squashing commits',
+        'Procrastinating productively',
+        'Hunting null pointers',
+        'Convincing the linter',
+        'Naming things (the hard part)',
+        'Migrating the migration',
+        'Reading HN one more time',
+        'Ignoring TypeScript errors',
+        'Tweaking the kerning',
+        'Drinking too much tea',
+        'Pushing to main on a Friday',
+        'Rewriting it in Rust',
+        'Pretending to work',
+        'Closing 47 browser tabs'
+      ],
+      es: [
+        'Disponible para trabajar',
+        'Tomando un café',
+        'Peleándome con git',
+        'Robando diseños',
+        'Refactorizando el refactor',
+        'Leyendo la doc (al fin)',
+        'Tocando hierba',
+        'Renombrando variables',
+        'Debuggeando en producción',
+        'Llorando con CSS',
+        'Vim-eando furiosamente',
+        'Squasheando commits',
+        'Procrastinando productivamente',
+        'Cazando null pointers',
+        'Convenciendo al linter',
+        'Nombrando cosas (lo difícil)',
+        'Migrando la migración',
+        'Leyendo HN otra vez',
+        'Ignorando errores de TS',
+        'Ajustando el kerning',
+        'Bebiendo demasiado té',
+        'Pusheando a main un viernes',
+        'Reescribiéndolo en Rust',
+        'Fingiendo trabajar',
+        'Cerrando 47 pestañas'
+      ]
+    }
+    const lang = (document.documentElement.lang || 'en').slice(0, 2)
+    const list = STATUSES[lang] || STATUSES.en
+    const pick = list[Math.floor(Math.random() * list.length)]
+    document.querySelectorAll('[data-status-text]').forEach((el) => {
+      el.textContent = pick
+    })
+  })()
+</script> </div> </div> <nav aria-labelledby="footer-pages"> <p id="footer-pages" class="mb-3 font-mono text-[11px] uppercase tracking-[0.14em] text-muted"> Pages </p> <ul class="flex flex-col gap-2 text-sm"> <li> <a href="/en/" class="text-ink transition-colors hover:text-accent"> Home </a> </li><li> <a href="/en/experiments" class="text-ink transition-colors hover:text-accent"> Experiments </a> </li> </ul> </nav> <nav aria-labelledby="footer-elsewhere"> <p id="footer-elsewhere" class="mb-3 font-mono text-[11px] uppercase tracking-[0.14em] text-muted"> Elsewhere </p> <ul class="flex flex-col gap-2 text-sm"> <li> <a href="https://github.com/ikurotime" target="_blank" rel="noreferrer" class="inline-flex items-center gap-1.5 text-ink transition-colors hover:text-accent"> GitHub <span class="text-muted" aria-hidden="true">↗</span> </a> </li><li> <a href="https://twitter.com/ikurotime" target="_blank" rel="noreferrer" class="inline-flex items-center gap-1.5 text-ink transition-colors hover:text-accent"> Twitter <span class="text-muted" aria-hidden="true">↗</span> </a> </li><li> <a href="https://youtube.com/@ikurotime" target="_blank" rel="noreferrer" class="inline-flex items-center gap-1.5 text-ink transition-colors hover:text-accent"> YouTube <span class="text-muted" aria-hidden="true">↗</span> </a> </li><li> <a href="https://twitch.tv/ikurotime" target="_blank" rel="noreferrer" class="inline-flex items-center gap-1.5 text-ink transition-colors hover:text-accent"> Twitch <span class="text-muted" aria-hidden="true">↗</span> </a> </li> </ul> </nav> <div aria-labelledby="footer-contact"> <p id="footer-contact" class="mb-3 font-mono text-[11px] uppercase tracking-[0.14em] text-muted"> Contact </p> <ul class="flex flex-col gap-2 text-sm"> <li> <a href="mailto:kuro@maisa.ai" class="inline-flex items-center gap-1.5 text-ink transition-colors hover:text-accent">
+Email
+<span class="text-muted" aria-hidden="true">↗</span> </a> </li> <li> <a href="mailto:kuro@maisa.ai" class="inline-flex items-center gap-1.5 text-ink transition-colors hover:text-accent"> Say hello <span class="text-muted" aria-hidden="true">→</span> </a> </li> </ul> </div> </div> <div class="border-t border-line"> <div class="mx-auto flex w-full max-w-[1040px] flex-wrap items-center justify-between gap-3 px-5 py-5 font-mono text-[11px] text-muted sm:px-7"> <span>© 2026 David Huertas</span> <div class="flex items-center gap-4"> <span>Built with Astro</span> <div class="flex items-center gap-1 font-mono text-xs"> <a href="/en/" class="transition-colors text-ink"> en </a> <span class="text-muted/40" aria-hidden="true">
+/
+</span><a href="/es/" class="transition-colors text-muted hover:text-ink"> es </a>  </div> </div> </div> </div> </footer>   </body> </html>

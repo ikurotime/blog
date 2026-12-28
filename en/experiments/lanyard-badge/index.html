@@ -1,0 +1,696 @@
+<!DOCTYPE html><html lang="en" class="bg-bg"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="generator" content="Astro v4.11.6"><link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📚</text></svg>"><title>Lanyard Badge — David Huertas</title><meta name="description" content="David Huertas — Software engineer based in Valencia, Spain. Building things on the web."><link rel="canonical" href="https://davidhuertas.dev/en/experiments/lanyard-badge/"><meta property="og:type" content="website"><meta property="og:url" content="https://davidhuertas.dev/en/experiments/lanyard-badge/"><meta property="og:title" content="Lanyard Badge — David Huertas"><meta property="og:description" content="David Huertas — Software engineer based in Valencia, Spain. Building things on the web."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Lanyard Badge — David Huertas"><meta name="twitter:description" content="David Huertas — Software engineer based in Valencia, Spain. Building things on the web."><script>
+      ;(function () {
+        try {
+          const stored = localStorage.getItem('theme')
+          const prefersDark = window.matchMedia(
+            '(prefers-color-scheme: dark)'
+          ).matches
+          const theme = stored ? stored : prefersDark ? 'dark' : 'light'
+          if (theme === 'dark') document.documentElement.classList.add('dark')
+        } catch (_) {}
+      })()
+    </script><link rel="stylesheet" href="/_astro/_slug_.BRFw3tzG.css">
+<style>@font-face{font-family:Inter Variable;font-style:normal;font-display:swap;font-weight:100 900;src:url(/_astro/inter-cyrillic-ext-wght-normal.DIEz8p5i.woff2) format("woff2-variations");unicode-range:U+0460-052F,U+1C80-1C88,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}@font-face{font-family:Inter Variable;font-style:normal;font-display:swap;font-weight:100 900;src:url(/_astro/inter-cyrillic-wght-normal.BmJJXa8e.woff2) format("woff2-variations");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}@font-face{font-family:Inter Variable;font-style:normal;font-display:swap;font-weight:100 900;src:url(/_astro/inter-greek-ext-wght-normal.D5AYLNiq.woff2) format("woff2-variations");unicode-range:U+1F00-1FFF}@font-face{font-family:Inter Variable;font-style:normal;font-display:swap;font-weight:100 900;src:url(/_astro/inter-greek-wght-normal.DyIDNIyN.woff2) format("woff2-variations");unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}@font-face{font-family:Inter Variable;font-style:normal;font-display:swap;font-weight:100 900;src:url(/_astro/inter-vietnamese-wght-normal._GQuwPVU.woff2) format("woff2-variations");unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}@font-face{font-family:Inter Variable;font-style:normal;font-display:swap;font-weight:100 900;src:url(/_astro/inter-latin-ext-wght-normal.CN1pIXkb.woff2) format("woff2-variations");unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:Inter Variable;font-style:normal;font-display:swap;font-weight:100 900;src:url(/_astro/inter-latin-wght-normal.BgVq2Tq4.woff2) format("woff2-variations");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+</style>
+<link rel="stylesheet" href="/_astro/global.CjaAdJcZ.css"><script type="module" src="/_astro/hoisted.B5gL4Toi.js"></script></head> <body class="overflow-x-clip bg-bg font-sans text-ink antialiased selection:bg-ink selection:text-bg"> <div class="flex min-h-screen flex-col"> <header class="sticky top-0 z-40 w-full border-b border-line/60 bg-bg/80 backdrop-blur-xl reveal" style="--reveal-delay: 0ms"> <div class="mx-auto flex h-16 w-full max-w-[1120px] items-center justify-between gap-3 px-4 sm:px-7"> <nav class="flex min-w-0 items-center gap-2" aria-label="Breadcrumb"> <a href="/en/" class="group flex items-center gap-2 rounded-full py-1 pl-1 pr-2.5 transition-colors hover:bg-ink/[0.04]" aria-label="Home"> <span class="grid h-8 w-8 place-items-center rounded-full bg-accent-soft transition-transform group-hover:-rotate-6"> <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4 text-accent" aria-hidden="true"> <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path> <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path> <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"></path> <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path> </svg> </span> <span class="text-sm font-medium tracking-tight text-ink">kuro</span> </a> <span class="text-muted/40" aria-hidden="true">/</span> <span class="hidden truncate text-sm text-muted sm:inline"> Experiments </span> </nav> <div class="flex items-center gap-2"> <nav class="flex items-center gap-0.5 rounded-full bg-ink/[0.05] p-1 font-mono text-[11px] uppercase tracking-[0.12em]" aria-label="Primary"> <a href="/en/" aria-label="Home" class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 transition-colors sm:px-3 text-muted hover:bg-ink/[0.03] hover:text-ink"> <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"></path> <path d="M9 22V12h6v10"></path> </svg> <span class="hidden sm:inline">Home</span> </a><a href="/en/experiments" aria-current="page" aria-label="Experiments" class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 transition-colors sm:px-3 bg-surface text-ink shadow-[0_1px_2px_rgb(0_0_0/0.08)]"> <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <path d="M10 2v7.5L4.5 19a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9.5V2"></path> <path d="M8.5 2h7"></path> <path d="M7 16h10"></path> </svg> <span class="hidden sm:inline">Experiments</span> </a> </nav> <div class="hidden items-center rounded-full bg-ink/[0.05] px-2.5 py-1.5 sm:flex"> <div class="flex items-center gap-1 font-mono text-xs"> <a href="/en/" class="transition-colors text-ink"> en </a> <span class="text-muted/40" aria-hidden="true">
+/
+</span><a href="/es/" class="transition-colors text-muted hover:text-ink"> es </a>  </div> </div> <div class="grid h-9 w-9 place-items-center rounded-full bg-ink/[0.05] transition-colors hover:bg-ink/[0.08]"> <button id="dark-mode-toggle" class="inline-flex h-full w-full items-center justify-center rounded-full text-muted transition-colors hover:text-ink" aria-label="Toggle theme" type="button"> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hidden dark:block" aria-hidden="true"> <circle cx="12" cy="12" r="4"></circle> <path d="M12 2v2"></path> <path d="M12 20v2"></path> <path d="m4.93 4.93 1.41 1.41"></path> <path d="m17.66 17.66 1.41 1.41"></path> <path d="M2 12h2"></path> <path d="M20 12h2"></path> <path d="m6.34 17.66-1.41 1.41"></path> <path d="m19.07 4.93-1.41 1.41"></path> </svg> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="block dark:hidden" aria-hidden="true"> <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path> </svg> </button>  </div> </div> </div> </header> <main class="flex-1 pb-8">  <div class="mx-auto w-full max-w-[1040px] px-5 py-12 sm:px-7 sm:py-16"> <article class="reveal" style="--reveal-delay: 60ms"> <header> <nav class="flex flex-wrap items-center gap-2 font-mono text-xs text-muted" aria-label="Breadcrumb"> <a href="/en/" class="link-underline">kuro</a> <span class="text-muted/40">/</span> <a href="/en/experiments" class="link-underline"> experiments </a> <span class="text-muted/40">/</span> <span class="text-ink">lanyard-badge</span> </nav> <h1 class="mt-6 text-4xl font-semibold tracking-[-0.035em] text-ink sm:text-5xl"> Lanyard Badge </h1> <p class="mt-4 max-w-[60ch] text-base leading-7 text-muted"> An in-person event badge hanging from a lanyard, with real rope physics. The cord is a chain of points solved with Verlet integration and distance constraints under gravity; the badge is attached at the bottom and rotates to follow the rope. Grab it with the pointer to drag and swing it — on release it settles naturally. No physics library, just a small integration loop, and motion is skipped for visitors who prefer reduced motion. </p> <ul class="mt-5 flex flex-wrap gap-1.5"> <li class="tag-pill tag-tone-mint"> React </li><li class="tag-pill tag-tone-sky"> Physics </li><li class="tag-pill tag-tone-yel"> Canvas-free </li> </ul> </header> <section class="mt-12" aria-labelledby="demo-heading"> <h2 id="demo-heading" class="section-eyebrow"> Demo </h2> <div class="flex min-h-[240px] items-center justify-center rounded-2xl border border-line bg-surface px-6 py-16 sm:px-10"> <style>astro-island,astro-slot,astro-static-slot{display:contents}</style><script>(()=>{var l=(s,i,o)=>{let r=async()=>{await(await s())()},t=typeof i.value=="object"?i.value:void 0,c={rootMargin:t==null?void 0:t.rootMargin},n=new IntersectionObserver(e=>{for(let a of e)if(a.isIntersecting){n.disconnect(),r();break}},c);for(let e of o.children)n.observe(e)};(self.Astro||(self.Astro={})).visible=l;window.dispatchEvent(new Event("astro:visible"));})();;(()=>{var A=Object.defineProperty;var g=(i,o,a)=>o in i?A(i,o,{enumerable:!0,configurable:!0,writable:!0,value:a}):i[o]=a;var d=(i,o,a)=>g(i,typeof o!="symbol"?o+"":o,a);{let i={0:t=>m(t),1:t=>a(t),2:t=>new RegExp(t),3:t=>new Date(t),4:t=>new Map(a(t)),5:t=>new Set(a(t)),6:t=>BigInt(t),7:t=>new URL(t),8:t=>new Uint8Array(t),9:t=>new Uint16Array(t),10:t=>new Uint32Array(t)},o=t=>{let[l,e]=t;return l in i?i[l](e):void 0},a=t=>t.map(o),m=t=>typeof t!="object"||t===null?t:Object.fromEntries(Object.entries(t).map(([l,e])=>[l,o(e)]));class y extends HTMLElement{constructor(){super(...arguments);d(this,"Component");d(this,"hydrator");d(this,"hydrate",async()=>{var b;if(!this.hydrator||!this.isConnected)return;let e=(b=this.parentElement)==null?void 0:b.closest("astro-island[ssr]");if(e){e.addEventListener("astro:hydrate",this.hydrate,{once:!0});return}let c=this.querySelectorAll("astro-slot"),n={},h=this.querySelectorAll("template[data-astro-template]");for(let r of h){let s=r.closest(this.tagName);s!=null&&s.isSameNode(this)&&(n[r.getAttribute("data-astro-template")||"default"]=r.innerHTML,r.remove())}for(let r of c){let s=r.closest(this.tagName);s!=null&&s.isSameNode(this)&&(n[r.getAttribute("name")||"default"]=r.innerHTML)}let p;try{p=this.hasAttribute("props")?m(JSON.parse(this.getAttribute("props"))):{}}catch(r){let s=this.getAttribute("component-url")||"<unknown>",v=this.getAttribute("component-export");throw v&&(s+=` (export ${v})`),console.error(`[hydrate] Error parsing props for component ${s}`,this.getAttribute("props"),r),r}let u;await this.hydrator(this)(this.Component,p,n,{client:this.getAttribute("client")}),this.removeAttribute("ssr"),this.dispatchEvent(new CustomEvent("astro:hydrate"))});d(this,"unmount",()=>{this.isConnected||this.dispatchEvent(new CustomEvent("astro:unmount"))})}disconnectedCallback(){document.removeEventListener("astro:after-swap",this.unmount),document.addEventListener("astro:after-swap",this.unmount,{once:!0})}connectedCallback(){if(!this.hasAttribute("await-children")||document.readyState==="interactive"||document.readyState==="complete")this.childrenConnectedCallback();else{let e=()=>{document.removeEventListener("DOMContentLoaded",e),c.disconnect(),this.childrenConnectedCallback()},c=new MutationObserver(()=>{var n;((n=this.lastChild)==null?void 0:n.nodeType)===Node.COMMENT_NODE&&this.lastChild.nodeValue==="astro:end"&&(this.lastChild.remove(),e())});c.observe(this,{childList:!0}),document.addEventListener("DOMContentLoaded",e)}}async childrenConnectedCallback(){let e=this.getAttribute("before-hydration-url");e&&await import(e),this.start()}async start(){let e=JSON.parse(this.getAttribute("opts")),c=this.getAttribute("client");if(Astro[c]===void 0){window.addEventListener(`astro:${c}`,()=>this.start(),{once:!0});return}try{await Astro[c](async()=>{let n=this.getAttribute("renderer-url"),[h,{default:p}]=await Promise.all([import(this.getAttribute("component-url")),n?import(n):()=>()=>{}]),u=this.getAttribute("component-export")||"default";if(!u.includes("."))this.Component=h[u];else{this.Component=h;for(let f of u.split("."))this.Component=this.Component[f]}return this.hydrator=p,this.hydrate},e,this)}catch(n){console.error(`[astro-island] Error hydrating ${this.getAttribute("component-url")}`,n)}}attributeChangedCallback(){this.hydrate()}}d(y,"observedAttributes",["props"]),customElements.get("astro-island")||customElements.define("astro-island",y)}})();</script><astro-island uid="Z1eC4tR" prefix="r0" component-url="/_astro/LanyardBadge.mlcbuDu-.js" component-export="default" renderer-url="/_astro/client.BIGLHmRd.js" props="{}" ssr="" client="visible" opts="{&quot;name&quot;:&quot;LanyardBadge&quot;,&quot;value&quot;:true}" await-children=""><div class="relative h-[360px] w-full select-none opacity-0 transition-opacity duration-300 "><div class="absolute left-1/2 top-1 h-2 w-10 -translate-x-1/2 rounded-full bg-ink/70"></div><svg class="pointer-events-none absolute inset-0 h-full w-full overflow-visible"><path fill="none" stroke="url(#lanyard-grad)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"></path><circle r="4" class="fill-ink/60"></circle><defs><linearGradient id="lanyard-grad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="360"><stop offset="0" stop-color="#3f3f46"></stop><stop offset="0.5" stop-color="#18181b"></stop><stop offset="1" stop-color="#09090b"></stop></linearGradient></defs></svg><div class="absolute left-0 top-0 cursor-grab touch-none" style="width:168px;height:224px;transform-origin:50% 50%"><div class="flex h-full w-full flex-col overflow-hidden rounded-xl border border-black/10 bg-white text-neutral-900 shadow-xl"><div class="mx-auto mt-2 h-1.5 w-10 rounded-full bg-black/15"></div><div class="mt-2 flex items-center justify-between bg-gradient-to-r from-neutral-800 to-neutral-950 px-3 py-1.5 text-white"><span class="font-mono text-[9px] uppercase tracking-[0.2em]">Launch Week</span><span class="text-[11px]">🚀</span></div><div class="flex flex-1 flex-col items-center justify-center gap-2 px-3 text-center"><div class="grid h-14 w-14 place-items-center rounded-full bg-gradient-to-br from-neutral-700 to-neutral-950 text-lg font-semibold text-white">DH</div><div><p class="text-sm font-semibold leading-tight">David Huertas</p><p class="font-mono text-[10px] text-neutral-500">Software Engineer</p></div></div><div class="flex items-center justify-between gap-2 border-t border-black/10 px-3 py-2"><div class="h-5 flex-1" style="background-image:repeating-linear-gradient(90deg, #171717 0 1px, transparent 1px 3px, #171717 3px 4px, transparent 4px 7px)"></div><span class="font-mono text-[8px] uppercase tracking-widest text-neutral-500">Attendee</span></div></div></div></div><!--astro:end--></astro-island> </div> </section> <section class="mt-12" aria-labelledby="code-heading"> <h2 id="code-heading" class="section-eyebrow"> Code </h2> <div class="code-surface overflow-hidden border border-line" data-code-tabs> <div class="flex items-center justify-between gap-2 border-b border-line bg-ink/[0.02]"> <div role="tablist" class="flex overflow-x-auto"> <button type="button" role="tab" data-tab="0" aria-selected="true" class="whitespace-nowrap border-b-2 border-transparent px-3 py-2 font-mono text-xs text-muted transition-colors hover:text-ink aria-selected:border-ink aria-selected:text-ink"> LanyardBadge.tsx </button><button type="button" role="tab" data-tab="1" aria-selected="false" class="whitespace-nowrap border-b-2 border-transparent px-3 py-2 font-mono text-xs text-muted transition-colors hover:text-ink aria-selected:border-ink aria-selected:text-ink"> Usage.astro </button> </div> <button type="button" data-copy class="mr-2 shrink-0 rounded-md border border-line px-2 py-1 font-mono text-[11px] text-muted transition-colors hover:border-ink/40 hover:text-ink"> <span data-copy-label>Copy</span> </button> </div> <div> <div data-panel="0" data-code="import { useEffect, useRef } from 'react'
+
+interface Props {
+  name?: string
+  role?: string
+  event?: string
+  className?: string
+}
+
+interface Point {
+  x: number
+  y: number
+  ox: number
+  oy: number
+  pinned: boolean
+}
+
+const N_ROPE = 14 // rope points, index 0 is the pin, last is the clip
+const ROPE_LEN = 110
+const BADGE_W = 168
+const BADGE_H = 224
+const STRAP = 14
+const GRAVITY = 0.75
+const FRICTION = 0.985
+const ITER = 18
+
+export default function LanyardBadge({
+  name = 'David Huertas',
+  role = 'Software Engineer',
+  event = 'Launch Week',
+  className = ''
+}: Props) {
+  const wrapRef = useRef<HTMLDivElement>(null)
+  const svgRef = useRef<SVGSVGElement>(null)
+  const ropeRef = useRef<SVGPathElement>(null)
+  const grommetRef = useRef<SVGCircleElement>(null)
+  const badgeRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const wrap = wrapRef.current
+    const rope = ropeRef.current
+    const badge = badgeRef.current
+    const grommet = grommetRef.current
+    if (!wrap || !rope || !badge || !grommet) return
+
+    // The badge swings past its card. Its nearest `.reveal` ancestor is a
+    // stacking context (it keeps a transform), so lift that whole context
+    // above sibling cards/sections to keep the badge on top while dragging.
+    const host = wrap.closest('.reveal') as HTMLElement | null
+    const prevZ = host?.style.zIndex ?? ''
+    const prevPos = host?.style.position ?? ''
+    if (host) {
+      host.style.position = 'relative'
+      host.style.zIndex = '30'
+    }
+
+    const W = wrap.clientWidth || 320
+    const cx = W / 2
+    const topY = 6
+    const segLen = ROPE_LEN / (N_ROPE - 1)
+    const cordLen = STRAP + BADGE_H / 2
+
+    // Build the point chain: pin -> rope -> clip -> badge centre of mass.
+    const pts: Point[] = []
+    for (let i = 0; i < N_ROPE; i++) {
+      const y = topY + i * segLen
+      pts.push({ x: cx, y, ox: cx, oy: y, pinned: i === 0 })
+    }
+    const clipIndex = N_ROPE - 1
+    const comY = pts[clipIndex].y + cordLen
+    const com: Point = { x: cx, y: comY, ox: cx, oy: comY, pinned: false }
+    pts.push(com)
+
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+    const drag = { active: false, x: 0, y: 0, dx: 0, dy: 0 }
+
+    const constrain = (a: Point, b: Point, len: number) => {
+      const dx = b.x - a.x
+      const dy = b.y - a.y
+      const d = Math.hypot(dx, dy) || 0.0001
+      const diff = (len - d) / d
+      const mx = dx * diff
+      const my = dy * diff
+      const aw = a.pinned ? 0 : b.pinned ? 1 : 0.5
+      const bw = b.pinned ? 0 : a.pinned ? 1 : 0.5
+      a.x -= mx * aw
+      a.y -= my * aw
+      b.x += mx * bw
+      b.y += my * bw
+    }
+
+    const render = () => {
+      const clip = pts[clipIndex]
+      let ux = clip.x - com.x
+      let uy = clip.y - com.y
+      const ul = Math.hypot(ux, uy) || 0.0001
+      ux /= ul
+      uy /= ul
+      const topX = com.x + ux * (BADGE_H / 2)
+      const topYb = com.y + uy * (BADGE_H / 2)
+
+      let d = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`
+      for (let i = 1; i < N_ROPE; i++) {
+        d += ` L ${pts[i].x.toFixed(1)} ${pts[i].y.toFixed(1)}`
+      }
+      d += ` L ${topX.toFixed(1)} ${topYb.toFixed(1)}`
+      rope.setAttribute('d', d)
+      grommet.setAttribute('cx', topX.toFixed(1))
+      grommet.setAttribute('cy', topYb.toFixed(1))
+
+      const deg = (Math.atan2(ux, -uy) * 180) / Math.PI
+      badge.style.transform = `translate(${(com.x - BADGE_W / 2).toFixed(
+        1
+      )}px, ${(com.y - BADGE_H / 2).toFixed(1)}px) rotate(${deg.toFixed(2)}deg)`
+    }
+
+    let raf = 0
+    const frame = () => {
+      for (const p of pts) {
+        if (p.pinned) continue
+        const vx = (p.x - p.ox) * FRICTION
+        const vy = (p.y - p.oy) * FRICTION
+        p.ox = p.x
+        p.oy = p.y
+        p.x += vx
+        p.y += vy + GRAVITY
+      }
+      if (drag.active) {
+        com.x = drag.x + drag.dx
+        com.y = drag.y + drag.dy
+        com.ox = com.x
+        com.oy = com.y
+      }
+      for (let k = 0; k < ITER; k++) {
+        for (let i = 0; i < clipIndex; i++) constrain(pts[i], pts[i + 1], segLen)
+        constrain(pts[clipIndex], com, cordLen)
+        pts[0].x = cx
+        pts[0].y = topY
+        if (drag.active) {
+          com.x = drag.x + drag.dx
+          com.y = drag.y + drag.dy
+        }
+      }
+      render()
+      raf = requestAnimationFrame(frame)
+    }
+
+    render()
+    wrap.style.opacity = '1'
+    if (!reduce) raf = requestAnimationFrame(frame)
+
+    // Pointer dragging.
+    const toLocal = (e: PointerEvent) => {
+      const r = wrap.getBoundingClientRect()
+      return { x: e.clientX - r.left, y: e.clientY - r.top }
+    }
+    const onDown = (e: PointerEvent) => {
+      if (reduce) return
+      const l = toLocal(e)
+      drag.active = true
+      drag.dx = com.x - l.x
+      drag.dy = com.y - l.y
+      drag.x = l.x
+      drag.y = l.y
+      com.pinned = true
+      badge.setPointerCapture(e.pointerId)
+      badge.style.cursor = 'grabbing'
+    }
+    const onMove = (e: PointerEvent) => {
+      if (!drag.active) return
+      const l = toLocal(e)
+      drag.x = l.x
+      drag.y = l.y
+    }
+    const onUp = (e: PointerEvent) => {
+      if (!drag.active) return
+      drag.active = false
+      com.pinned = false
+      // Preserve the throw velocity by keeping the last delta.
+      try {
+        badge.releasePointerCapture(e.pointerId)
+      } catch (_) {}
+      badge.style.cursor = 'grab'
+    }
+
+    badge.addEventListener('pointerdown', onDown)
+    badge.addEventListener('pointermove', onMove)
+    badge.addEventListener('pointerup', onUp)
+    badge.addEventListener('pointercancel', onUp)
+
+    return () => {
+      cancelAnimationFrame(raf)
+      badge.removeEventListener('pointerdown', onDown)
+      badge.removeEventListener('pointermove', onMove)
+      badge.removeEventListener('pointerup', onUp)
+      badge.removeEventListener('pointercancel', onUp)
+      if (host) {
+        host.style.zIndex = prevZ
+        host.style.position = prevPos
+      }
+    }
+  }, [])
+
+  return (
+    <div
+      ref={wrapRef}
+      className={`relative h-[360px] w-full select-none opacity-0 transition-opacity duration-300 ${className}`}
+    >
+      {/* Pin / hook */}
+      <div className='absolute left-1/2 top-1 h-2 w-10 -translate-x-1/2 rounded-full bg-ink/70' />
+
+      {/* Lanyard cord */}
+      <svg
+        ref={svgRef}
+        className='pointer-events-none absolute inset-0 h-full w-full overflow-visible'
+      >
+        <path
+          ref={ropeRef}
+          fill='none'
+          stroke='url(#lanyard-grad)'
+          strokeWidth='7'
+          strokeLinecap='round'
+          strokeLinejoin='round'
+        />
+        <circle ref={grommetRef} r='4' className='fill-ink/60' />
+        <defs>
+          <linearGradient
+            id='lanyard-grad'
+            gradientUnits='userSpaceOnUse'
+            x1='0'
+            y1='0'
+            x2='0'
+            y2='360'
+          >
+            <stop offset='0' stopColor='#3f3f46' />
+            <stop offset='0.5' stopColor='#18181b' />
+            <stop offset='1' stopColor='#09090b' />
+          </linearGradient>
+        </defs>
+      </svg>
+
+      {/* Badge */}
+      <div
+        ref={badgeRef}
+        className='absolute left-0 top-0 cursor-grab touch-none'
+        style={{ width: BADGE_W, height: BADGE_H, transformOrigin: '50% 50%' }}
+      >
+        <div className='flex h-full w-full flex-col overflow-hidden rounded-xl border border-black/10 bg-white text-neutral-900 shadow-xl'>
+          {/* Punch hole */}
+          <div className='mx-auto mt-2 h-1.5 w-10 rounded-full bg-black/15' />
+
+          {/* Header band */}
+          <div className='mt-2 flex items-center justify-between bg-gradient-to-r from-neutral-800 to-neutral-950 px-3 py-1.5 text-white'>
+            <span className='font-mono text-[9px] uppercase tracking-[0.2em]'>
+              {event}
+            </span>
+            <span className='text-[11px]'>🚀</span>
+          </div>
+
+          {/* Body */}
+          <div className='flex flex-1 flex-col items-center justify-center gap-2 px-3 text-center'>
+            <div className='grid h-14 w-14 place-items-center rounded-full bg-gradient-to-br from-neutral-700 to-neutral-950 text-lg font-semibold text-white'>
+              {name
+                .split(' ')
+                .map((w) => w[0])
+                .join('')
+                .slice(0, 2)}
+            </div>
+            <div>
+              <p className='text-sm font-semibold leading-tight'>{name}</p>
+              <p className='font-mono text-[10px] text-neutral-500'>{role}</p>
+            </div>
+          </div>
+
+          {/* Footer barcode */}
+          <div className='flex items-center justify-between gap-2 border-t border-black/10 px-3 py-2'>
+            <div
+              className='h-5 flex-1'
+              style={{
+                backgroundImage:
+                  'repeating-linear-gradient(90deg, #171717 0 1px, transparent 1px 3px, #171717 3px 4px, transparent 4px 7px)'
+              }}
+            />
+            <span className='font-mono text-[8px] uppercase tracking-widest text-neutral-500'>
+              Attendee
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+"> <pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="tsx"><code><span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">import</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> { useEffect, useRef } </span><span style="color:#D73A49;--shiki-dark:#F97583">from</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> 'react'</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">interface</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> Props</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#E36209;--shiki-dark:#FFAB70">  name</span><span style="color:#D73A49;--shiki-dark:#F97583">?:</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> string</span></span>
+<span class="line"><span style="color:#E36209;--shiki-dark:#FFAB70">  role</span><span style="color:#D73A49;--shiki-dark:#F97583">?:</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> string</span></span>
+<span class="line"><span style="color:#E36209;--shiki-dark:#FFAB70">  event</span><span style="color:#D73A49;--shiki-dark:#F97583">?:</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> string</span></span>
+<span class="line"><span style="color:#E36209;--shiki-dark:#FFAB70">  className</span><span style="color:#D73A49;--shiki-dark:#F97583">?:</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> string</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">interface</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> Point</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#E36209;--shiki-dark:#FFAB70">  x</span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> number</span></span>
+<span class="line"><span style="color:#E36209;--shiki-dark:#FFAB70">  y</span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> number</span></span>
+<span class="line"><span style="color:#E36209;--shiki-dark:#FFAB70">  ox</span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> number</span></span>
+<span class="line"><span style="color:#E36209;--shiki-dark:#FFAB70">  oy</span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> number</span></span>
+<span class="line"><span style="color:#E36209;--shiki-dark:#FFAB70">  pinned</span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> boolean</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">const</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> N_ROPE</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> 14</span><span style="color:#6A737D;--shiki-dark:#6A737D"> // rope points, index 0 is the pin, last is the clip</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">const</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> ROPE_LEN</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> 110</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">const</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> BADGE_W</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> 168</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">const</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> BADGE_H</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> 224</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">const</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> STRAP</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> 14</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">const</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> GRAVITY</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> 0.75</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">const</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> FRICTION</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> 0.985</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">const</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> ITER</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> 18</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">export</span><span style="color:#D73A49;--shiki-dark:#F97583"> default</span><span style="color:#D73A49;--shiki-dark:#F97583"> function</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> LanyardBadge</span><span style="color:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="color:#E36209;--shiki-dark:#FFAB70">  name</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> 'David Huertas'</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#E36209;--shiki-dark:#FFAB70">  role</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> 'Software Engineer'</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#E36209;--shiki-dark:#FFAB70">  event</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> 'Launch Week'</span><span style="color:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#E36209;--shiki-dark:#FFAB70">  className</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> ''</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">}</span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> Props</span><span style="color:#24292E;--shiki-dark:#E1E4E8">) {</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">  const</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> wrapRef</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> useRef</span><span style="color:#24292E;--shiki-dark:#E1E4E8">&#x3C;</span><span style="color:#6F42C1;--shiki-dark:#B392F0">HTMLDivElement</span><span style="color:#24292E;--shiki-dark:#E1E4E8">>(</span><span style="color:#005CC5;--shiki-dark:#79B8FF">null</span><span style="color:#24292E;--shiki-dark:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">  const</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> svgRef</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> useRef</span><span style="color:#24292E;--shiki-dark:#E1E4E8">&#x3C;</span><span style="color:#6F42C1;--shiki-dark:#B392F0">SVGSVGElement</span><span style="color:#24292E;--shiki-dark:#E1E4E8">>(</span><span style="color:#005CC5;--shiki-dark:#79B8FF">null</span><span style="color:#24292E;--shiki-dark:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">  const</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> ropeRef</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> useRef</span><span style="color:#24292E;--shiki-dark:#E1E4E8">&#x3C;</span><span style="color:#6F42C1;--shiki-dark:#B392F0">SVGPathElement</span><span style="color:#24292E;--shiki-dark:#E1E4E8">>(</span><span style="color:#005CC5;--shiki-dark:#79B8FF">null</span><span style="color:#24292E;--shiki-dark:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">  const</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> grommetRef</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> useRef</span><span style="color:#24292E;--shiki-dark:#E1E4E8">&#x3C;</span><span style="color:#6F42C1;--shiki-dark:#B392F0">SVGCircleElement</span><span style="color:#24292E;--shiki-dark:#E1E4E8">>(</span><span style="color:#005CC5;--shiki-dark:#79B8FF">null</span><span style="color:#24292E;--shiki-dark:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">  const</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> badgeRef</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> useRef</span><span style="color:#24292E;--shiki-dark:#E1E4E8">&#x3C;</span><span style="color:#6F42C1;--shiki-dark:#B392F0">HTMLDivElement</span><span style="color:#24292E;--shiki-dark:#E1E4E8">>(</span><span style="color:#005CC5;--shiki-dark:#79B8FF">null</span><span style="color:#24292E;--shiki-dark:#E1E4E8">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">  useEffect</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(() </span><span style="color:#D73A49;--shiki-dark:#F97583">=></span><span style="color:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    const</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> wrap</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> wrapRef.current</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    const</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> rope</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> ropeRef.current</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    const</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> badge</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> badgeRef.current</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    const</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> grommet</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> grommetRef.current</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    if</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="color:#D73A49;--shiki-dark:#F97583">!</span><span style="color:#24292E;--shiki-dark:#E1E4E8">wrap </span><span style="color:#D73A49;--shiki-dark:#F97583">||</span><span style="color:#D73A49;--shiki-dark:#F97583"> !</span><span style="color:#24292E;--shiki-dark:#E1E4E8">rope </span><span style="color:#D73A49;--shiki-dark:#F97583">||</span><span style="color:#D73A49;--shiki-dark:#F97583"> !</span><span style="color:#24292E;--shiki-dark:#E1E4E8">badge </span><span style="color:#D73A49;--shiki-dark:#F97583">||</span><span style="color:#D73A49;--shiki-dark:#F97583"> !</span><span style="color:#24292E;--shiki-dark:#E1E4E8">grommet) </span><span style="color:#D73A49;--shiki-dark:#F97583">return</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D;--shiki-dark:#6A737D">    // The badge swings past its card. Its nearest `.reveal` ancestor is a</span></span>
+<span class="line"><span style="color:#6A737D;--shiki-dark:#6A737D">    // stacking context (it keeps a transform), so lift that whole context</span></span>
+<span class="line"><span style="color:#6A737D;--shiki-dark:#6A737D">    // above sibling cards/sections to keep the badge on top while dragging.</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    const</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> host</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> wrap.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">closest</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#032F62;--shiki-dark:#9ECBFF">'.reveal'</span><span style="color:#24292E;--shiki-dark:#E1E4E8">) </span><span style="color:#D73A49;--shiki-dark:#F97583">as</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> HTMLElement</span><span style="color:#D73A49;--shiki-dark:#F97583"> |</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> null</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    const</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> prevZ</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> host?.style.zIndex </span><span style="color:#D73A49;--shiki-dark:#F97583">??</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> ''</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    const</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> prevPos</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> host?.style.position </span><span style="color:#D73A49;--shiki-dark:#F97583">??</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> ''</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    if</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> (host) {</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">      host.style.position </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> 'relative'</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">      host.style.zIndex </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> '30'</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    const</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> W</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> wrap.clientWidth </span><span style="color:#D73A49;--shiki-dark:#F97583">||</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> 320</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    const</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> cx</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> W</span><span style="color:#D73A49;--shiki-dark:#F97583"> /</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> 2</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    const</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> topY</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> 6</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    const</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> segLen</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> ROPE_LEN</span><span style="color:#D73A49;--shiki-dark:#F97583"> /</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="color:#005CC5;--shiki-dark:#79B8FF">N_ROPE</span><span style="color:#D73A49;--shiki-dark:#F97583"> -</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> 1</span><span style="color:#24292E;--shiki-dark:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    const</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> cordLen</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> STRAP</span><span style="color:#D73A49;--shiki-dark:#F97583"> +</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> BADGE_H</span><span style="color:#D73A49;--shiki-dark:#F97583"> /</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> 2</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D;--shiki-dark:#6A737D">    // Build the point chain: pin -> rope -> clip -> badge centre of mass.</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    const</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> pts</span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> Point</span><span style="color:#24292E;--shiki-dark:#E1E4E8">[] </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> []</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    for</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="color:#D73A49;--shiki-dark:#F97583">let</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> i </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> 0</span><span style="color:#24292E;--shiki-dark:#E1E4E8">; i </span><span style="color:#D73A49;--shiki-dark:#F97583">&#x3C;</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> N_ROPE</span><span style="color:#24292E;--shiki-dark:#E1E4E8">; i</span><span style="color:#D73A49;--shiki-dark:#F97583">++</span><span style="color:#24292E;--shiki-dark:#E1E4E8">) {</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">      const</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> y</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> topY </span><span style="color:#D73A49;--shiki-dark:#F97583">+</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> i </span><span style="color:#D73A49;--shiki-dark:#F97583">*</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> segLen</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">      pts.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">push</span><span style="color:#24292E;--shiki-dark:#E1E4E8">({ x: cx, y, ox: cx, oy: y, pinned: i </span><span style="color:#D73A49;--shiki-dark:#F97583">===</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> 0</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> })</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    const</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> clipIndex</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> N_ROPE</span><span style="color:#D73A49;--shiki-dark:#F97583"> -</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> 1</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    const</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> comY</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> pts[clipIndex].y </span><span style="color:#D73A49;--shiki-dark:#F97583">+</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> cordLen</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    const</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> com</span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> Point</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> { x: cx, y: comY, ox: cx, oy: comY, pinned: </span><span style="color:#005CC5;--shiki-dark:#79B8FF">false</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> }</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    pts.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">push</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(com)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    const</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> reduce</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> window.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">matchMedia</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#032F62;--shiki-dark:#9ECBFF">'(prefers-reduced-motion: reduce)'</span><span style="color:#24292E;--shiki-dark:#E1E4E8">).matches</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    const</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> drag</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> { active: </span><span style="color:#005CC5;--shiki-dark:#79B8FF">false</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, x: </span><span style="color:#005CC5;--shiki-dark:#79B8FF">0</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, y: </span><span style="color:#005CC5;--shiki-dark:#79B8FF">0</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, dx: </span><span style="color:#005CC5;--shiki-dark:#79B8FF">0</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, dy: </span><span style="color:#005CC5;--shiki-dark:#79B8FF">0</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> }</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    const</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> constrain</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="color:#E36209;--shiki-dark:#FFAB70">a</span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> Point</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, </span><span style="color:#E36209;--shiki-dark:#FFAB70">b</span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> Point</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, </span><span style="color:#E36209;--shiki-dark:#FFAB70">len</span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> number</span><span style="color:#24292E;--shiki-dark:#E1E4E8">) </span><span style="color:#D73A49;--shiki-dark:#F97583">=></span><span style="color:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">      const</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> dx</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> b.x </span><span style="color:#D73A49;--shiki-dark:#F97583">-</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> a.x</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">      const</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> dy</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> b.y </span><span style="color:#D73A49;--shiki-dark:#F97583">-</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> a.y</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">      const</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> d</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> Math.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">hypot</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(dx, dy) </span><span style="color:#D73A49;--shiki-dark:#F97583">||</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> 0.0001</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">      const</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> diff</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> (len </span><span style="color:#D73A49;--shiki-dark:#F97583">-</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> d) </span><span style="color:#D73A49;--shiki-dark:#F97583">/</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> d</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">      const</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> mx</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> dx </span><span style="color:#D73A49;--shiki-dark:#F97583">*</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> diff</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">      const</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> my</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> dy </span><span style="color:#D73A49;--shiki-dark:#F97583">*</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> diff</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">      const</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> aw</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> a.pinned </span><span style="color:#D73A49;--shiki-dark:#F97583">?</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> 0</span><span style="color:#D73A49;--shiki-dark:#F97583"> :</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> b.pinned </span><span style="color:#D73A49;--shiki-dark:#F97583">?</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> 1</span><span style="color:#D73A49;--shiki-dark:#F97583"> :</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> 0.5</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">      const</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> bw</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> b.pinned </span><span style="color:#D73A49;--shiki-dark:#F97583">?</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> 0</span><span style="color:#D73A49;--shiki-dark:#F97583"> :</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> a.pinned </span><span style="color:#D73A49;--shiki-dark:#F97583">?</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> 1</span><span style="color:#D73A49;--shiki-dark:#F97583"> :</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> 0.5</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">      a.x </span><span style="color:#D73A49;--shiki-dark:#F97583">-=</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> mx </span><span style="color:#D73A49;--shiki-dark:#F97583">*</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> aw</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">      a.y </span><span style="color:#D73A49;--shiki-dark:#F97583">-=</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> my </span><span style="color:#D73A49;--shiki-dark:#F97583">*</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> aw</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">      b.x </span><span style="color:#D73A49;--shiki-dark:#F97583">+=</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> mx </span><span style="color:#D73A49;--shiki-dark:#F97583">*</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> bw</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">      b.y </span><span style="color:#D73A49;--shiki-dark:#F97583">+=</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> my </span><span style="color:#D73A49;--shiki-dark:#F97583">*</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> bw</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    const</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> render</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> () </span><span style="color:#D73A49;--shiki-dark:#F97583">=></span><span style="color:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">      const</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> clip</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> pts[clipIndex]</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">      let</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> ux </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> clip.x </span><span style="color:#D73A49;--shiki-dark:#F97583">-</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> com.x</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">      let</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> uy </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> clip.y </span><span style="color:#D73A49;--shiki-dark:#F97583">-</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> com.y</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">      const</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> ul</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> Math.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">hypot</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(ux, uy) </span><span style="color:#D73A49;--shiki-dark:#F97583">||</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> 0.0001</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">      ux </span><span style="color:#D73A49;--shiki-dark:#F97583">/=</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> ul</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">      uy </span><span style="color:#D73A49;--shiki-dark:#F97583">/=</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> ul</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">      const</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> topX</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> com.x </span><span style="color:#D73A49;--shiki-dark:#F97583">+</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> ux </span><span style="color:#D73A49;--shiki-dark:#F97583">*</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="color:#005CC5;--shiki-dark:#79B8FF">BADGE_H</span><span style="color:#D73A49;--shiki-dark:#F97583"> /</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> 2</span><span style="color:#24292E;--shiki-dark:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">      const</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> topYb</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> com.y </span><span style="color:#D73A49;--shiki-dark:#F97583">+</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> uy </span><span style="color:#D73A49;--shiki-dark:#F97583">*</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="color:#005CC5;--shiki-dark:#79B8FF">BADGE_H</span><span style="color:#D73A49;--shiki-dark:#F97583"> /</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> 2</span><span style="color:#24292E;--shiki-dark:#E1E4E8">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">      let</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> d </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> `M ${</span><span style="color:#24292E;--shiki-dark:#E1E4E8">pts</span><span style="color:#032F62;--shiki-dark:#9ECBFF">[</span><span style="color:#005CC5;--shiki-dark:#79B8FF">0</span><span style="color:#032F62;--shiki-dark:#9ECBFF">].</span><span style="color:#24292E;--shiki-dark:#E1E4E8">x</span><span style="color:#032F62;--shiki-dark:#9ECBFF">.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">toFixed</span><span style="color:#032F62;--shiki-dark:#9ECBFF">(</span><span style="color:#005CC5;--shiki-dark:#79B8FF">1</span><span style="color:#032F62;--shiki-dark:#9ECBFF">)</span><span style="color:#032F62;--shiki-dark:#9ECBFF">} ${</span><span style="color:#24292E;--shiki-dark:#E1E4E8">pts</span><span style="color:#032F62;--shiki-dark:#9ECBFF">[</span><span style="color:#005CC5;--shiki-dark:#79B8FF">0</span><span style="color:#032F62;--shiki-dark:#9ECBFF">].</span><span style="color:#24292E;--shiki-dark:#E1E4E8">y</span><span style="color:#032F62;--shiki-dark:#9ECBFF">.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">toFixed</span><span style="color:#032F62;--shiki-dark:#9ECBFF">(</span><span style="color:#005CC5;--shiki-dark:#79B8FF">1</span><span style="color:#032F62;--shiki-dark:#9ECBFF">)</span><span style="color:#032F62;--shiki-dark:#9ECBFF">}`</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">      for</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="color:#D73A49;--shiki-dark:#F97583">let</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> i </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> 1</span><span style="color:#24292E;--shiki-dark:#E1E4E8">; i </span><span style="color:#D73A49;--shiki-dark:#F97583">&#x3C;</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> N_ROPE</span><span style="color:#24292E;--shiki-dark:#E1E4E8">; i</span><span style="color:#D73A49;--shiki-dark:#F97583">++</span><span style="color:#24292E;--shiki-dark:#E1E4E8">) {</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">        d </span><span style="color:#D73A49;--shiki-dark:#F97583">+=</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> ` L ${</span><span style="color:#24292E;--shiki-dark:#E1E4E8">pts</span><span style="color:#032F62;--shiki-dark:#9ECBFF">[</span><span style="color:#24292E;--shiki-dark:#E1E4E8">i</span><span style="color:#032F62;--shiki-dark:#9ECBFF">].</span><span style="color:#24292E;--shiki-dark:#E1E4E8">x</span><span style="color:#032F62;--shiki-dark:#9ECBFF">.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">toFixed</span><span style="color:#032F62;--shiki-dark:#9ECBFF">(</span><span style="color:#005CC5;--shiki-dark:#79B8FF">1</span><span style="color:#032F62;--shiki-dark:#9ECBFF">)</span><span style="color:#032F62;--shiki-dark:#9ECBFF">} ${</span><span style="color:#24292E;--shiki-dark:#E1E4E8">pts</span><span style="color:#032F62;--shiki-dark:#9ECBFF">[</span><span style="color:#24292E;--shiki-dark:#E1E4E8">i</span><span style="color:#032F62;--shiki-dark:#9ECBFF">].</span><span style="color:#24292E;--shiki-dark:#E1E4E8">y</span><span style="color:#032F62;--shiki-dark:#9ECBFF">.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">toFixed</span><span style="color:#032F62;--shiki-dark:#9ECBFF">(</span><span style="color:#005CC5;--shiki-dark:#79B8FF">1</span><span style="color:#032F62;--shiki-dark:#9ECBFF">)</span><span style="color:#032F62;--shiki-dark:#9ECBFF">}`</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">      }</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">      d </span><span style="color:#D73A49;--shiki-dark:#F97583">+=</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> ` L ${</span><span style="color:#24292E;--shiki-dark:#E1E4E8">topX</span><span style="color:#032F62;--shiki-dark:#9ECBFF">.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">toFixed</span><span style="color:#032F62;--shiki-dark:#9ECBFF">(</span><span style="color:#005CC5;--shiki-dark:#79B8FF">1</span><span style="color:#032F62;--shiki-dark:#9ECBFF">)</span><span style="color:#032F62;--shiki-dark:#9ECBFF">} ${</span><span style="color:#24292E;--shiki-dark:#E1E4E8">topYb</span><span style="color:#032F62;--shiki-dark:#9ECBFF">.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">toFixed</span><span style="color:#032F62;--shiki-dark:#9ECBFF">(</span><span style="color:#005CC5;--shiki-dark:#79B8FF">1</span><span style="color:#032F62;--shiki-dark:#9ECBFF">)</span><span style="color:#032F62;--shiki-dark:#9ECBFF">}`</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">      rope.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">setAttribute</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#032F62;--shiki-dark:#9ECBFF">'d'</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, d)</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">      grommet.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">setAttribute</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#032F62;--shiki-dark:#9ECBFF">'cx'</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, topX.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">toFixed</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#005CC5;--shiki-dark:#79B8FF">1</span><span style="color:#24292E;--shiki-dark:#E1E4E8">))</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">      grommet.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">setAttribute</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#032F62;--shiki-dark:#9ECBFF">'cy'</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, topYb.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">toFixed</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#005CC5;--shiki-dark:#79B8FF">1</span><span style="color:#24292E;--shiki-dark:#E1E4E8">))</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">      const</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> deg</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> (Math.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">atan2</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(ux, </span><span style="color:#D73A49;--shiki-dark:#F97583">-</span><span style="color:#24292E;--shiki-dark:#E1E4E8">uy) </span><span style="color:#D73A49;--shiki-dark:#F97583">*</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> 180</span><span style="color:#24292E;--shiki-dark:#E1E4E8">) </span><span style="color:#D73A49;--shiki-dark:#F97583">/</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> Math.</span><span style="color:#005CC5;--shiki-dark:#79B8FF">PI</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">      badge.style.transform </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> `translate(${</span><span style="color:#032F62;--shiki-dark:#9ECBFF">(</span><span style="color:#24292E;--shiki-dark:#E1E4E8">com</span><span style="color:#032F62;--shiki-dark:#9ECBFF">.</span><span style="color:#24292E;--shiki-dark:#E1E4E8">x</span><span style="color:#D73A49;--shiki-dark:#F97583"> -</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> BADGE_W</span><span style="color:#D73A49;--shiki-dark:#F97583"> /</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> 2</span><span style="color:#032F62;--shiki-dark:#9ECBFF">).</span><span style="color:#6F42C1;--shiki-dark:#B392F0">toFixed</span><span style="color:#032F62;--shiki-dark:#9ECBFF">(</span></span>
+<span class="line"><span style="color:#005CC5;--shiki-dark:#79B8FF">        1</span></span>
+<span class="line"><span style="color:#032F62;--shiki-dark:#9ECBFF">      )</span><span style="color:#032F62;--shiki-dark:#9ECBFF">}px, ${</span><span style="color:#032F62;--shiki-dark:#9ECBFF">(</span><span style="color:#24292E;--shiki-dark:#E1E4E8">com</span><span style="color:#032F62;--shiki-dark:#9ECBFF">.</span><span style="color:#24292E;--shiki-dark:#E1E4E8">y</span><span style="color:#D73A49;--shiki-dark:#F97583"> -</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> BADGE_H</span><span style="color:#D73A49;--shiki-dark:#F97583"> /</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> 2</span><span style="color:#032F62;--shiki-dark:#9ECBFF">).</span><span style="color:#6F42C1;--shiki-dark:#B392F0">toFixed</span><span style="color:#032F62;--shiki-dark:#9ECBFF">(</span><span style="color:#005CC5;--shiki-dark:#79B8FF">1</span><span style="color:#032F62;--shiki-dark:#9ECBFF">)</span><span style="color:#032F62;--shiki-dark:#9ECBFF">}px) rotate(${</span><span style="color:#24292E;--shiki-dark:#E1E4E8">deg</span><span style="color:#032F62;--shiki-dark:#9ECBFF">.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">toFixed</span><span style="color:#032F62;--shiki-dark:#9ECBFF">(</span><span style="color:#005CC5;--shiki-dark:#79B8FF">2</span><span style="color:#032F62;--shiki-dark:#9ECBFF">)</span><span style="color:#032F62;--shiki-dark:#9ECBFF">}deg)`</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    let</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> raf </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> 0</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    const</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> frame</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> () </span><span style="color:#D73A49;--shiki-dark:#F97583">=></span><span style="color:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">      for</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="color:#D73A49;--shiki-dark:#F97583">const</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> p</span><span style="color:#D73A49;--shiki-dark:#F97583"> of</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> pts) {</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">        if</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> (p.pinned) </span><span style="color:#D73A49;--shiki-dark:#F97583">continue</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">        const</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> vx</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> (p.x </span><span style="color:#D73A49;--shiki-dark:#F97583">-</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> p.ox) </span><span style="color:#D73A49;--shiki-dark:#F97583">*</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> FRICTION</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">        const</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> vy</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> (p.y </span><span style="color:#D73A49;--shiki-dark:#F97583">-</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> p.oy) </span><span style="color:#D73A49;--shiki-dark:#F97583">*</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> FRICTION</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">        p.ox </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> p.x</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">        p.oy </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> p.y</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">        p.x </span><span style="color:#D73A49;--shiki-dark:#F97583">+=</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> vx</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">        p.y </span><span style="color:#D73A49;--shiki-dark:#F97583">+=</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> vy </span><span style="color:#D73A49;--shiki-dark:#F97583">+</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> GRAVITY</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">      }</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">      if</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> (drag.active) {</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">        com.x </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> drag.x </span><span style="color:#D73A49;--shiki-dark:#F97583">+</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> drag.dx</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">        com.y </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> drag.y </span><span style="color:#D73A49;--shiki-dark:#F97583">+</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> drag.dy</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">        com.ox </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> com.x</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">        com.oy </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> com.y</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">      }</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">      for</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="color:#D73A49;--shiki-dark:#F97583">let</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> k </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> 0</span><span style="color:#24292E;--shiki-dark:#E1E4E8">; k </span><span style="color:#D73A49;--shiki-dark:#F97583">&#x3C;</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> ITER</span><span style="color:#24292E;--shiki-dark:#E1E4E8">; k</span><span style="color:#D73A49;--shiki-dark:#F97583">++</span><span style="color:#24292E;--shiki-dark:#E1E4E8">) {</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">        for</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="color:#D73A49;--shiki-dark:#F97583">let</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> i </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> 0</span><span style="color:#24292E;--shiki-dark:#E1E4E8">; i </span><span style="color:#D73A49;--shiki-dark:#F97583">&#x3C;</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> clipIndex; i</span><span style="color:#D73A49;--shiki-dark:#F97583">++</span><span style="color:#24292E;--shiki-dark:#E1E4E8">) </span><span style="color:#6F42C1;--shiki-dark:#B392F0">constrain</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(pts[i], pts[i </span><span style="color:#D73A49;--shiki-dark:#F97583">+</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> 1</span><span style="color:#24292E;--shiki-dark:#E1E4E8">], segLen)</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">        constrain</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(pts[clipIndex], com, cordLen)</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">        pts[</span><span style="color:#005CC5;--shiki-dark:#79B8FF">0</span><span style="color:#24292E;--shiki-dark:#E1E4E8">].x </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> cx</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">        pts[</span><span style="color:#005CC5;--shiki-dark:#79B8FF">0</span><span style="color:#24292E;--shiki-dark:#E1E4E8">].y </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> topY</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">        if</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> (drag.active) {</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">          com.x </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> drag.x </span><span style="color:#D73A49;--shiki-dark:#F97583">+</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> drag.dx</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">          com.y </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> drag.y </span><span style="color:#D73A49;--shiki-dark:#F97583">+</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> drag.dy</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">        }</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">      }</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">      render</span><span style="color:#24292E;--shiki-dark:#E1E4E8">()</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">      raf </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> requestAnimationFrame</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(frame)</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">    render</span><span style="color:#24292E;--shiki-dark:#E1E4E8">()</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    wrap.style.opacity </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> '1'</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    if</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="color:#D73A49;--shiki-dark:#F97583">!</span><span style="color:#24292E;--shiki-dark:#E1E4E8">reduce) raf </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> requestAnimationFrame</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(frame)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D;--shiki-dark:#6A737D">    // Pointer dragging.</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    const</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> toLocal</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="color:#E36209;--shiki-dark:#FFAB70">e</span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> PointerEvent</span><span style="color:#24292E;--shiki-dark:#E1E4E8">) </span><span style="color:#D73A49;--shiki-dark:#F97583">=></span><span style="color:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">      const</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> r</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> wrap.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">getBoundingClientRect</span><span style="color:#24292E;--shiki-dark:#E1E4E8">()</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">      return</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> { x: e.clientX </span><span style="color:#D73A49;--shiki-dark:#F97583">-</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> r.left, y: e.clientY </span><span style="color:#D73A49;--shiki-dark:#F97583">-</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> r.top }</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    const</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> onDown</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="color:#E36209;--shiki-dark:#FFAB70">e</span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> PointerEvent</span><span style="color:#24292E;--shiki-dark:#E1E4E8">) </span><span style="color:#D73A49;--shiki-dark:#F97583">=></span><span style="color:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">      if</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> (reduce) </span><span style="color:#D73A49;--shiki-dark:#F97583">return</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">      const</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> l</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> toLocal</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(e)</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">      drag.active </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> true</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">      drag.dx </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> com.x </span><span style="color:#D73A49;--shiki-dark:#F97583">-</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> l.x</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">      drag.dy </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> com.y </span><span style="color:#D73A49;--shiki-dark:#F97583">-</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> l.y</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">      drag.x </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> l.x</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">      drag.y </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> l.y</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">      com.pinned </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> true</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">      badge.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">setPointerCapture</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(e.pointerId)</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">      badge.style.cursor </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> 'grabbing'</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    const</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> onMove</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="color:#E36209;--shiki-dark:#FFAB70">e</span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> PointerEvent</span><span style="color:#24292E;--shiki-dark:#E1E4E8">) </span><span style="color:#D73A49;--shiki-dark:#F97583">=></span><span style="color:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">      if</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="color:#D73A49;--shiki-dark:#F97583">!</span><span style="color:#24292E;--shiki-dark:#E1E4E8">drag.active) </span><span style="color:#D73A49;--shiki-dark:#F97583">return</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">      const</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> l</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> toLocal</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(e)</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">      drag.x </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> l.x</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">      drag.y </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> l.y</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    const</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> onUp</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="color:#E36209;--shiki-dark:#FFAB70">e</span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> PointerEvent</span><span style="color:#24292E;--shiki-dark:#E1E4E8">) </span><span style="color:#D73A49;--shiki-dark:#F97583">=></span><span style="color:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">      if</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="color:#D73A49;--shiki-dark:#F97583">!</span><span style="color:#24292E;--shiki-dark:#E1E4E8">drag.active) </span><span style="color:#D73A49;--shiki-dark:#F97583">return</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">      drag.active </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> false</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">      com.pinned </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> false</span></span>
+<span class="line"><span style="color:#6A737D;--shiki-dark:#6A737D">      // Preserve the throw velocity by keeping the last delta.</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">      try</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">        badge.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">releasePointerCapture</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(e.pointerId)</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">      } </span><span style="color:#D73A49;--shiki-dark:#F97583">catch</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> (_) {}</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">      badge.style.cursor </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> 'grab'</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    badge.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">addEventListener</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#032F62;--shiki-dark:#9ECBFF">'pointerdown'</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, onDown)</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    badge.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">addEventListener</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#032F62;--shiki-dark:#9ECBFF">'pointermove'</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, onMove)</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    badge.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">addEventListener</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#032F62;--shiki-dark:#9ECBFF">'pointerup'</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, onUp)</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    badge.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">addEventListener</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#032F62;--shiki-dark:#9ECBFF">'pointercancel'</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, onUp)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    return</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> () </span><span style="color:#D73A49;--shiki-dark:#F97583">=></span><span style="color:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">      cancelAnimationFrame</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(raf)</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">      badge.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">removeEventListener</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#032F62;--shiki-dark:#9ECBFF">'pointerdown'</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, onDown)</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">      badge.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">removeEventListener</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#032F62;--shiki-dark:#9ECBFF">'pointermove'</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, onMove)</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">      badge.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">removeEventListener</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#032F62;--shiki-dark:#9ECBFF">'pointerup'</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, onUp)</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">      badge.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">removeEventListener</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#032F62;--shiki-dark:#9ECBFF">'pointercancel'</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, onUp)</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">      if</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> (host) {</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">        host.style.zIndex </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> prevZ</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">        host.style.position </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> prevPos</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">      }</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">  }, [])</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">  return</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> (</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    &#x3C;</span><span style="color:#22863A;--shiki-dark:#85E89D">div</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">      ref</span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8">{wrapRef}</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">      className</span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8">{</span><span style="color:#032F62;--shiki-dark:#9ECBFF">`relative h-[360px] w-full select-none opacity-0 transition-opacity duration-300 ${</span><span style="color:#24292E;--shiki-dark:#E1E4E8">className</span><span style="color:#032F62;--shiki-dark:#9ECBFF">}`</span><span style="color:#24292E;--shiki-dark:#E1E4E8">}</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    ></span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">      {</span><span style="color:#6A737D;--shiki-dark:#6A737D">/* Pin / hook */</span><span style="color:#24292E;--shiki-dark:#E1E4E8">}</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">      &#x3C;</span><span style="color:#22863A;--shiki-dark:#85E89D">div</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> className</span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#032F62;--shiki-dark:#9ECBFF">'absolute left-1/2 top-1 h-2 w-10 -translate-x-1/2 rounded-full bg-ink/70'</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> /></span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">      {</span><span style="color:#6A737D;--shiki-dark:#6A737D">/* Lanyard cord */</span><span style="color:#24292E;--shiki-dark:#E1E4E8">}</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">      &#x3C;</span><span style="color:#22863A;--shiki-dark:#85E89D">svg</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">        ref</span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8">{svgRef}</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">        className</span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#032F62;--shiki-dark:#9ECBFF">'pointer-events-none absolute inset-0 h-full w-full overflow-visible'</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">      ></span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">        &#x3C;</span><span style="color:#22863A;--shiki-dark:#85E89D">path</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">          ref</span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8">{ropeRef}</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">          fill</span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#032F62;--shiki-dark:#9ECBFF">'none'</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">          stroke</span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#032F62;--shiki-dark:#9ECBFF">'url(#lanyard-grad)'</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">          strokeWidth</span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#032F62;--shiki-dark:#9ECBFF">'7'</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">          strokeLinecap</span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#032F62;--shiki-dark:#9ECBFF">'round'</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">          strokeLinejoin</span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#032F62;--shiki-dark:#9ECBFF">'round'</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">        /></span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">        &#x3C;</span><span style="color:#22863A;--shiki-dark:#85E89D">circle</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> ref</span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8">{grommetRef} </span><span style="color:#6F42C1;--shiki-dark:#B392F0">r</span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#032F62;--shiki-dark:#9ECBFF">'4'</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> className</span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#032F62;--shiki-dark:#9ECBFF">'fill-ink/60'</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> /></span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">        &#x3C;</span><span style="color:#22863A;--shiki-dark:#85E89D">defs</span><span style="color:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">          &#x3C;</span><span style="color:#005CC5;--shiki-dark:#79B8FF">linearGradient</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">            id</span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#032F62;--shiki-dark:#9ECBFF">'lanyard-grad'</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">            gradientUnits</span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#032F62;--shiki-dark:#9ECBFF">'userSpaceOnUse'</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">            x1</span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#032F62;--shiki-dark:#9ECBFF">'0'</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">            y1</span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#032F62;--shiki-dark:#9ECBFF">'0'</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">            x2</span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#032F62;--shiki-dark:#9ECBFF">'0'</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">            y2</span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#032F62;--shiki-dark:#9ECBFF">'360'</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">          ></span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">            &#x3C;</span><span style="color:#22863A;--shiki-dark:#85E89D">stop</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> offset</span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#032F62;--shiki-dark:#9ECBFF">'0'</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> stopColor</span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#032F62;--shiki-dark:#9ECBFF">'#3f3f46'</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> /></span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">            &#x3C;</span><span style="color:#22863A;--shiki-dark:#85E89D">stop</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> offset</span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#032F62;--shiki-dark:#9ECBFF">'0.5'</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> stopColor</span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#032F62;--shiki-dark:#9ECBFF">'#18181b'</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> /></span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">            &#x3C;</span><span style="color:#22863A;--shiki-dark:#85E89D">stop</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> offset</span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#032F62;--shiki-dark:#9ECBFF">'1'</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> stopColor</span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#032F62;--shiki-dark:#9ECBFF">'#09090b'</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> /></span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">          &#x3C;/</span><span style="color:#005CC5;--shiki-dark:#79B8FF">linearGradient</span><span style="color:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">        &#x3C;/</span><span style="color:#22863A;--shiki-dark:#85E89D">defs</span><span style="color:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">      &#x3C;/</span><span style="color:#22863A;--shiki-dark:#85E89D">svg</span><span style="color:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">      {</span><span style="color:#6A737D;--shiki-dark:#6A737D">/* Badge */</span><span style="color:#24292E;--shiki-dark:#E1E4E8">}</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">      &#x3C;</span><span style="color:#22863A;--shiki-dark:#85E89D">div</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">        ref</span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8">{badgeRef}</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">        className</span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#032F62;--shiki-dark:#9ECBFF">'absolute left-0 top-0 cursor-grab touch-none'</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">        style</span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8">{{ width: </span><span style="color:#005CC5;--shiki-dark:#79B8FF">BADGE_W</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, height: </span><span style="color:#005CC5;--shiki-dark:#79B8FF">BADGE_H</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, transformOrigin: </span><span style="color:#032F62;--shiki-dark:#9ECBFF">'50% 50%'</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> }}</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">      ></span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">        &#x3C;</span><span style="color:#22863A;--shiki-dark:#85E89D">div</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> className</span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#032F62;--shiki-dark:#9ECBFF">'flex h-full w-full flex-col overflow-hidden rounded-xl border border-black/10 bg-white text-neutral-900 shadow-xl'</span><span style="color:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">          {</span><span style="color:#6A737D;--shiki-dark:#6A737D">/* Punch hole */</span><span style="color:#24292E;--shiki-dark:#E1E4E8">}</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">          &#x3C;</span><span style="color:#22863A;--shiki-dark:#85E89D">div</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> className</span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#032F62;--shiki-dark:#9ECBFF">'mx-auto mt-2 h-1.5 w-10 rounded-full bg-black/15'</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> /></span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">          {</span><span style="color:#6A737D;--shiki-dark:#6A737D">/* Header band */</span><span style="color:#24292E;--shiki-dark:#E1E4E8">}</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">          &#x3C;</span><span style="color:#22863A;--shiki-dark:#85E89D">div</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> className</span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#032F62;--shiki-dark:#9ECBFF">'mt-2 flex items-center justify-between bg-gradient-to-r from-neutral-800 to-neutral-950 px-3 py-1.5 text-white'</span><span style="color:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">            &#x3C;</span><span style="color:#22863A;--shiki-dark:#85E89D">span</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> className</span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#032F62;--shiki-dark:#9ECBFF">'font-mono text-[9px] uppercase tracking-[0.2em]'</span><span style="color:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">              {event}</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">            &#x3C;/</span><span style="color:#22863A;--shiki-dark:#85E89D">span</span><span style="color:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">            &#x3C;</span><span style="color:#22863A;--shiki-dark:#85E89D">span</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> className</span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#032F62;--shiki-dark:#9ECBFF">'text-[11px]'</span><span style="color:#24292E;--shiki-dark:#E1E4E8">>🚀&#x3C;/</span><span style="color:#22863A;--shiki-dark:#85E89D">span</span><span style="color:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">          &#x3C;/</span><span style="color:#22863A;--shiki-dark:#85E89D">div</span><span style="color:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">          {</span><span style="color:#6A737D;--shiki-dark:#6A737D">/* Body */</span><span style="color:#24292E;--shiki-dark:#E1E4E8">}</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">          &#x3C;</span><span style="color:#22863A;--shiki-dark:#85E89D">div</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> className</span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#032F62;--shiki-dark:#9ECBFF">'flex flex-1 flex-col items-center justify-center gap-2 px-3 text-center'</span><span style="color:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">            &#x3C;</span><span style="color:#22863A;--shiki-dark:#85E89D">div</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> className</span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#032F62;--shiki-dark:#9ECBFF">'grid h-14 w-14 place-items-center rounded-full bg-gradient-to-br from-neutral-700 to-neutral-950 text-lg font-semibold text-white'</span><span style="color:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">              {name</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">                .</span><span style="color:#6F42C1;--shiki-dark:#B392F0">split</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#032F62;--shiki-dark:#9ECBFF">' '</span><span style="color:#24292E;--shiki-dark:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">                .</span><span style="color:#6F42C1;--shiki-dark:#B392F0">map</span><span style="color:#24292E;--shiki-dark:#E1E4E8">((</span><span style="color:#E36209;--shiki-dark:#FFAB70">w</span><span style="color:#24292E;--shiki-dark:#E1E4E8">) </span><span style="color:#D73A49;--shiki-dark:#F97583">=></span><span style="color:#24292E;--shiki-dark:#E1E4E8"> w[</span><span style="color:#005CC5;--shiki-dark:#79B8FF">0</span><span style="color:#24292E;--shiki-dark:#E1E4E8">])</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">                .</span><span style="color:#6F42C1;--shiki-dark:#B392F0">join</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#032F62;--shiki-dark:#9ECBFF">''</span><span style="color:#24292E;--shiki-dark:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">                .</span><span style="color:#6F42C1;--shiki-dark:#B392F0">slice</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#005CC5;--shiki-dark:#79B8FF">0</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, </span><span style="color:#005CC5;--shiki-dark:#79B8FF">2</span><span style="color:#24292E;--shiki-dark:#E1E4E8">)}</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">            &#x3C;/</span><span style="color:#22863A;--shiki-dark:#85E89D">div</span><span style="color:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">            &#x3C;</span><span style="color:#22863A;--shiki-dark:#85E89D">div</span><span style="color:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">              &#x3C;</span><span style="color:#22863A;--shiki-dark:#85E89D">p</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> className</span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#032F62;--shiki-dark:#9ECBFF">'text-sm font-semibold leading-tight'</span><span style="color:#24292E;--shiki-dark:#E1E4E8">>{name}&#x3C;/</span><span style="color:#22863A;--shiki-dark:#85E89D">p</span><span style="color:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">              &#x3C;</span><span style="color:#22863A;--shiki-dark:#85E89D">p</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> className</span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#032F62;--shiki-dark:#9ECBFF">'font-mono text-[10px] text-neutral-500'</span><span style="color:#24292E;--shiki-dark:#E1E4E8">>{role}&#x3C;/</span><span style="color:#22863A;--shiki-dark:#85E89D">p</span><span style="color:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">            &#x3C;/</span><span style="color:#22863A;--shiki-dark:#85E89D">div</span><span style="color:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">          &#x3C;/</span><span style="color:#22863A;--shiki-dark:#85E89D">div</span><span style="color:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">          {</span><span style="color:#6A737D;--shiki-dark:#6A737D">/* Footer barcode */</span><span style="color:#24292E;--shiki-dark:#E1E4E8">}</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">          &#x3C;</span><span style="color:#22863A;--shiki-dark:#85E89D">div</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> className</span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#032F62;--shiki-dark:#9ECBFF">'flex items-center justify-between gap-2 border-t border-black/10 px-3 py-2'</span><span style="color:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">            &#x3C;</span><span style="color:#22863A;--shiki-dark:#85E89D">div</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">              className</span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#032F62;--shiki-dark:#9ECBFF">'h-5 flex-1'</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">              style</span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#24292E;--shiki-dark:#E1E4E8">{{</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">                backgroundImage:</span></span>
+<span class="line"><span style="color:#032F62;--shiki-dark:#9ECBFF">                  'repeating-linear-gradient(90deg, #171717 0 1px, transparent 1px 3px, #171717 3px 4px, transparent 4px 7px)'</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">              }}</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">            /></span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">            &#x3C;</span><span style="color:#22863A;--shiki-dark:#85E89D">span</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> className</span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#032F62;--shiki-dark:#9ECBFF">'font-mono text-[8px] uppercase tracking-widest text-neutral-500'</span><span style="color:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">              Attendee</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">            &#x3C;/</span><span style="color:#22863A;--shiki-dark:#85E89D">span</span><span style="color:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">          &#x3C;/</span><span style="color:#22863A;--shiki-dark:#85E89D">div</span><span style="color:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">        &#x3C;/</span><span style="color:#22863A;--shiki-dark:#85E89D">div</span><span style="color:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">      &#x3C;/</span><span style="color:#22863A;--shiki-dark:#85E89D">div</span><span style="color:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    &#x3C;/</span><span style="color:#22863A;--shiki-dark:#85E89D">div</span><span style="color:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">  )</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">}</span></span>
+<span class="line"></span></code></pre> </div><div data-panel="1" data-code="---
+import LanyardBadge from '../components/react/LanyardBadge.tsx'
+---
+
+<!-- Grab the badge and give it a swing -->
+<LanyardBadge
+  client:visible
+  name=&#34;David Huertas&#34;
+  role=&#34;Software Engineer&#34;
+  event=&#34;Launch Week&#34;
+/>
+" class="hidden"> <pre class="astro-code astro-code-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="astro"><code><span class="line"><span style="color:#6A737D;--shiki-dark:#6A737D">---</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">import</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> LanyardBadge </span><span style="color:#D73A49;--shiki-dark:#F97583">from</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> '../components/react/LanyardBadge.tsx'</span></span>
+<span class="line"><span style="color:#6A737D;--shiki-dark:#6A737D">---</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D;--shiki-dark:#6A737D">&#x3C;!-- Grab the badge and give it a swing --></span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">&#x3C;</span><span style="color:#005CC5;--shiki-dark:#79B8FF">LanyardBadge</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">  client:visible</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">  name</span><span style="color:#24292E;--shiki-dark:#E1E4E8">=</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"David Huertas"</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">  role</span><span style="color:#24292E;--shiki-dark:#E1E4E8">=</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"Software Engineer"</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">  event</span><span style="color:#24292E;--shiki-dark:#E1E4E8">=</span><span style="color:#032F62;--shiki-dark:#9ECBFF">"Launch Week"</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">/></span></span>
+<span class="line"></span></code></pre> </div> </div> </div>  </section> <nav class="mt-12" aria-label="Pagination"> <div class="grid grid-cols-1 gap-4 sm:grid-cols-2"> <a href="/en/experiments/event-ticket" class="flex flex-col gap-1 rounded-2xl border border-line bg-surface p-5 transition-all hover:-translate-y-1 hover:border-accent/35"> <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
+← Previous </span> <span class="text-sm font-medium text-ink">Event Ticket</span> </a> <a href="/en/experiments/contribution-grid" class="flex flex-col items-start gap-1 rounded-2xl border border-line bg-surface p-5 transition-all hover:-translate-y-1 hover:border-accent/35 sm:items-end sm:text-right"> <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-muted"> Next →
+</span> <span class="text-sm font-medium text-ink">Contribution Grid</span> </a> </div> </nav> </article> </div>  </main> <footer class="mt-24 border-t border-line"> <div class="mx-auto grid w-full max-w-[1040px] gap-10 px-5 py-12 sm:px-7 md:grid-cols-[minmax(0,1.4fr)_repeat(3,auto)] md:gap-8"> <div class="max-w-xs"> <a href="/en/" class="inline-flex items-center gap-2 rounded-full py-1 pl-1 pr-3 transition-colors hover:bg-ink/[0.04]" aria-label="Home"> <span class="grid h-8 w-8 place-items-center rounded-full bg-accent-soft"> <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4 text-accent" aria-hidden="true"> <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path> <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path> <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"></path> <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path> </svg> </span> <span class="text-sm font-medium tracking-tight text-ink">kuro</span> </a> <p class="mt-3 text-sm leading-6 text-muted"> Software engineer in Valencia, building thoughtful things on the web. </p> <div class="mt-4"> <span class="inline-flex items-center gap-2 font-mono text-muted text-xs" data-status-root> <span class="relative inline-flex rounded-full bg-accent pulse-dot text-accent h-1.5 w-1.5" aria-hidden="true"></span> <span data-status-text>Available for work</span> </span> <script>
+  ;(function () {
+    const STATUSES = {
+      en: [
+        'Available for work',
+        'Getting some coffee',
+        'Fighting git conflicts',
+        'Stealing designs',
+        'Refactoring the refactor',
+        'Reading the docs (finally)',
+        'Touching grass',
+        'Renaming variables',
+        'Debugging in production',
+        'Crying over CSS',
+        'Vim-ing furiously',
+        'Squashing commits',
+        'Procrastinating productively',
+        'Hunting null pointers',
+        'Convincing the linter',
+        'Naming things (the hard part)',
+        'Migrating the migration',
+        'Reading HN one more time',
+        'Ignoring TypeScript errors',
+        'Tweaking the kerning',
+        'Drinking too much tea',
+        'Pushing to main on a Friday',
+        'Rewriting it in Rust',
+        'Pretending to work',
+        'Closing 47 browser tabs'
+      ],
+      es: [
+        'Disponible para trabajar',
+        'Tomando un café',
+        'Peleándome con git',
+        'Robando diseños',
+        'Refactorizando el refactor',
+        'Leyendo la doc (al fin)',
+        'Tocando hierba',
+        'Renombrando variables',
+        'Debuggeando en producción',
+        'Llorando con CSS',
+        'Vim-eando furiosamente',
+        'Squasheando commits',
+        'Procrastinando productivamente',
+        'Cazando null pointers',
+        'Convenciendo al linter',
+        'Nombrando cosas (lo difícil)',
+        'Migrando la migración',
+        'Leyendo HN otra vez',
+        'Ignorando errores de TS',
+        'Ajustando el kerning',
+        'Bebiendo demasiado té',
+        'Pusheando a main un viernes',
+        'Reescribiéndolo en Rust',
+        'Fingiendo trabajar',
+        'Cerrando 47 pestañas'
+      ]
+    }
+    const lang = (document.documentElement.lang || 'en').slice(0, 2)
+    const list = STATUSES[lang] || STATUSES.en
+    const pick = list[Math.floor(Math.random() * list.length)]
+    document.querySelectorAll('[data-status-text]').forEach((el) => {
+      el.textContent = pick
+    })
+  })()
+</script> </div> </div> <nav aria-labelledby="footer-pages"> <p id="footer-pages" class="mb-3 font-mono text-[11px] uppercase tracking-[0.14em] text-muted"> Pages </p> <ul class="flex flex-col gap-2 text-sm"> <li> <a href="/en/" class="text-ink transition-colors hover:text-accent"> Home </a> </li><li> <a href="/en/experiments" class="text-ink transition-colors hover:text-accent"> Experiments </a> </li> </ul> </nav> <nav aria-labelledby="footer-elsewhere"> <p id="footer-elsewhere" class="mb-3 font-mono text-[11px] uppercase tracking-[0.14em] text-muted"> Elsewhere </p> <ul class="flex flex-col gap-2 text-sm"> <li> <a href="https://github.com/ikurotime" target="_blank" rel="noreferrer" class="inline-flex items-center gap-1.5 text-ink transition-colors hover:text-accent"> GitHub <span class="text-muted" aria-hidden="true">↗</span> </a> </li><li> <a href="https://twitter.com/ikurotime" target="_blank" rel="noreferrer" class="inline-flex items-center gap-1.5 text-ink transition-colors hover:text-accent"> Twitter <span class="text-muted" aria-hidden="true">↗</span> </a> </li><li> <a href="https://youtube.com/@ikurotime" target="_blank" rel="noreferrer" class="inline-flex items-center gap-1.5 text-ink transition-colors hover:text-accent"> YouTube <span class="text-muted" aria-hidden="true">↗</span> </a> </li><li> <a href="https://twitch.tv/ikurotime" target="_blank" rel="noreferrer" class="inline-flex items-center gap-1.5 text-ink transition-colors hover:text-accent"> Twitch <span class="text-muted" aria-hidden="true">↗</span> </a> </li> </ul> </nav> <div aria-labelledby="footer-contact"> <p id="footer-contact" class="mb-3 font-mono text-[11px] uppercase tracking-[0.14em] text-muted"> Contact </p> <ul class="flex flex-col gap-2 text-sm"> <li> <a href="mailto:kuro@maisa.ai" class="inline-flex items-center gap-1.5 text-ink transition-colors hover:text-accent">
+Email
+<span class="text-muted" aria-hidden="true">↗</span> </a> </li> <li> <a href="mailto:kuro@maisa.ai" class="inline-flex items-center gap-1.5 text-ink transition-colors hover:text-accent"> Say hello <span class="text-muted" aria-hidden="true">→</span> </a> </li> </ul> </div> </div> <div class="border-t border-line"> <div class="mx-auto flex w-full max-w-[1040px] flex-wrap items-center justify-between gap-3 px-5 py-5 font-mono text-[11px] text-muted sm:px-7"> <span>© 2026 David Huertas</span> <div class="flex items-center gap-4"> <span>Built with Astro</span> <div class="flex items-center gap-1 font-mono text-xs"> <a href="/en/" class="transition-colors text-ink"> en </a> <span class="text-muted/40" aria-hidden="true">
+/
+</span><a href="/es/" class="transition-colors text-muted hover:text-ink"> es </a>  </div> </div> </div> </div> </footer> </div> </body></html>

@@ -1,0 +1,1 @@
+const e=()=>{const s=document.documentElement.classList.contains("dark"),t=document.getElementById("giscus-script");t&&(t.setAttribute("data-theme",s?"dark":"light"),window.giscus&&window.giscus.reset())};e();new MutationObserver(e).observe(document.documentElement,{attributes:!0,attributeFilter:["class"]});
