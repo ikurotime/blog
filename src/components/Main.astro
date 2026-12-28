@@ -203,11 +203,8 @@ const chipTones = [
 <section
   class='home-section reveal'
   style='--reveal-delay: 160ms'
-  aria-labelledby='work-heading'
+  aria-label={t('section.projects')}
 >
-  <h2 id='work-heading' class='section-eyebrow'>
-    {t('section.projects')}
-  </h2>
   <div class='home-work-grid'>
     {
       projects.map((project, i) => (
@@ -275,9 +272,6 @@ const chipTones = [
   aria-label='Experiments and contact'
 >
   <div class='home-panel experiments-panel'>
-    <span class='section-eyebrow' style='margin: 0'>
-      {t('section.experiments')}
-    </span>
     <h2>{t('home.experiments.title')}</h2>
     <p>{t('section.experiments.desc')}</p>
     <div class='home-chip-cloud'>
@@ -321,12 +315,10 @@ const chipTones = [
       <span aria-hidden='true'>→</span>
     </a>
     <div class='flex flex-col items-center gap-2'>
-      <span
-        class='font-mono text-[10px] tracking-[0.06em] opacity-60'
+      <ul
+        class='flex flex-wrap justify-center gap-x-3 gap-y-1 text-xs font-medium'
+        aria-label={t('footer.elsewhere')}
       >
-        {t('social.follow')} · @ikurotime
-      </span>
-      <ul class='flex flex-wrap justify-center gap-x-3 gap-y-1 text-xs font-medium'>
         {media.map((item) => (
           <li>
             <a
@@ -349,11 +341,8 @@ const chipTones = [
     <section
       class='home-section home-writing reveal'
       style='--reveal-delay: 200ms'
-      aria-labelledby='writing-heading'
+      aria-label={t('section.writing')}
     >
-      <h2 id='writing-heading' class='section-eyebrow'>
-        {t('section.writing')}
-      </h2>
       <div class='home-writing-grid'>
         {posts.map((post, i) => (
           <a
