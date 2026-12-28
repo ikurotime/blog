@@ -27,7 +27,15 @@ export const ui = {
     'section.connect': 'Elsewhere',
     'cta.allWriting': 'All posts',
     'cta.viewProject': 'View',
-    'cta.contact': 'Say hello'
+    'cta.contact': 'Say hello',
+    'home.experiments.title': 'Little experiments, big curiosity.',
+    'home.experiments.cta': 'Explore experiments',
+    'home.contact.title': 'Open to good projects and conversations.',
+    'footer.blurb': 'Software engineer in Valencia, building thoughtful things on the web.',
+    'footer.pages': 'Pages',
+    'footer.elsewhere': 'Elsewhere',
+    'footer.contact': 'Contact',
+    'footer.built': 'Built with Astro'
   },
   es: {
     'hero.role': 'Software Engineer',
@@ -50,6 +58,14 @@ export const ui = {
     'section.connect': 'En otros sitios',
     'cta.allWriting': 'Todos los posts',
     'cta.viewProject': 'Ver',
-    'cta.contact': 'Escríbeme'
+    'cta.contact': 'Escríbeme',
+    'home.experiments.title': 'Pequeños experimentos, gran curiosidad.',
+    'home.experiments.cta': 'Ver experimentos',
+    'home.contact.title': 'Abierto a buenos proyectos y conversaciones.',
+    'footer.blurb': 'Ingeniero de software en Valencia, construyendo cosas cuidadas en la web.',
+    'footer.pages': 'Páginas',
+    'footer.elsewhere': 'En otros sitios',
+    'footer.contact': 'Contacto',
+    'footer.built': 'Hecho con Astro'
   }
 } as const

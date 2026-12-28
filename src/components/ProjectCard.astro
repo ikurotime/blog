@@ -23,14 +23,6 @@ const {
   previewAlt = '',
   previewLabel
 } = Astro.props as Props
-
-const tagTones = [
-  'tag-tone-mint',
-  'tag-tone-sky',
-  'tag-tone-yel',
-  'tag-tone-pink',
-  'tag-tone-lav'
-]
 ---
 
 <article class='flex w-full flex-col border-line border-r border-b'>
@@ -38,7 +30,7 @@ const tagTones = [
     href={href}
     target='_blank'
     rel='noreferrer'
-    class='group relative flex h-full w-full flex-col transition-colors hover:bg-accent-soft/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent'
+    class='group relative flex h-full w-full flex-col transition-colors hover:bg-ink/[0.025] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-ink'
   >
     {
       cover && (
@@ -68,7 +60,7 @@ const tagTones = [
           stroke-width='2'
           stroke-linecap='round'
           stroke-linejoin='round'
-          class='shrink-0 text-muted transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent'
+          class='shrink-0 text-muted transition-colors group-hover:text-ink'
           aria-hidden='true'
         >
           <path d='M7 17 17 7'></path>
@@ -79,8 +71,8 @@ const tagTones = [
       {
         tags.length > 0 && (
           <ul class='mt-1 flex flex-wrap gap-1.5'>
-            {tags.map((tag, i) => (
-              <li class:list={['tag-pill', tagTones[i % tagTones.length]]}>
+            {tags.map((tag) => (
+              <li class='border border-line px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wide text-muted'>
                 {tag}
               </li>
             ))}
@@ -93,7 +85,7 @@ const tagTones = [
   {
     preview && (
       <details class='border-t border-line'>
-        <summary class='cursor-pointer px-5 py-3 text-xs text-muted marker:text-accent hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent'>
+        <summary class='cursor-pointer px-5 py-3 text-xs text-muted hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-ink'>
           {previewLabel}
           <span class='sr-only'> · {title}</span>
         </summary>

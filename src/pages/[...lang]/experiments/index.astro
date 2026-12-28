@@ -17,45 +17,47 @@ const t = useTranslations(lang)
   title={`${t('section.experiments')} — David Huertas`}
   language={lang}
 >
-  <section class='frame-block reveal' style='--reveal-delay: 60ms'>
-    <nav
-      class='flex items-center gap-2 font-mono text-muted text-xs'
-      aria-label='Breadcrumb'
-    >
-      <a href={`/${lang}/`} class='link-underline'>kuro</a>
-      <span class='text-muted/40'>/</span>
-      <span class='text-ink'>{t('section.experiments').toLowerCase()}</span>
-    </nav>
+  <div class='mx-auto w-full max-w-[1040px] px-5 py-12 sm:px-7 sm:py-16'>
+    <section class='reveal' style='--reveal-delay: 60ms'>
+      <nav
+        class='flex items-center gap-2 font-mono text-xs text-muted'
+        aria-label='Breadcrumb'
+      >
+        <a href={`/${lang}/`} class='link-underline'>kuro</a>
+        <span class='text-muted/40'>/</span>
+        <span class='text-ink'>{t('section.experiments').toLowerCase()}</span>
+      </nav>
 
-    <h1
-      class='mt-6 font-display font-normal text-ink text-3xl sm:text-4xl tracking-[-0.02em]'
-    >
-      {t('section.experiments')}
-    </h1>
-    <p class='mt-3 text-[15px] text-ink/80 leading-7'>
-      {t('section.experiments.desc')}
-    </p>
-  </section>
+      <h1
+        class='mt-6 text-4xl font-semibold tracking-[-0.035em] text-ink sm:text-5xl'
+      >
+        {t('section.experiments')}
+      </h1>
+      <p class='mt-4 max-w-[52ch] text-base leading-7 text-muted'>
+        {t('section.experiments.desc')}
+      </p>
+    </section>
 
-  <section class='frame-block reveal' style='--reveal-delay: 140ms'>
-    <ul class='grid grid-cols-1 sm:grid-cols-2 border-line border-t border-l'>
-      {
-        experiments.map((exp, i) => {
-          const Demo = exp.Demo
-          return (
-            <li class='reveal flex' style={`--reveal-delay: ${180 + i * 40}ms`}>
-              <ExperimentCard
-                title={exp.title}
-                description={exp.description}
-                href={`/${lang}/experiments/${exp.slug}`}
-                index={i}
-              >
-                <Demo />
-              </ExperimentCard>
-            </li>
-          )
-        })
-      }
-    </ul>
-  </section>
+    <section class='reveal mt-10' style='--reveal-delay: 140ms'>
+      <ul class='grid grid-cols-1 gap-4 sm:grid-cols-2'>
+        {
+          experiments.map((exp, i) => {
+            const Demo = exp.Demo
+            return (
+              <li class='reveal flex' style={`--reveal-delay: ${160 + i * 40}ms`}>
+                <ExperimentCard
+                  title={exp.title}
+                  description={exp.description}
+                  href={`/${lang}/experiments/${exp.slug}`}
+                  index={i}
+                >
+                  <Demo />
+                </ExperimentCard>
+              </li>
+            )
+          })
+        }
+      </ul>
+    </section>
+  </div>
 </MainLayout>

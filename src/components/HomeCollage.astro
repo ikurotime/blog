@@ -1,0 +1,157 @@
+---
+import { Image } from 'astro:assets'
+import kitmoCover from '../images/projects/kitmo.png'
+import tabstashCover from '../images/projects/tabstash.png'
+import kitmoPreview from '../images/projects/kitmo-preview.jpg'
+import linkoiCover from '../images/projects/linkoi.svg'
+import reactLogo from '../images/blog/react-logo.png'
+
+interface Props {
+  language: 'en' | 'es'
+}
+
+const { language } = Astro.props as Props
+
+const chips = [
+  { text: 'React', tone: 'tag-tone-sky', x: 410, y: 30, r: '-3deg' },
+  { text: 'UX/UI', tone: 'tag-tone-mint', x: 428, y: 346, r: '2deg' },
+  { text: 'TypeScript', tone: 'tag-tone-yel', x: 762, y: 300, r: '-2deg' },
+  {
+    text: language === 'es' ? 'Código abierto' : 'Open source',
+    tone: 'tag-tone-pink',
+    x: 1776,
+    y: 18,
+    r: '2deg'
+  },
+  { text: 'Cloudflare', tone: 'tag-tone-lav', x: 1560, y: 262, r: '-2deg' },
+  { text: 'Vim', tone: 'tag-tone-sky', x: 1850, y: 302, r: '3deg' },
+  {
+    text: language === 'es' ? 'Valencia' : 'Valencia',
+    tone: 'tag-tone-yel',
+    x: 2080,
+    y: 292,
+    r: '-2deg'
+  }
+]
+---
+
+<section class='home-collage' aria-hidden='true'>
+  <div class='home-collage-track'>
+    {
+      [0, 1].map(() => (
+        <div class='home-collage-canvas'>
+          <span
+            class='home-collage-tile'
+            style='--x:20;--y:70;--w:380;--h:214;--r:-4deg'
+          >
+            <Image
+              src={kitmoCover}
+              alt=''
+              widths={[400, 760]}
+              sizes='(min-width: 900px) 380px, 270px'
+              format='webp'
+              loading='lazy'
+            />
+          </span>
+
+          <div
+            class='home-collage-tile home-collage-terminal'
+            style='--x:420;--y:120;--w:300;--h:200;--r:3deg'
+          >
+            <span class='dots'>
+              <span style='background:#e26d5c'></span>
+              <span style='background:#f2c14e'></span>
+              <span style='background:#6bbf78'></span>
+            </span>
+            <span class='muted'>~/kuro/blog</span>
+            <span>
+              <span class='green'>$</span> git status
+            </span>
+            <span class='muted'>On branch feat/hybrid-look</span>
+            <span class='green'>nothing to commit, working tree clean</span>
+            <span>
+              <span class='blue'>$</span> npm run build
+            </span>
+            <span class='muted'>✓ 31 pages built in 9.17s</span>
+          </div>
+
+          <span
+            class='home-collage-tile'
+            style='--x:750;--y:40;--w:420;--h:230;--r:4deg'
+          >
+            <Image
+              src={tabstashCover}
+              alt=''
+              widths={[420, 840]}
+              sizes='(min-width: 900px) 420px, 300px'
+              format='webp'
+              loading='lazy'
+            />
+          </span>
+
+          <span
+            class='home-collage-tile home-collage-tile--round home-collage-react'
+            style='--x:1210;--y:28;--w:150;--h:150;--r:6deg'
+          >
+            <Image
+              src={reactLogo}
+              alt=''
+              widths={[150, 300]}
+              sizes='150px'
+              format='webp'
+              loading='lazy'
+              class='object-contain p-6'
+            />
+          </span>
+
+          <span
+            class='home-collage-tile home-collage-tile--contain'
+            style='--x:1196;--y:205;--w:310;--h:175;--r:-4deg'
+          >
+            <img
+              src={linkoiCover.src}
+              alt=''
+              loading='lazy'
+              decoding='async'
+            />
+          </span>
+
+          <div
+            class='home-collage-tile home-collage-stat'
+            style='--x:1570;--y:55;--w:230;--h:180;--r:-3deg'
+          >
+            <strong>6+</strong>
+            <span>
+              {language === 'es'
+                ? 'años construyendo cosas en la web'
+                : 'years building things on the web'}
+            </span>
+          </div>
+
+          <span
+            class='home-collage-tile'
+            style='--x:1850;--y:55;--w:380;--h:210;--r:4deg'
+          >
+            <Image
+              src={kitmoPreview}
+              alt=''
+              widths={[400, 760]}
+              sizes='(min-width: 900px) 380px, 270px'
+              format='webp'
+              loading='lazy'
+            />
+          </span>
+
+          {chips.map((chip) => (
+            <span
+              class:list={['home-collage-chip', chip.tone]}
+              style={`--x:${chip.x};--y:${chip.y};--r:${chip.r}`}
+            >
+              {chip.text}
+            </span>
+          ))}
+        </div>
+      ))
+    }
+  </div>
+</section>
