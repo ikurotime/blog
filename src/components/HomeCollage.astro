@@ -13,6 +13,7 @@ import githubAvatar from '../images/profile/github-avatar.png'
 import ghGeoWeather from '../images/github/geoweather.png'
 import ghRustForJs from '../images/github/rust-for-js-devs.png'
 import ghPostSnaps from '../images/github/postsnaps.png'
+import spainStartupsCover from '../images/projects/spainstartups.jpg'
 
 interface Props {
   language: 'en' | 'es'
@@ -46,7 +47,15 @@ const chips = [
   { text: 'Astro', tone: 'tag-tone-sky', x: 2146, y: 560, r: '3deg' },
   { text: 'Go', tone: 'tag-tone-mint', x: 2330, y: 340, r: '-4deg' },
   { text: 'Neovim', tone: 'tag-tone-lav', x: 2705, y: 438, r: '5deg' },
-  { text: 'C', tone: 'tag-tone-yel', x: 3030, y: 92, r: '-4deg' }
+  { text: 'C', tone: 'tag-tone-yel', x: 3030, y: 92, r: '-4deg' },
+  { text: 'Canvas', tone: 'tag-tone-sky', x: 3176, y: 348, r: '4deg' },
+  {
+    text: language === 'es' ? '1.344 startups' : '1,344 startups',
+    tone: 'tag-tone-pink',
+    x: 3380,
+    y: 62,
+    r: '-4deg'
+  }
 ]
 ---
 
@@ -272,6 +281,20 @@ const chips = [
               alt=''
               widths={[258, 516]}
               sizes='(min-width: 900px) 258px, 180px'
+              format='webp'
+              loading='lazy'
+            />
+          </span>
+
+          <span
+            class='home-collage-tile'
+            style='--x:3120px;--y:96px;--w:430px;--h:226px;--r:5deg;--z:3'
+          >
+            <Image
+              src={spainStartupsCover}
+              alt=''
+              widths={[430, 860]}
+              sizes='(min-width: 900px) 430px, 300px'
               format='webp'
               loading='lazy'
             />

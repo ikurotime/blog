@@ -250,7 +250,7 @@
   .home-collage-track {
     display: flex;
     width: max-content;
-    animation: home-collage-drift 96s linear infinite;
+    animation: home-collage-drift 104s linear infinite;
   }
 
   .home-collage:hover .home-collage-track {
@@ -260,7 +260,7 @@
   .home-collage-canvas {
     position: relative;
     flex: none;
-    width: calc(3320px * var(--k));
+    width: calc(3640px * var(--k));
     height: calc(690px * var(--k));
   }
 
