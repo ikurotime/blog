@@ -7,7 +7,7 @@ export const defaultLang = 'en'
 
 export const ui = {
   en: {
-    'hero.role': 'Software Engineer',
+    'hero.role': 'Software Engineer that builds things and shares content online',
     'hero.location': 'Valencia, Spain',
     'hero.status': 'Available for work',
     'hero.bio':
@@ -39,7 +39,7 @@ export const ui = {
     'social.follow': 'Follow along'
   },
   es: {
-    'hero.role': 'Software Engineer',
+    'hero.role': 'Software Engineer que crea cosas y comparte contenido online',
     'hero.location': 'Valencia, España',
     'hero.status': 'Disponible para trabajar',
     'hero.bio':
